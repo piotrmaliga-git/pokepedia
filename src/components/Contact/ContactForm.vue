@@ -1,66 +1,146 @@
 <template>
   <form
-    action="#"
-    class="space-y-8">
+    class="space-y-8"
+    novalidate
+    @submit.prevent="submit">
+    <p
+      v-if="errorMessage"
+      role="alert"
+      data-test="form-error"
+      class="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-gray-700 dark:text-red-300">
+      {{ errorMessage }}
+    </p>
+    <p
+      v-if="successMessage"
+      role="status"
+      data-test="form-success"
+      class="rounded-lg bg-green-50 p-3 text-sm text-green-700 dark:bg-gray-700 dark:text-green-400">
+      {{ successMessage }}
+    </p>
     <div>
       <label
         for="email"
         class="mb-2 block text-sm font-medium text-gray-900 dark:text-gray-300"
-        >Your email</label
+        >{{ t('contact.form.emailLabel') }}</label
       >
       <input
+        v-model="contactForm.email"
         type="email"
         id="email"
-        class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 shadow-sm focus:border-red-500 focus:ring-red-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400"
-        placeholder="mail@example.com"
-        required />
+        autocomplete="email"
+        class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 shadow-sm placeholder:text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-300"
+        :placeholder="t('contact.form.emailPlaceholder')" />
+      <p
+        v-for="error in v$.email.$errors"
+        :key="error.$uid"
+        data-test="email-error"
+        class="mt-2 text-sm text-red-700 dark:text-red-300">
+        {{ error.$message }}
+      </p>
     </div>
     <div>
       <label
         for="subject"
         class="mb-2 block text-sm font-medium text-gray-900 dark:text-gray-300"
-        >Subject</label
+        >{{ t('contact.form.subjectLabel') }}</label
       >
       <input
+        v-model="contactForm.subject"
         type="text"
         id="subject"
-        class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 shadow-sm focus:border-gray-500 focus:ring-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400"
-        placeholder="Let us know how we can help you"
-        required />
+        class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 shadow-sm placeholder:text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-300"
+        :placeholder="t('contact.form.subjectPlaceholder')" />
+      <p
+        v-for="error in v$.subject.$errors"
+        :key="error.$uid"
+        data-test="subject-error"
+        class="mt-2 text-sm text-red-700 dark:text-red-300">
+        {{ error.$message }}
+      </p>
     </div>
     <div class="sm:col-span-2">
       <label
         for="message"
         class="mb-2 block text-sm font-medium text-gray-900 dark:text-gray-300"
-        >Your message</label
+        >{{ t('contact.form.messageLabel') }}</label
       >
       <textarea
+        v-model="contactForm.message"
         id="message"
         rows="6"
-        class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 shadow-sm focus:border-gray-500 focus:ring-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400"
-        placeholder="Leave a comment..."></textarea>
+        class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 shadow-sm placeholder:text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-300"
+        :placeholder="t('contact.form.messagePlaceholder')"></textarea>
+      <p
+        v-for="error in v$.message.$errors"
+        :key="error.$uid"
+        data-test="message-error"
+        class="mt-2 text-sm text-red-700 dark:text-red-300">
+        {{ error.$message }}
+      </p>
     </div>
     <button
       type="submit"
-      class="rounded-lg bg-red-600 px-5 py-3 text-center text-sm font-medium text-white hover:scale-105 hover:bg-red-700 sm:w-fit">
-      Send message
+      :disabled="loading"
+      data-test="submit"
+      class="btn-primary text-sm sm:w-fit">
+      {{ loading ? t('common.sending') : t('contact.form.submit') }}
     </button>
   </form>
 </template>
 
 <script setup lang="ts">
-// import emailjs from '@emailjs/browser';
+import { computed, reactive, ref } from 'vue';
+import useVuelidate from '@vuelidate/core';
+import { useI18n } from 'vue-i18n';
 
-// const sendEmail = (): void => {
-//   emailjs
-//     .sendForm('service_ni2u6tn', 'template_0kl3ujp', this.$refs.contactForm, 'NksSG0YqwR5trRVqc')
-//     .then(
-//       result => {
-//         console.log('SUCCESS!', result.text);
-//       },
-//       error => {
-//         console.log('FAILED...', error.text);
-//       }
-//     );
-// };
+import { email, minLength, required } from '@/i18n/validators';
+import { sendContactMessage } from '@/services/contact';
+
+const { t } = useI18n();
+
+const contactForm = reactive({
+  email: '',
+  subject: '',
+  message: '',
+});
+
+const rules = {
+  email: { required, email },
+  subject: { required },
+  message: { required, minLength: minLength(10) },
+};
+
+const v$ = useVuelidate(rules, contactForm);
+
+const loading = ref(false);
+const errorKey = ref('');
+const successKey = ref('');
+const errorMessage = computed(() => (errorKey.value ? t(errorKey.value) : ''));
+const successMessage = computed(() => (successKey.value ? t(successKey.value) : ''));
+
+const submit = async (): Promise<void> => {
+  if (loading.value || !(await v$.value.$validate())) {
+    return;
+  }
+
+  loading.value = true;
+  errorKey.value = '';
+  successKey.value = '';
+
+  try {
+    await sendContactMessage({ ...contactForm });
+    successKey.value = 'contact.form.success';
+    contactForm.email = '';
+    contactForm.subject = '';
+    contactForm.message = '';
+    v$.value.$reset();
+  } catch (error) {
+    errorKey.value =
+      error instanceof Error && error.name === 'ContactNotConfiguredError'
+        ? 'contact.form.notConfigured'
+        : 'contact.form.error';
+  } finally {
+    loading.value = false;
+  }
+};
 </script>

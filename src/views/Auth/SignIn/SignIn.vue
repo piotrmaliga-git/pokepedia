@@ -3,12 +3,12 @@
     <template #authLogoImage>
       <router-link to="/">
         <Image
-          class="mr-3 h-24"
-          alt="Pokepedia Logo"
+          imgClass="mr-3 h-24"
+          :alt="$t('common.logoAlt')"
           :src="logoImage" />
       </router-link>
     </template>
-    <template #authFormTitle>Sign in to your account</template>
+    <template #authFormTitle>{{ $t('auth.signIn.title') }}</template>
     <template #authFormBody>
       <SignInForm />
     </template>

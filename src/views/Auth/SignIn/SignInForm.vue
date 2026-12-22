@@ -1,30 +1,48 @@
 <template>
-  <form class="space-y-4 md:space-y-6">
+  <form
+    class="space-y-4 md:space-y-6"
+    novalidate
+    @submit.prevent="submit">
+    <p
+      v-if="!isFirebaseConfigured"
+      role="alert"
+      data-test="config-notice"
+      class="rounded-lg bg-yellow-50 p-3 text-sm text-yellow-800 dark:bg-gray-700 dark:text-yellow-400">
+      {{ configMessage }}
+    </p>
+    <p
+      v-if="errorMessage"
+      role="alert"
+      data-test="form-error"
+      class="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-gray-700 dark:text-red-300">
+      {{ errorMessage }}
+    </p>
     <div>
       <label
         for="email"
         class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"
-        >Your email</label
+        >{{ t('auth.fields.email') }}</label
       >
       <input
         v-model="signInForm.email"
         type="email"
         name="email"
         id="email"
-        placeholder="mail@example.com"
-        class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 sm:text-sm" />
+        :placeholder="t('auth.fields.emailPlaceholder')"
+        class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-gray-900 placeholder:text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-300 sm:text-sm" />
       <p
-        v-for="error in v$.$errors"
+        v-for="error in v$.email.$errors"
         :key="error.$uid"
-        class="mt-2 text-sm text-red-600 dark:text-red-500">
-        {{ error.$property === 'email' ? error.$message : '' }}
+        data-test="email-error"
+        class="mt-2 text-sm text-red-700 dark:text-red-300">
+        {{ error.$message }}
       </p>
     </div>
     <div>
       <label
         for="password"
         class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"
-        >Password</label
+        >{{ t('auth.fields.password') }}</label
       >
       <input
         v-model="signInForm.password"
@@ -32,101 +50,118 @@
         name="password"
         id="password"
         placeholder="••••••••"
-        class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 sm:text-sm" />
+        class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-gray-900 placeholder:text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-300 sm:text-sm" />
       <p
-        v-for="error in v$.$errors"
+        v-for="error in v$.password.$errors"
         :key="error.$uid"
-        class="mt-2 text-sm text-red-600 dark:text-red-500">
-        {{ error.$property === 'password' ? error.$message : '' }}
+        data-test="password-error"
+        class="mt-2 text-sm text-red-700 dark:text-red-300">
+        {{ error.$message }}
       </p>
     </div>
     <div class="inline-flex w-full items-center justify-center">
       <hr class="my-4 h-px w-full border-0 bg-gray-200 dark:bg-gray-700" />
       <span
         class="absolute left-1/2 -translate-x-1/2 bg-white px-3 font-medium text-gray-900 dark:bg-gray-800 dark:text-gray-400"
-        >or</span
+        >{{ t('common.or') }}</span
       >
     </div>
     <div class="flex items-center justify-between">
       <button
-        @click="signInUserUsingGoogle"
+        @click="socialSignIn(signInWithGoogle)"
+        :disabled="loading || !isFirebaseConfigured"
+        data-test="google-signin"
         type="button"
-        class="mb-2 inline-flex w-full items-center rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-center text-sm font-medium text-gray-900 hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700">
+        class="mb-2 inline-flex w-full items-center rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-center text-sm font-medium text-gray-900 hover:bg-gray-100 disabled:opacity-60 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700">
         <Icon
           class="-ml-1 mr-2"
           icon="logos:google-icon"
           width="20"
           height="20" />
-        Sign in with Google
+        {{ t('auth.signIn.withGoogle') }}
       </button>
       <button
-        @click="signInUserUsingFacebook"
+        @click="socialSignIn(signInWithFacebook)"
+        :disabled="loading || !isFirebaseConfigured"
+        data-test="facebook-signin"
         type="button"
-        class="mb-2 ml-4 inline-flex w-full items-center rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-center text-sm font-medium text-gray-900 hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700">
+        class="mb-2 ml-4 inline-flex w-full items-center rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-center text-sm font-medium text-gray-900 hover:bg-gray-100 disabled:opacity-60 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700">
         <Icon
           class="-ml-1 mr-2"
           icon="logos:facebook"
           width="20"
           height="20" />
-        Sign in with Facebook
+        {{ t('auth.signIn.withFacebook') }}
       </button>
     </div>
     <div class="flex items-center justify-between">
       <div class="flex items-start">
         <div class="flex h-5 items-center">
           <input
+            v-model="signInForm.remember"
             id="remember"
             aria-describedby="remember"
             type="checkbox"
-            class="h-4 w-4 rounded border border-gray-300 bg-gray-50 accent-red-600 dark:border-gray-600 dark:bg-gray-700" />
+            class="size-4 rounded border border-gray-300 bg-gray-50 accent-pokeball-red-dark dark:border-gray-600 dark:bg-gray-700" />
         </div>
         <div class="ml-3 text-sm">
           <label
             for="remember"
             class="text-gray-500 dark:text-gray-300"
-            >Remember me</label
+            >{{ t('auth.signIn.remember') }}</label
           >
         </div>
       </div>
       <router-link
         to="/forgotpassword"
-        class="text-sm font-medium text-red-600 hover:underline">
-        Forgot password?
+        class="text-sm font-medium text-pokeball-red-dark hover:underline dark:text-pokeball-red-light">
+        {{ t('auth.signIn.forgotPassword') }}
       </router-link>
     </div>
     <button
-      @click="validateSignInForm"
-      class="w-full rounded-lg bg-red-600 px-5 py-2.5 text-center text-sm font-medium text-white hover:bg-red-700">
-      Sign in
+      type="submit"
+      :disabled="loading || !isFirebaseConfigured"
+      data-test="submit"
+      class="w-full rounded-lg bg-pokeball-red-dark px-5 py-2.5 text-center text-sm font-medium text-white hover:bg-pokeball-red-deep disabled:opacity-60">
+      {{ loading ? t('auth.signIn.submitting') : t('auth.signIn.submit') }}
     </button>
     <p class="text-sm font-light text-gray-500 dark:text-gray-400">
-      Don't have an account yet?
+      {{ t('auth.signIn.noAccount') }}
       <router-link
         to="/signup"
-        class="font-medium text-red-600 hover:underline"
-        >Sign up</router-link
+        class="font-medium text-pokeball-red-dark hover:underline dark:text-pokeball-red-light"
+        >{{ t('auth.signUp.link') }}</router-link
       >
     </p>
   </form>
 </template>
 
 <script setup lang="ts">
-import { reactive } from 'vue';
-import { useRouter } from 'vue-router';
-import {
-  signInWithEmailAndPassword,
-  GoogleAuthProvider,
-  FacebookAuthProvider,
-  getAuth,
-  signInWithPopup,
-} from 'firebase/auth';
+import { computed, reactive, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import useVuelidate from '@vuelidate/core';
-import { required, email, minLength } from '@vuelidate/validators';
+import { useI18n } from 'vue-i18n';
 import { Icon } from '@iconify/vue';
+
+import { email, minLength, required } from '@/i18n/validators';
+
+import { FirebaseNotConfiguredError, isFirebaseConfigured } from '@/firebase';
+import {
+  getAuthErrorKey,
+  getErrorMessage,
+  signIn,
+  signInWithFacebook,
+  signInWithGoogle,
+} from '@/services/auth';
+
+const { t } = useI18n();
+
+const configMessage = computed(() => getErrorMessage(new FirebaseNotConfiguredError()));
 
 const signInForm = reactive({
   email: '',
   password: '',
+  remember: false,
 });
 
 const rules = {
@@ -135,60 +170,48 @@ const rules = {
 };
 
 const router = useRouter();
-const auth = getAuth();
+const route = useRoute();
 const v$ = useVuelidate(rules, signInForm);
 
-const validateSignInForm = async (): Promise<void> => {
-  const result = await v$.value.$validate();
+const loading = ref(false);
+const errorKey = ref('');
+const errorMessage = computed(() => (errorKey.value ? t(errorKey.value) : ''));
 
-  // if (result) {
-  //   alert('success, form submitted!');
-  // } else {
-  //   alert('error, form not submitted!');
-  // }
+const getRedirectPath = (): string => {
+  const redirect = route.query.redirect;
+
+  return typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//')
+    ? redirect
+    : '/';
 };
 
-const signInUser = (): void => {
-  signInWithEmailAndPassword(auth, signInForm.email, signInForm.password)
-    .then(result => {
-      console.log('Successfully registered!');
-      console.log(auth.currentUser);
+const run = async (action: () => Promise<unknown>): Promise<void> => {
+  loading.value = true;
+  errorKey.value = '';
 
-      router.push('/');
-    })
-    .catch(error => {
-      console.log(error.code);
-      alert(error.message);
-    });
+  try {
+    await action();
+    await router.push(getRedirectPath());
+  } catch (error) {
+    errorKey.value = getAuthErrorKey(error);
+  } finally {
+    loading.value = false;
+  }
 };
 
-const signInUserUsingGoogle = (): void => {
-  const googleProvider = new GoogleAuthProvider();
-  signInWithPopup(auth, googleProvider)
-    .then(result => {
-      console.log('Successfully registered using Google!');
-      console.log(auth.currentUser);
+const submit = async (): Promise<void> => {
+  if (loading.value || !(await v$.value.$validate())) {
+    return;
+  }
 
-      router.push('/');
-    })
-    .catch(error => {
-      console.log(error.code);
-      alert(error.message);
-    });
+  await run(() => signIn(signInForm.email, signInForm.password, signInForm.remember));
 };
 
-const signInUserUsingFacebook = (): void => {
-  const facebookProvider = new FacebookAuthProvider();
-  signInWithPopup(auth, facebookProvider)
-    .then(result => {
-      console.log('Successfully registered using Facebook!');
-      console.log(auth.currentUser);
+const socialSignIn = async (provider: () => Promise<unknown>): Promise<void> => {
+  if (loading.value) {
+    return;
+  }
 
-      router.push('/');
-    })
-    .catch(error => {
-      console.log(error.code);
-      alert(error.message);
-    });
+  await run(provider);
 };
 </script>

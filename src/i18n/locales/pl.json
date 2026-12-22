@@ -4,11 +4,398 @@
     "pl": "Polski"
   },
   "nav": {
-    "about": "O nas",
-    "pokedex": "Pokédex",
-    "gamesAndApps": "Gry i Aplikacje",
-    "tradingCardGame": "Kolekcjonerskie Karty",
+    "about": "O stronie",
+    "pokedex": "Pokedex",
+    "gamesAndApps": "Gry i aplikacje",
+    "tradingCardGame": "Gra karciana",
     "contact": "Kontakt",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "label": "Główna",
+    "openMenu": "Otwórz menu główne",
+    "closeMenu": "Zamknij menu"
+  },
+  "language": {
+    "label": "Język",
+    "current": "Język: {language}",
+    "choose": "Wybierz język"
+  },
+  "common": {
+    "tryAgain": "Spróbuj ponownie",
+    "close": "Zamknij",
+    "sending": "Wysyłanie…",
+    "or": "lub",
+    "opensInNewTab": "(otwiera się w nowej karcie)",
+    "homeLink": "Poképedia – strona główna",
+    "logoAlt": "Logo Poképedii"
+  },
+  "meta": {
+    "homeTitle": "Poképedia – strona dla maniaków Pokemon",
+    "titleTemplate": "Poképedia {'|'} {title}",
+    "titles": {
+      "home": "Strona główna",
+      "signin": "Logowanie",
+      "signup": "Rejestracja",
+      "forgotPassword": "Nie pamiętam hasła",
+      "notFound": "Nie znaleziono strony"
+    }
+  },
+  "hero": {
+    "title": "Odkrywaj, kolekcjonuj i graj",
+    "text": "Przeglądaj pełny Pokedex, poznaj gry i aplikacje Pokemon oraz dowiedz się, jak działa kolekcjonerska gra karciana",
+    "browse": "Przeglądaj Pokedex",
+    "contact": "Kontakt",
+    "imageAlt": "Snorlax, duży i senny Pokemon, siedzący z zamkniętymi oczami"
+  },
+  "about": {
+    "title": "Strona dla maniaków Pokemon",
+    "intro": "Poképedia zbiera podstawy świata Pokemonów w jednym miejscu – niezależnie od tego, czy wczoraj złapałeś pierwszego Pokemona, czy jesteś Trenerem od lat",
+    "franchise": "Pokemon to opowieść o stworzeniach, które Trenerzy łapią, trenują i z którymi walczą. Obejmuje gry wideo, kolekcjonerską grę karcianą, serial animowany i filmy.",
+    "features": {
+      "pokedex": {
+        "title": "Pokedex",
+        "text": "Przeglądaj pełny Pokedex krajowy, domyślnie {count} Pokemonów na stronę. Szukaj po nazwie lub numerze, filtruj po typie, sortuj i otwórz kartę, by zobaczyć szczegóły. Wymaga internetu."
+      },
+      "games": {
+        "title": "Gry i aplikacje",
+        "text": "Krótki przegląd gier z głównej serii, aplikacji mobilnych i spin-offów"
+      },
+      "tcg": {
+        "title": "Gra karciana",
+        "text": "Poznaj rodzaje kart oraz zasady kolekcjonowania i gry"
+      },
+      "contact": {
+        "title": "Napisz do nas",
+        "text": "Wyślij opinię lub pytanie przez formularz kontaktowy. Konto nie jest potrzebne."
+      }
+    }
+  },
+  "pokedex": {
+    "intro": "Pełny Pokedex krajowy, wczytywany na bieżąco z PokeAPI. Domyślnie widzisz {count} Pokemonów na stronę, a liczbę zmienisz opcją „Pokemonów na stronę”. Szukaj po nazwie lub numerze, filtruj po typie, sortuj i wybierz kartę, by zobaczyć szczegóły. Potrzebujesz internetu.",
+    "search": {
+      "label": "Szukaj Pokemona po nazwie lub numerze",
+      "placeholder": "np. Charizard lub 6"
+    },
+    "filter": {
+      "label": "Typ",
+      "all": "Wszystkie typy",
+      "loading": "Wczytywanie typów… Filtr typów będzie dostępny za chwilę.",
+      "error": "Nie udało się wczytać filtrów i oznaczeń typów. Wyszukiwanie, sortowanie i strony nadal działają.",
+      "retry": "Wczytaj typy ponownie"
+    },
+    "sort": {
+      "label": "Sortuj według",
+      "options": {
+        "number-asc": "Numer (rosnąco)",
+        "number-desc": "Numer (malejąco)",
+        "name-asc": "Nazwa (A–Z)",
+        "name-desc": "Nazwa (Z–A)"
+      }
+    },
+    "pageSize": {
+      "label": "Pokemonów na stronę"
+    },
+    "status": {
+      "loading": "Wczytywanie Pokedexu…",
+      "empty": "Żaden Pokemon nie pasuje do wyszukiwania. Spróbuj innej nazwy lub typu.",
+      "showing": "Wyświetlono {start}–{end} z {total} Pokemona | Wyświetlono {start}–{end} z {total} Pokemonów | Wyświetlono {start}–{end} z {total} Pokemonów"
+    },
+    "indexError": "Nie udało się wczytać Pokedexu. Sprawdź połączenie z internetem i spróbuj ponownie.",
+    "card": {
+      "artworkAlt": "Grafika: {name}",
+      "showDetails": "Pokaż szczegóły: {name}"
+    },
+    "types": {
+      "Normal": "Normalny",
+      "Fire": "Ognisty",
+      "Water": "Wodny",
+      "Grass": "Trawiasty",
+      "Electric": "Elektryczny",
+      "Ice": "Lodowy",
+      "Fighting": "Walczący",
+      "Poison": "Trujący",
+      "Ground": "Ziemny",
+      "Flying": "Latający",
+      "Psychic": "Psychiczny",
+      "Bug": "Robaczy",
+      "Rock": "Kamienny",
+      "Ghost": "Duch",
+      "Dragon": "Smoczy",
+      "Dark": "Mroczny",
+      "Steel": "Stalowy",
+      "Fairy": "Baśniowy"
+    },
+    "stats": {
+      "hp": "PŻ",
+      "attack": "Atak",
+      "defense": "Obrona",
+      "special-attack": "Sp. Atak",
+      "special-defense": "Sp. Obr.",
+      "speed": "Szybkość"
+    }
+  },
+  "details": {
+    "close": "Zamknij szczegóły",
+    "loading": "Wczytywanie szczegółów…",
+    "error": "Nie udało się wczytać szczegółów: {name}. Sprawdź połączenie z internetem i spróbuj ponownie.",
+    "types": "Typy",
+    "height": "Wzrost",
+    "weight": "Waga",
+    "abilities": "Zdolności",
+    "hidden": "(ukryta)",
+    "baseStats": "Statystyki bazowe"
+  },
+  "pagination": {
+    "label": "Strony Pokedexu",
+    "previous": "Poprzednia strona",
+    "next": "Następna strona",
+    "page": "Strona {page}"
+  },
+  "contact": {
+    "title": "Napisz do nas",
+    "intro": "Znalazłeś błąd lub masz pomysł? Wyślij wiadomość przez formularz poniżej. Trafi e-mailem do opiekuna Poképedii.",
+    "form": {
+      "emailLabel": "Twój e-mail",
+      "emailPlaceholder": "mail{'@'}example.com",
+      "subjectLabel": "Temat",
+      "subjectPlaceholder": "Napisz, w czym możemy pomóc",
+      "messageLabel": "Twoja wiadomość",
+      "messagePlaceholder": "Zostaw komentarz...",
+      "submit": "Wyślij wiadomość",
+      "success": "Dziękujemy! Twoja wiadomość została wysłana.",
+      "error": "Nie udało się wysłać wiadomości. Spróbuj ponownie później.",
+      "notConfigured": "Formularz kontaktowy nie jest skonfigurowany. Spróbuj ponownie później lub skontaktuj się w inny sposób."
+    }
+  },
+  "validations": {
+    "required": "To pole jest wymagane",
+    "email": "Podaj prawidłowy adres e-mail",
+    "minLength": "To pole musi mieć co najmniej {min} znaków",
+    "sameAs": "Hasła nie są identyczne",
+    "termsAccepted": "Musisz zaakceptować regulamin"
+  },
+  "faq": {
+    "title": "Najczęściej zadawane pytania",
+    "items": {
+      "what": {
+        "question": "Czym jest Poképedia?",
+        "answer": "To strona dla maniaków Pokemon. Zawiera pełny Pokedex, przegląd gier i aplikacji Pokemon oraz wprowadzenie do kolekcjonerskiej gry karcianej."
+      },
+      "official": {
+        "question": "Czy Poképedia to oficjalna strona Pokemon?",
+        "answer": "Nie. To strona fanowska. Oficjalne wiadomości znajdziesz na pokemon.com."
+      },
+      "pokemon": {
+        "question": "Czym są Pokemony?",
+        "answer": "Pokemony, czyli „Pocket Monsters” (kieszonkowe potwory), to stworzenia, które Trenerzy łapią, trenują i z którymi walczą. Marka obejmuje gry wideo, kolekcjonerską grę karcianą, serial animowany i filmy."
+      },
+      "pokedex": {
+        "question": "Czy Pokedex jest kompletny?",
+        "answer": "Tak, w zakresie danych z PokeAPI. Zawiera pełny Pokedex krajowy, domyślnie po {count} Pokemonów na stronę (możesz to zmienić). Szukaj po nazwie lub numerze, filtruj po typie, sortuj i wybierz kartę, by zobaczyć statystyki i zdolności. Wszystkie dane pochodzą z PokeAPI, więc potrzebujesz internetu."
+      },
+      "free": {
+        "question": "Czy strona jest darmowa i czy potrzebuję konta?",
+        "answer": "Strona jest darmowa i nic się na niej nie sprzedaje. Konto nie jest potrzebne do przeglądania ani do wysłania wiadomości. Strony logowania i rejestracji są dla osób, które chcą założyć konto."
+      },
+      "languages": {
+        "question": "Jakie języki są obsługiwane?",
+        "answer": "Interfejs jest dostępny po angielsku i po polsku. Język zmienisz przyciskiem w nagłówku. Dane Pokedexu z PokeAPI, takie jak nazwy i zdolności, są wyświetlane po angielsku."
+      },
+      "contact": {
+        "question": "Jak mogę się z wami skontaktować?",
+        "answer": "Użyj formularza w sekcji „Napisz do nas”, by wysłać opinię, zgłosić błąd lub zadać pytanie"
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Strona dla maniaków Pokemon",
+    "socialMedia": "Media społecznościowe",
+    "resources": "Zasoby",
+    "officialSite": "(oficjalna strona, otwiera się w nowej karcie)",
+    "communityEncyclopedia": "(encyklopedia społeczności, otwiera się w nowej karcie)",
+    "legal": "Informacje prawne",
+    "privacyPolicy": "Polityka prywatności",
+    "terms": "Regulamin"
+  },
+  "legal": {
+    "privacyNotice": "Polityka prywatności nie została jeszcze opublikowana. Jeśli masz pytania dotyczące przetwarzania Twoich danych, skorzystaj z formularza kontaktowego na stronie głównej.",
+    "termsNotice": "Regulamin nie został jeszcze opublikowany. Jeśli masz pytania, skorzystaj z formularza kontaktowego na stronie głównej."
+  },
+  "games": {
+    "title": "Zagraj w świecie Pokemonów",
+    "intro": "W Pokemony zagrasz na konsoli i w telefonie. Wybierz kategorię, by dowiedzieć się więcej.",
+    "videoTitle": "Pokemon GO - Get Up and Go!",
+    "tablistLabel": "Gry i aplikacje Pokemon",
+    "tabs": {
+      "main": {
+        "label": "Gry z głównej serii",
+        "intro": "Główne gry RPG ukazują się na konsolach Nintendo od lat 90. Odkrywasz region, łapiesz Pokemony, rzucasz wyzwanie Liderom Sal i dążysz do tytułu Mistrza.",
+        "items": {
+          "catch": {
+            "name": "Łap i trenuj",
+            "text": "zbuduj drużynę Pokemonów i pomóż im stać się silniejszymi oraz ewoluować"
+          },
+          "battle": {
+            "name": "Walcz",
+            "text": "staczaj turowe pojedynki, w których typ Pokemona decyduje o jego mocnych i słabych stronach"
+          },
+          "generations": {
+            "name": "Nowe generacje",
+            "text": "każda generacja zwykle przynosi nowy region i nowe Pokemony do odkrycia"
+          }
+        }
+      },
+      "apps": {
+        "label": "Aplikacje mobilne",
+        "intro": "Kilka oficjalnych aplikacji przenosi Pokemony do telefonu. Dostępność zależy od kraju i urządzenia.",
+        "items": {
+          "go": {
+            "name": "Pokemon GO",
+            "text": "szukaj i łap Pokemony w prawdziwym świecie dzięki lokalizacji telefonu"
+          },
+          "home": {
+            "name": "Pokemon HOME",
+            "text": "usługa w chmurze do przechowywania Pokemonów i przenoszenia ich między zgodnymi grami"
+          },
+          "tcgLive": {
+            "name": "Pokemon TCG Live",
+            "text": "cyfrowa wersja kolekcjonerskiej gry karcianej Pokemon"
+          }
+        }
+      },
+      "spinoffs": {
+        "label": "Spin-offy",
+        "intro": "Poza główną serią spin-offy proponują inne style rozgrywki. Na przykład:",
+        "items": {
+          "mysteryDungeon": {
+            "name": "Pokemon Mystery Dungeon",
+            "text": "eksploruj wciąż zmieniające się lochy jako Pokemon"
+          },
+          "snap": {
+            "name": "New Pokemon Snap",
+            "text": "fotografuj Pokemony w ich naturalnym środowisku"
+          },
+          "unite": {
+            "name": "Pokemon UNITE",
+            "text": "łącz siły z innymi graczami w bitwach pięciu na pięciu"
+          }
+        }
+      }
+    }
+  },
+  "tcg": {
+    "title": "Kolekcjonerska gra karciana Pokemon",
+    "intro": "W kolekcjonerskiej grze karcianej Pokemon (TCG) zbierasz karty z ulubionymi Pokemonami i rozgrywasz pojedynki z innymi Trenerami. Jedni kolekcjonują dla ilustracji, inni budują talie do rywalizacji, a wielu robi jedno i drugie.",
+    "cards": {
+      "pokemon": {
+        "title": "Karty Pokemonów",
+        "text": "Stworzenia, którymi walczysz. Każda karta pokazuje typ, punkty życia i ataki."
+      },
+      "trainer": {
+        "title": "Karty Trenera",
+        "text": "Przedmioty, pomocnicy i stadiony, które dają dodatkowe możliwości w trakcie meczu, np. dobieranie kart lub leczenie"
+      },
+      "energy": {
+        "title": "Karty Energii",
+        "text": "Paliwo do ataków. Dołączaj Energię do Pokemonów, by mogły używać swoich ruchów."
+      }
+    },
+    "howItWorks": "Jak to działa",
+    "steps": {
+      "collect": {
+        "title": "Kolekcjonuj.",
+        "text": "Karty są dostępne w boosterach, taliach i innych produktach. Wymiana z przyjaciółmi to część zabawy."
+      },
+      "build": {
+        "title": "Zbuduj talię.",
+        "text": "Standardowa talia ma 60 kart: Pokemony, Trenerzy i Energie."
+      },
+      "play": {
+        "title": "Graj.",
+        "text": "Atakuj na zmianę z przeciwnikiem i nokautuj jego Pokemony, by wygrać."
+      }
+    },
+    "outro": "Zasady, zestawy kart i produkty zmieniają się z czasem. Najnowsze informacje znajdziesz na {link}.",
+    "outroLink": "oficjalnej stronie Pokemon TCG"
+  },
+  "theme": {
+    "toLight": "Włącz tryb jasny",
+    "toDark": "Włącz tryb ciemny"
+  },
+  "scrollTop": {
+    "label": "Powrót na górę"
+  },
+  "modal": {
+    "close": "Zamknij okno"
+  },
+  "skipLink": {
+    "label": "Przejdź do treści głównej"
+  },
+  "notFound": {
+    "title": "404 – Nie znaleziono strony",
+    "text": "Ta strona uciekła jak dziki Pokemon. Wróć na stronę główną.",
+    "back": "Wróć na stronę główną"
+  },
+  "auth": {
+    "backHome": "Wróć na stronę główną",
+    "signOut": "Wyloguj się",
+    "fields": {
+      "email": "Twój e-mail",
+      "emailPlaceholder": "mail{'@'}example.com",
+      "password": "Hasło",
+      "confirmPassword": "Potwierdź hasło",
+      "firstName": "Imię",
+      "firstNamePlaceholder": "Jan",
+      "lastName": "Nazwisko",
+      "lastNamePlaceholder": "Kowalski"
+    },
+    "signIn": {
+      "link": "Zaloguj się",
+      "title": "Zaloguj się na swoje konto",
+      "withGoogle": "Zaloguj przez Google",
+      "withFacebook": "Zaloguj przez Facebook",
+      "remember": "Zapamiętaj mnie",
+      "forgotPassword": "Nie pamiętasz hasła?",
+      "submit": "Zaloguj się",
+      "submitting": "Logowanie…",
+      "noAccount": "Nie masz jeszcze konta?"
+    },
+    "signUp": {
+      "link": "Zarejestruj się",
+      "title": "Utwórz konto",
+      "acceptTerms": "Akceptuję",
+      "termsLink": "regulamin",
+      "submit": "Utwórz konto",
+      "submitting": "Tworzenie konta…",
+      "haveAccount": "Masz już konto?",
+      "signInLink": "Zaloguj się",
+      "successComplete": "Konto zostało utworzone i jesteś zalogowany. Wysłaliśmy wiadomość weryfikacyjną na adres {email}. Przekierowanie na stronę główną…",
+      "successPartial": "Konto zostało utworzone i jesteś zalogowany",
+      "profileWarning": "Konto zostało utworzone, ale nie udało się zapisać Twojego imienia i nazwiska w profilu",
+      "verificationWarning": "Konto zostało utworzone, ale nie udało się wysłać wiadomości weryfikacyjnej",
+      "resend": "Wyślij ponownie wiadomość weryfikacyjną",
+      "resendSuccess": "Wiadomość weryfikacyjna została wysłana na adres {email}",
+      "continueHome": "Przejdź na stronę główną"
+    },
+    "forgotPassword": {
+      "title": "Zmień hasło",
+      "submit": "Zresetuj hasło",
+      "backToSignIn": "Wróć do logowania",
+      "success": "Jeśli istnieje konto powiązane z adresem {email}, wysłaliśmy na nie wiadomość z linkiem do zresetowania hasła"
+    }
+  },
+  "authErrors": {
+    "generic": "Coś poszło nie tak. Spróbuj ponownie.",
+    "notConfigured": "Uwierzytelnianie nie jest skonfigurowane. Ustaw zmienne środowiskowe VITE_FIREBASE_* (zobacz .env.example).",
+    "noUser": "Aby to zrobić, musisz być zalogowany. Zaloguj się i spróbuj ponownie.",
+    "invalidEmail": "Adres e-mail jest nieprawidłowy",
+    "userDisabled": "To konto zostało wyłączone",
+    "userNotFound": "Nie znaleziono konta z tym adresem e-mail",
+    "invalidCredentials": "Nieprawidłowy e-mail lub hasło",
+    "emailInUse": "Konto z tym adresem e-mail już istnieje",
+    "weakPassword": "Hasło jest zbyt słabe. Użyj co najmniej 6 znaków.",
+    "tooManyRequests": "Zbyt wiele prób. Spróbuj ponownie później.",
+    "popupClosed": "Okno logowania zostało zamknięte przed zakończeniem",
+    "differentCredential": "Konto z tym adresem e-mail już istnieje, ale używa innej metody logowania",
+    "network": "Błąd sieci. Sprawdź połączenie i spróbuj ponownie."
   }
 }
