@@ -1,8 +1,10 @@
 name: Unit tests
 
 on:
+  push:
+    branches: [master, develop]
   pull_request:
-    branches: [master]
+    branches: [master, develop]
 
 jobs:
   unit-tests:
@@ -10,15 +12,16 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
       - name: set up node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 20
+          cache: npm
 
       - name: npm install
         run: npm ci
 
-      - name: run unit tests
-        run: npm run check-test
+      - name: run unit tests with coverage
+        run: npm run check-tests-coverage
