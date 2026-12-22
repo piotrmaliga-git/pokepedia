@@ -7,20 +7,20 @@ interface UserLocale {
 
 const Trans = {
   get defaultLocale(): string {
-    return import.meta.env.VITE_DEFAULT_LOCALE as string;
+    return (import.meta.env.VITE_DEFAULT_LOCALE as string | undefined) || 'en';
   },
 
   get supportedLocales(): string[] {
-    return import.meta.env.VITE_SUPPORTED_LOCALES.split(',');
+    return ((import.meta.env.VITE_SUPPORTED_LOCALES as string | undefined) || 'en,pl').split(',');
   },
 
   set currentLocale(newLocale: string) {
-    i18n.global.locale.value = newLocale;
+    i18n.global.locale.value = newLocale as typeof i18n.global.locale.value;
+    document.documentElement.setAttribute('lang', newLocale);
   },
 
   async switchLanguage(newLocale: string): Promise<void> {
     Trans.currentLocale = newLocale;
-    document.querySelector('html')!.setAttribute('lang', newLocale);
     localStorage.setItem('user-locale', newLocale);
   },
 
@@ -29,7 +29,7 @@ const Trans = {
   },
 
   getUserLocale(): UserLocale {
-    const locale = window.navigator.language || window.navigator.language || Trans.defaultLocale;
+    const locale = window.navigator.language || Trans.defaultLocale;
 
     return {
       locale: locale,

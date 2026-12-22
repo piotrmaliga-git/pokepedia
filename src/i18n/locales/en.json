@@ -5,10 +5,397 @@
   },
   "nav": {
     "about": "About",
-    "pokedex": "Pokédex",
+    "pokedex": "Pokedex",
     "gamesAndApps": "Games & Apps",
     "tradingCardGame": "Trading Card Game",
     "contact": "Contact",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "label": "Main",
+    "openMenu": "Open main menu",
+    "closeMenu": "Close main menu"
+  },
+  "language": {
+    "label": "Language",
+    "current": "Language: {language}",
+    "choose": "Choose language"
+  },
+  "common": {
+    "tryAgain": "Try again",
+    "close": "Close",
+    "sending": "Sending…",
+    "or": "or",
+    "opensInNewTab": "(opens in a new tab)",
+    "homeLink": "Poképedia – home",
+    "logoAlt": "Poképedia logo"
+  },
+  "meta": {
+    "homeTitle": "Poképedia – a website for Pokemon geeks",
+    "titleTemplate": "Poképedia {'|'} {title}",
+    "titles": {
+      "home": "Home",
+      "signin": "Sign in",
+      "signup": "Sign up",
+      "forgotPassword": "Forgot password",
+      "notFound": "Page not found"
+    }
+  },
+  "hero": {
+    "title": "Discover, collect and play",
+    "text": "Browse the full Pokedex, explore Pokemon games and apps, and learn how the Trading Card Game works",
+    "browse": "Browse the Pokedex",
+    "contact": "Contact",
+    "imageAlt": "Snorlax, the big sleepy Pokemon, sitting with its eyes closed"
+  },
+  "about": {
+    "title": "A website for Pokemon geeks",
+    "intro": "Poképedia brings the basics of the Pokemon world together in one place, whether you caught your first Pokemon yesterday or have been a Trainer for years",
+    "franchise": "Pokemon is about creatures that Trainers catch, train and battle with. It includes video games, a trading card game, an animated series and films.",
+    "features": {
+      "pokedex": {
+        "title": "Pokedex",
+        "text": "Browse the full National Pokedex, {count} Pokemon per page by default. Search by name or number, filter by type, sort, and open a card for details. Needs an internet connection."
+      },
+      "games": {
+        "title": "Games & Apps",
+        "text": "A quick look at the main games, mobile apps and spin-offs"
+      },
+      "tcg": {
+        "title": "Trading Card Game",
+        "text": "Learn the card types and how collecting and playing work"
+      },
+      "contact": {
+        "title": "Get in touch",
+        "text": "Send feedback or a question with the contact form. No account needed."
+      }
+    }
+  },
+  "pokedex": {
+    "intro": "The full National Pokedex, loaded live from PokeAPI. It shows {count} Pokemon per page by default; you can change this with “Pokemon per page”. Search by name or number, filter by type, sort, and select a card for details. You need an internet connection.",
+    "search": {
+      "label": "Search Pokemon by name or number",
+      "placeholder": "e.g. Charizard or 6"
+    },
+    "filter": {
+      "label": "Type",
+      "all": "All types",
+      "loading": "Loading types… The type filter will be available in a moment.",
+      "error": "Type filters and badges could not be loaded. Search, sorting and pages still work.",
+      "retry": "Retry types"
+    },
+    "sort": {
+      "label": "Sort by",
+      "options": {
+        "number-asc": "Number (lowest first)",
+        "number-desc": "Number (highest first)",
+        "name-asc": "Name (A–Z)",
+        "name-desc": "Name (Z–A)"
+      }
+    },
+    "pageSize": {
+      "label": "Pokemon per page"
+    },
+    "status": {
+      "loading": "Loading the Pokedex…",
+      "empty": "No Pokemon match your search. Try another name or type.",
+      "showing": "Showing {start}–{end} of {total} Pokemon | Showing {start}–{end} of {total} Pokemon"
+    },
+    "indexError": "We could not load the Pokedex. Check your internet connection and try again.",
+    "card": {
+      "artworkAlt": "{name} artwork",
+      "showDetails": "Show details for {name}"
+    },
+    "types": {
+      "Normal": "Normal",
+      "Fire": "Fire",
+      "Water": "Water",
+      "Grass": "Grass",
+      "Electric": "Electric",
+      "Ice": "Ice",
+      "Fighting": "Fighting",
+      "Poison": "Poison",
+      "Ground": "Ground",
+      "Flying": "Flying",
+      "Psychic": "Psychic",
+      "Bug": "Bug",
+      "Rock": "Rock",
+      "Ghost": "Ghost",
+      "Dragon": "Dragon",
+      "Dark": "Dark",
+      "Steel": "Steel",
+      "Fairy": "Fairy"
+    },
+    "stats": {
+      "hp": "HP",
+      "attack": "Attack",
+      "defense": "Defense",
+      "special-attack": "Sp. Atk",
+      "special-defense": "Sp. Def",
+      "speed": "Speed"
+    }
+  },
+  "details": {
+    "close": "Close details",
+    "loading": "Loading details…",
+    "error": "We could not load the details for {name}. Check your internet connection and try again.",
+    "types": "Types",
+    "height": "Height",
+    "weight": "Weight",
+    "abilities": "Abilities",
+    "hidden": "(hidden)",
+    "baseStats": "Base stats"
+  },
+  "pagination": {
+    "label": "Pokedex pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {page}"
+  },
+  "contact": {
+    "title": "Get in touch",
+    "intro": "Found a mistake or have an idea? Send a message with the form below. It goes to the Poképedia maintainer by e-mail.",
+    "form": {
+      "emailLabel": "Your email",
+      "emailPlaceholder": "mail{'@'}example.com",
+      "subjectLabel": "Subject",
+      "subjectPlaceholder": "Let us know how we can help you",
+      "messageLabel": "Your message",
+      "messagePlaceholder": "Leave a comment...",
+      "submit": "Send message",
+      "success": "Thank you! Your message has been sent.",
+      "error": "We could not send your message. Please try again later.",
+      "notConfigured": "Contact form is not configured. Please try again later or reach out another way."
+    }
+  },
+  "validations": {
+    "required": "This field is required",
+    "email": "Enter a valid email address",
+    "minLength": "This field must be at least {min} characters long",
+    "sameAs": "Passwords do not match",
+    "termsAccepted": "You must accept the Terms and Conditions"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": {
+      "what": {
+        "question": "What is Poképedia?",
+        "answer": "A website for Pokemon geeks. It has the full Pokedex, an overview of Pokemon games and apps, and an introduction to the Trading Card Game."
+      },
+      "official": {
+        "question": "Is Poképedia an official Pokemon website?",
+        "answer": "No. It is a fan website. For official news, visit pokemon.com."
+      },
+      "pokemon": {
+        "question": "What is Pokemon?",
+        "answer": "Pokemon, short for “Pocket Monsters”, are creatures that Trainers catch, train and battle with. The franchise includes video games, a trading card game, an animated series and films."
+      },
+      "pokedex": {
+        "question": "Is the Pokedex complete?",
+        "answer": "Yes, as far as PokeAPI goes. It lists the full National Pokedex, {count} Pokemon per page by default (you can change this). Search by name or number, filter by type, sort, and select a card for stats and abilities. Everything is loaded from PokeAPI, so you need an internet connection."
+      },
+      "free": {
+        "question": "Is the site free, and do I need an account?",
+        "answer": "The site is free, and nothing on it is for sale. You do not need an account to browse or to send a message. Sign-in and sign-up pages are there if you want an account."
+      },
+      "languages": {
+        "question": "Which languages are supported?",
+        "answer": "The interface is available in English and Polish. Use the language button in the header to switch. Pokedex data from PokeAPI, such as names and abilities, is shown in English."
+      },
+      "contact": {
+        "question": "How can I contact you?",
+        "answer": "Use the contact form in the “Get in touch” section to send feedback, report a mistake or ask a question"
+      }
+    }
+  },
+  "footer": {
+    "tagline": "A website for Pokemon geeks",
+    "socialMedia": "Social media",
+    "resources": "Resources",
+    "officialSite": "(official site, opens in a new tab)",
+    "communityEncyclopedia": "(community encyclopedia, opens in a new tab)",
+    "legal": "Legal",
+    "privacyPolicy": "Privacy Policy",
+    "terms": "Terms & Conditions"
+  },
+  "legal": {
+    "privacyNotice": "A privacy policy has not been published yet. If you have questions about how your data is handled, please use the contact form on the home page.",
+    "termsNotice": "Terms and conditions have not been published yet. If you have questions, please use the contact form on the home page."
+  },
+  "games": {
+    "title": "Play the Pokemon world",
+    "intro": "You can play Pokemon on consoles and on your phone. Pick a category to learn more.",
+    "videoTitle": "Pokemon GO - Get Up and Go!",
+    "tablistLabel": "Pokemon games and apps",
+    "tabs": {
+      "main": {
+        "label": "Main-series games",
+        "intro": "The core role-playing games have been on Nintendo consoles since the 1990s. You explore a region, catch Pokemon, challenge Gym Leaders and aim for the Champion title.",
+        "items": {
+          "catch": {
+            "name": "Catch and train",
+            "text": "build a team of Pokemon and help them grow stronger and evolve"
+          },
+          "battle": {
+            "name": "Battle",
+            "text": "fight in turn-based battles where a Pokemon’s type decides its strengths and weaknesses"
+          },
+          "generations": {
+            "name": "New generations",
+            "text": "each generation usually brings a new region and new Pokemon to discover"
+          }
+        }
+      },
+      "apps": {
+        "label": "Mobile apps",
+        "intro": "Several official apps bring Pokemon to your phone. Availability depends on your country and device.",
+        "items": {
+          "go": {
+            "name": "Pokemon GO",
+            "text": "find and catch Pokemon in the real world using your phone’s location"
+          },
+          "home": {
+            "name": "Pokemon HOME",
+            "text": "a cloud service for storing Pokemon and moving them between compatible games"
+          },
+          "tcgLive": {
+            "name": "Pokemon TCG Live",
+            "text": "the digital version of the Pokemon Trading Card Game"
+          }
+        }
+      },
+      "spinoffs": {
+        "label": "Spin-offs",
+        "intro": "Besides the main series, spin-offs try different styles of play. For example:",
+        "items": {
+          "mysteryDungeon": {
+            "name": "Pokemon Mystery Dungeon",
+            "text": "explore ever-changing dungeons as a Pokemon"
+          },
+          "snap": {
+            "name": "New Pokemon Snap",
+            "text": "photograph Pokemon in their natural habitats"
+          },
+          "unite": {
+            "name": "Pokemon UNITE",
+            "text": "team up with other players in five-on-five battles"
+          }
+        }
+      }
+    }
+  },
+  "tcg": {
+    "title": "The Pokemon Trading Card Game",
+    "intro": "In the Pokemon Trading Card Game (TCG) you collect cards with your favourite Pokemon and play matches against other Trainers. Some people collect for the artwork, others build decks to compete, and many do both.",
+    "cards": {
+      "pokemon": {
+        "title": "Pokemon cards",
+        "text": "The creatures you battle with. Each card shows its type, hit points and attacks."
+      },
+      "trainer": {
+        "title": "Trainer cards",
+        "text": "Items, supporters and stadiums that give you extra options in a match, such as drawing cards or healing"
+      },
+      "energy": {
+        "title": "Energy cards",
+        "text": "The fuel for attacks. Attach Energy to your Pokemon so they can use their moves."
+      }
+    },
+    "howItWorks": "How it works",
+    "steps": {
+      "collect": {
+        "title": "Collect.",
+        "text": "Cards come in booster packs, decks and other products. Trading with friends is part of the fun."
+      },
+      "build": {
+        "title": "Build a deck.",
+        "text": "A standard deck has 60 cards: Pokemon, Trainer and Energy."
+      },
+      "play": {
+        "title": "Play.",
+        "text": "Take turns attacking, and knock out your opponent’s Pokemon to win."
+      }
+    },
+    "outro": "Rules, card sets and products change over time. For the latest information, visit the {link}.",
+    "outroLink": "official Pokemon TCG website"
+  },
+  "theme": {
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
+  },
+  "scrollTop": {
+    "label": "Back to top"
+  },
+  "modal": {
+    "close": "Close modal"
+  },
+  "skipLink": {
+    "label": "Skip to main content"
+  },
+  "notFound": {
+    "title": "404 – Page not found",
+    "text": "This page got away, just like a wild Pokemon. Go back to the home page.",
+    "back": "Back to Homepage"
+  },
+  "auth": {
+    "backHome": "Back to the home page",
+    "signOut": "Sign Out",
+    "fields": {
+      "email": "Your email",
+      "emailPlaceholder": "mail{'@'}example.com",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "firstName": "First name",
+      "firstNamePlaceholder": "John",
+      "lastName": "Last name",
+      "lastNamePlaceholder": "Doe"
+    },
+    "signIn": {
+      "link": "Sign in",
+      "title": "Sign in to your account",
+      "withGoogle": "Sign in with Google",
+      "withFacebook": "Sign in with Facebook",
+      "remember": "Remember me",
+      "forgotPassword": "Forgot password?",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "noAccount": "Don't have an account yet?"
+    },
+    "signUp": {
+      "link": "Sign up",
+      "title": "Create an account",
+      "acceptTerms": "I accept the",
+      "termsLink": "Terms and Conditions",
+      "submit": "Create an account",
+      "submitting": "Creating account…",
+      "haveAccount": "Already have an account?",
+      "signInLink": "Login here",
+      "successComplete": "Account created and you are signed in. We sent a verification email to {email}. Redirecting to the home page…",
+      "successPartial": "Account created and you are signed in",
+      "profileWarning": "Your account was created, but we couldn't save your name to your profile",
+      "verificationWarning": "Your account was created, but we couldn't send the verification email",
+      "resend": "Resend verification email",
+      "resendSuccess": "Verification email sent to {email}",
+      "continueHome": "Continue to home"
+    },
+    "forgotPassword": {
+      "title": "Change Password",
+      "submit": "Reset password",
+      "backToSignIn": "Back to Login",
+      "success": "If an account exists for {email}, a password reset email has been sent"
+    }
+  },
+  "authErrors": {
+    "generic": "Something went wrong. Please try again.",
+    "notConfigured": "Authentication is not configured. Set the VITE_FIREBASE_* environment variables (see .env.example).",
+    "noUser": "You need to be signed in to do this. Please sign in and try again.",
+    "invalidEmail": "The email address is not valid",
+    "userDisabled": "This account has been disabled",
+    "userNotFound": "No account found with this email",
+    "invalidCredentials": "Incorrect email or password",
+    "emailInUse": "An account with this email already exists",
+    "weakPassword": "The password is too weak. Use at least 6 characters.",
+    "tooManyRequests": "Too many attempts. Please try again later.",
+    "popupClosed": "The sign-in window was closed before finishing",
+    "differentCredential": "An account already exists with the same email but a different sign-in method",
+    "network": "Network error. Check your connection and try again."
   }
 }

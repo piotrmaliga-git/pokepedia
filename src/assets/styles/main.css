@@ -5,41 +5,135 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
   }
+
   body {
     font-family: 'Rubik', sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c62a08;
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible,
+  header :focus-visible,
+  footer :focus-visible {
+    outline-color: #ff6b4a;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    --tw-ring-color: #c62a08;
+    border-color: #c62a08;
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    color: #c62a08;
   }
 }
 
 @layer components {
   .navbar-link {
-    @apply block rounded py-2 pl-3 pr-48 text-gray-700 hover:bg-gray-200 xl:p-0 xl:text-white xl:hover:scale-105 xl:hover:bg-transparent xl:hover:text-red-600;
+    @apply block rounded px-3 py-2 text-gray-700 hover:bg-gray-200 xl:p-0 xl:text-white xl:underline xl:decoration-transparent xl:decoration-2 xl:underline-offset-8 xl:transition-colors xl:hover:bg-transparent xl:hover:decoration-pokeball-red-light;
   }
 
   .navbar-link--dark {
-    @apply dark:text-gray-400 dark:hover:bg-gray-600 dark:hover:text-white dark:xl:text-white dark:xl:hover:bg-transparent dark:xl:hover:text-red-600;
+    @apply dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white dark:xl:text-white dark:xl:hover:bg-transparent;
   }
 
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center rounded-lg text-sm font-medium text-white;
+    @apply inline-flex cursor-pointer items-center justify-center rounded-lg border border-white/40 text-sm font-medium text-white transition-colors hover:bg-white/10;
   }
 
   .btn--red {
-    @apply bg-red-600;
+    @apply border-pokeball-red-dark bg-pokeball-red-dark hover:border-pokeball-red-deep hover:bg-pokeball-red-deep;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg border border-pokeball-red-dark bg-pokeball-red-dark px-5 py-3 text-center text-base font-medium text-white transition-colors hover:border-pokeball-red-deep hover:bg-pokeball-red-deep disabled:opacity-60;
+  }
+
+  .btn-light {
+    @apply inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-5 py-3 text-center text-base font-medium text-gray-900 transition-colors hover:bg-gray-200;
   }
 
   .theme-btn {
-    @apply bg-yellow-400 text-stone-900 hover:bg-yellow-500;
+    @apply bg-white/10 text-white ring-1 ring-white/40 hover:bg-white/20;
   }
 
-  .theme-btn--dark {
-    @apply bg-violet-600 text-white hover:bg-violet-700;
+  .card {
+    @apply rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800;
   }
 }
 
-/* scrollbar */
+@keyframes pokeball-wobble {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-12deg);
+  }
+  45% {
+    transform: rotate(10deg);
+  }
+  70% {
+    transform: rotate(-5deg);
+  }
+}
 
-/* general */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 500ms ease-out, transform 500ms ease-out;
+  }
+
+  .reveal.reveal--visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lift {
+    transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+  }
+
+  .lift:hover {
+    transform: translateY(-3px);
+  }
+
+  .wobble:hover {
+    animation: pokeball-wobble 700ms ease-in-out;
+  }
+
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: opacity 200ms ease-out, transform 200ms ease-out;
+  }
+
+  .fade-enter-from,
+  .fade-leave-to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -59,7 +153,6 @@
   background-color: #b3b3b3;
 }
 
-/* for other browsers */
 * {
   scrollbar-width: thin;
   scrollbar-color: #cdcdcd #f3f4f6;

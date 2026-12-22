@@ -1,131 +1,78 @@
 <template>
-  <div class="mb-4 border-b border-gray-200 dark:border-gray-700">
-    <ul
-      class="-mb-px flex flex-wrap text-center font-medium"
-      id="myTab"
-      data-tabs-toggle="#myTabContent"
-      role="tablist">
-      <li
-        class="mr-2"
-        role="presentation">
+  <div>
+    <div class="mb-4 border-b border-gray-300 dark:border-gray-700">
+      <div
+        class="-mb-px flex flex-wrap"
+        role="tablist"
+        :aria-label="t('games.tablistLabel')">
         <button
-          class="inline-block rounded-t-lg border-b-2 border-transparent p-4 hover:border-gray-300 hover:text-gray-600 dark:hover:text-gray-300"
-          id="profile-tab"
-          data-tabs-target="#profile"
+          v-for="(tab, index) in tabs"
+          :id="`games-tab-${tab.id}`"
+          :key="tab.id"
           type="button"
           role="tab"
-          aria-controls="profile"
-          aria-selected="false">
-          Profile
+          :aria-selected="selected === tab.id"
+          :aria-controls="`games-panel-${tab.id}`"
+          :tabindex="selected === tab.id ? 0 : -1"
+          class="inline-block rounded-t-lg border-b-2 px-4 py-3 text-base font-medium transition-colors"
+          :class="
+            selected === tab.id
+              ? 'border-pokeball-red-dark text-pokeball-red-dark dark:border-pokeball-red-light dark:text-pokeball-red-light'
+              : 'border-transparent text-gray-600 hover:border-gray-400 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white'
+          "
+          @click="selected = tab.id"
+          @keydown.right.prevent="focusTab(index + 1)"
+          @keydown.left.prevent="focusTab(index - 1)">
+          {{ t(`games.tabs.${tab.id}.label`) }}
         </button>
-      </li>
-      <li
-        class="mr-2"
-        role="presentation">
-        <button
-          class="inline-block rounded-t-lg border-b-2 border-transparent p-4 hover:border-gray-300 hover:text-gray-600 dark:hover:text-gray-300"
-          id="dashboard-tab"
-          data-tabs-target="#dashboard"
-          type="button"
-          role="tab"
-          aria-controls="dashboard"
-          aria-selected="false">
-          Dashboard
-        </button>
-      </li>
-      <li
-        class="mr-2"
-        role="presentation">
-        <button
-          class="inline-block rounded-t-lg border-b-2 border-transparent p-4 hover:border-gray-300 hover:text-gray-600 dark:hover:text-gray-300"
-          id="settings-tab"
-          data-tabs-target="#settings"
-          type="button"
-          role="tab"
-          aria-controls="settings"
-          aria-selected="false">
-          Settings
-        </button>
-      </li>
-      <li role="presentation">
-        <button
-          class="inline-block rounded-t-lg border-b-2 border-transparent p-4 hover:border-gray-300 hover:text-gray-600 dark:hover:text-gray-300"
-          id="contacts-tab"
-          data-tabs-target="#contacts"
-          type="button"
-          role="tab"
-          aria-controls="contacts"
-          aria-selected="false">
-          Contacts
-        </button>
-      </li>
-    </ul>
-  </div>
-  <div id="myTabContent">
-    <div
-      class="hidden rounded-lg bg-gray-50 p-4 dark:bg-gray-800"
-      id="profile"
-      role="tabpanel"
-      aria-labelledby="profile-tab">
-      <p class="text-gray-500 dark:text-gray-400">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi condimentum ornare eros id
-        gravida. Mauris dignissim urna ut mauris egestas feugiat. Vivamus augue elit, sagittis ac
-        nulla eu, aliquam aliquet enim. Nulla vitae urna sapien. Vestibulum magna ligula, bibendum
-        in nibh ut, convallis fermentum odio. Aenean sit amet volutpat diam. Suspendisse sed dolor
-        non leo cursus congue. Donec at luctus mauris, vel ultrices lacus. Curabitur nec sagittis
-        mauris. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Id, et accusantium. Et rem
-      </p>
+      </div>
     </div>
+
     <div
-      class="hidden rounded-lg bg-gray-50 p-4 dark:bg-gray-800"
-      id="dashboard"
+      v-for="tab in tabs"
+      v-show="selected === tab.id"
+      :id="`games-panel-${tab.id}`"
+      :key="tab.id"
       role="tabpanel"
-      aria-labelledby="dashboard-tab">
-      <p class="text-gray-500 dark:text-gray-400">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi condimentum ornare eros id
-        gravida. Mauris dignissim urna ut mauris egestas feugiat. Vivamus augue elit, sagittis ac
-        nulla eu, aliquam aliquet enim. Nulla vitae urna sapien. Vestibulum magna ligula, bibendum
-        in nibh ut, convallis fermentum odio. Aenean sit amet volutpat diam. Suspendisse sed dolor
-        non leo cursus congue. Donec at luctus mauris, vel ultrices lacus. Curabitur nec sagittis
-        mauris. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Id, et accusantium. Et rem
-      </p>
-    </div>
-    <div
-      class="hidden rounded-lg bg-gray-50 p-4 dark:bg-gray-800"
-      id="settings"
-      role="tabpanel"
-      aria-labelledby="settings-tab">
-      <p class="text-gray-500 dark:text-gray-400">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi condimentum ornare eros id
-        gravida. Mauris dignissim urna ut mauris egestas feugiat. Vivamus augue elit, sagittis ac
-        nulla eu, aliquam aliquet enim. Nulla vitae urna sapien. Vestibulum magna ligula, bibendum
-        in nibh ut, convallis fermentum odio. Aenean sit amet volutpat diam. Suspendisse sed dolor
-        non leo cursus congue. Donec at luctus mauris, vel ultrices lacus. Curabitur nec sagittis
-        mauris. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Id, et accusantium. Et rem
-      </p>
-    </div>
-    <div
-      class="hidden rounded-lg bg-gray-50 p-4 dark:bg-gray-800"
-      id="contacts"
-      role="tabpanel"
-      aria-labelledby="contacts-tab">
-      <p class="text-gray-500 dark:text-gray-400">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi condimentum ornare eros id
-        gravida. Mauris dignissim urna ut mauris egestas feugiat. Vivamus augue elit, sagittis ac
-        nulla eu, aliquam aliquet enim. Nulla vitae urna sapien. Vestibulum magna ligula, bibendum
-        in nibh ut, convallis fermentum odio. Aenean sit amet volutpat diam. Suspendisse sed dolor
-        non leo cursus congue. Donec at luctus mauris, vel ultrices lacus. Curabitur nec sagittis
-        mauris. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Id, et accusantium. Et rem
-      </p>
+      :aria-labelledby="`games-tab-${tab.id}`"
+      tabindex="0"
+      class="card p-5 text-base">
+      <p class="mb-3 text-gray-700 dark:text-gray-200">{{ t(`games.tabs.${tab.id}.intro`) }}</p>
+      <ul class="list-disc space-y-2 pl-5 text-gray-600 dark:text-gray-300">
+        <li
+          v-for="item in tab.items"
+          :key="item">
+          <strong class="font-semibold text-gray-900 dark:text-white">{{
+            t(`games.tabs.${tab.id}.items.${item}.name`)
+          }}</strong>
+          – {{ t(`games.tabs.${tab.id}.items.${item}.text`) }}
+        </li>
+      </ul>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted } from 'vue';
-import { initFlowbite } from 'flowbite';
+import { ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 
-onMounted(() => {
-  initFlowbite();
-});
+interface GameTab {
+  id: 'main' | 'apps' | 'spinoffs';
+  items: string[];
+}
+
+const { t } = useI18n();
+
+const tabs: GameTab[] = [
+  { id: 'main', items: ['catch', 'battle', 'generations'] },
+  { id: 'apps', items: ['go', 'home', 'tcgLive'] },
+  { id: 'spinoffs', items: ['mysteryDungeon', 'snap', 'unite'] },
+];
+const selected = ref(tabs[0].id);
+
+const focusTab = (index: number): void => {
+  const next = tabs[(index + tabs.length) % tabs.length];
+  selected.value = next.id;
+  document.getElementById(`games-tab-${next.id}`)?.focus();
+};
 </script>

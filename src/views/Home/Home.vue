@@ -1,6 +1,9 @@
 <template>
   <Header />
-  <main class="relative bg-theme-light dark:bg-theme-dark">
+  <main
+    id="main-content"
+    tabindex="-1"
+    class="relative bg-theme-light focus:outline-none dark:bg-theme-dark">
     <About />
     <Pokedex />
     <GamesAndApps />

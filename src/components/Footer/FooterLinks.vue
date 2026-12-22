@@ -1,83 +1,74 @@
 <template>
-  <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 sm:gap-6">
+  <div class="grid grid-cols-2 gap-8 sm:gap-12">
     <div>
-      <h2 class="mb-6 text-sm font-semibold uppercase text-gray-800">Resources</h2>
-      <ul class="font-medium text-white">
-        <li class="mb-4">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-pokeball-red-light">
+        {{ t('footer.resources') }}
+      </h2>
+      <ul class="space-y-3 font-medium">
+        <li>
           <a
             href="https://www.pokemon.com/us"
             target="_blank"
-            class="hover:underline"
-            >Pokemon</a
+            rel="noopener noreferrer"
+            class="inline-block py-1 hover:text-white hover:underline"
+            >Pokemon.com<span class="sr-only"> {{ t('footer.officialSite') }}</span></a
           >
         </li>
         <li>
           <a
-            href="https://bulbagarden.net"
+            href="https://bulbapedia.bulbagarden.net"
             target="_blank"
-            class="hover:underline"
-            >Bulbagarden</a
+            rel="noopener noreferrer"
+            class="inline-block py-1 hover:text-white hover:underline"
+            >Bulbapedia<span class="sr-only"> {{ t('footer.communityEncyclopedia') }}</span></a
           >
         </li>
       </ul>
     </div>
     <div>
-      <h2 class="mb-6 text-sm font-semibold uppercase text-gray-800">Follow us</h2>
-      <ul class="font-medium text-white">
-        <li class="mb-4">
-          <a
-            href="https://github.com/piotrmaliga-git/pokepedia"
-            target="_blank"
-            class="hover:underline"
-            >Github</a
-          >
-        </li>
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-pokeball-red-light">
+        {{ t('footer.legal') }}
+      </h2>
+      <ul class="space-y-3 font-medium">
         <li>
-          <a
-            href="https://discord.gg"
-            target="_blank"
-            class="hover:underline"
-            >Discord</a
-          >
-        </li>
-      </ul>
-    </div>
-    <div>
-      <h2 class="mb-6 text-sm font-semibold uppercase text-gray-800">Legal</h2>
-      <ul class="font-medium text-white">
-        <li class="mb-4">
-          <a
-            class="hover:underline"
+          <button
+            type="button"
+            class="inline-block py-1 text-left hover:text-white hover:underline"
             data-modal-target="policy-modal"
-            data-modal-toggle="policy-modal"
-            >Privacy Policy</a
-          >
+            data-modal-toggle="policy-modal">
+            {{ t('footer.privacyPolicy') }}
+          </button>
         </li>
-        <Modal
-          id="policy-modal"
-          dataModalHide="policy-modal"
-          tabindex="-1"
-          headingTitle="Privacy Policy"
-          text="Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia voluptatum illo porro non quos. Quidem, excepturi molestias? Voluptate recusandae incidunt velit. Necessitatibus sit, quos nesciunt nemo delectus consequatur. Neque, perferendis." />
         <li>
-          <a
-            class="hover:underline"
+          <button
+            type="button"
+            class="inline-block py-1 text-left hover:text-white hover:underline"
             data-modal-target="term-and-conditions-modal"
-            data-modal-toggle="term-and-conditions-modal"
-            >Terms &amp; Conditions</a
-          >
+            data-modal-toggle="term-and-conditions-modal">
+            {{ t('footer.terms') }}
+          </button>
         </li>
-        <Modal
-          id="term-and-conditions-modal"
-          dataModalHide="term-and-conditions-modal"
-          tabindex="-1"
-          headingTitle="Terms &amp; Conditions"
-          text="Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia voluptatum illo porro non quos. Quidem, excepturi molestias? Voluptate recusandae incidunt velit. Necessitatibus sit, quos nesciunt nemo delectus consequatur. Neque, perferendis." />
       </ul>
+      <Modal
+        id="policy-modal"
+        dataModalHide="policy-modal"
+        tabindex="-1"
+        :headingTitle="t('footer.privacyPolicy')"
+        :text="t('legal.privacyNotice')" />
+      <Modal
+        id="term-and-conditions-modal"
+        dataModalHide="term-and-conditions-modal"
+        tabindex="-1"
+        :headingTitle="t('footer.terms')"
+        :text="t('legal.termsNotice')" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import Modal from '@shared/Modal/Modal.vue';
+
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 </script>

@@ -3,5 +3,5 @@ export interface ModalProps {
   dataModalHide: string;
   tabindex: string;
   headingTitle: string;
-  text: string;
+  text?: string;
 }
