@@ -1,11 +1,14 @@
 <template>
-  <header class="bg-black/60 bg-hero bg-cover bg-fixed bg-center bg-no-repeat bg-blend-multiply">
+  <header
+    class="bg-pokeball-dark/75 bg-hero bg-cover bg-fixed bg-center bg-no-repeat bg-blend-multiply">
     <Navbar />
     <Hero />
   </header>
+  <PokeballDivider />
 </template>
 
 <script setup lang="ts">
 import Navbar from '@components/Header/Navbar/Navbar.vue';
 import Hero from '@components/Header/Hero.vue';
+import PokeballDivider from '@shared/Pokeball/PokeballDivider.vue';
 </script>

@@ -1,6 +1,6 @@
 export interface ImageProps {
   src: string;
   alt: string;
-  class: string;
+  imgClass?: string;
   figcaption?: string | null;
 }

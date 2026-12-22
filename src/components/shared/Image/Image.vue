@@ -1,7 +1,7 @@
 <template>
   <figure>
     <img
-      :class="class"
+      :class="imgClass"
       :alt="alt"
       :src="src" />
     <figcaption v-if="figcaption">{{ figcaption }}</figcaption>

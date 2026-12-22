@@ -1,13 +1,13 @@
 <template>
-  <section id="contact">
-    <div class="mx-auto max-w-screen-md px-4 py-8 lg:py-16">
-      <h2
-        class="mb-4 text-center text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-        Contact Us
-      </h2>
-      <p class="mb-8 text-center font-light text-gray-500 dark:text-gray-400 sm:text-xl lg:mb-16">
-        We're here to assist you, so whether you have feedback to share or questions to ask, please
-        reach out to us – we're just a message away!
+  <section
+    id="contact"
+    class="bg-theme-light dark:bg-theme-dark">
+    <div
+      v-reveal
+      class="mx-auto max-w-screen-md px-4 py-12 lg:px-6 lg:py-20">
+      <SectionTitle centered>{{ t('contact.title') }}</SectionTitle>
+      <p class="mb-8 text-center text-gray-600 dark:text-gray-300 sm:text-lg lg:mb-12">
+        {{ t('contact.intro') }}
       </p>
       <ContactForm />
     </div>
@@ -16,4 +16,10 @@
 
 <script setup lang="ts">
 import ContactForm from '@components/Contact/ContactForm.vue';
+import SectionTitle from '@shared/SectionTitle/SectionTitle.vue';
+
+import { useI18n } from 'vue-i18n';
+import { vReveal } from '@/directives/reveal';
+
+const { t } = useI18n();
 </script>

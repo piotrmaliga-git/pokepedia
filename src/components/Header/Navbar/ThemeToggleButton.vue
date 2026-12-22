@@ -1,12 +1,14 @@
 <template>
   <button
     @click="toggleDark()"
-    class="mr-2 rounded-lg p-2"
-    :class="isDark ? 'theme-btn' : 'theme-btn--dark'">
+    type="button"
+    :aria-label="isDark ? $t('theme.toLight') : $t('theme.toDark')"
+    class="theme-btn mr-2 rounded-lg p-2">
     <Icon
       :icon="isDark ? 'bi:sun' : 'ph:moon-fill'"
       width="21"
-      height="21" />
+      height="21"
+      aria-hidden="true" />
   </button>
 </template>
 

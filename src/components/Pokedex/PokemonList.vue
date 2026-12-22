@@ -1,153 +1,68 @@
 <template>
-  <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-    <div
-      class="flex cursor-pointer flex-col items-center justify-center rounded-lg bg-gray-200 p-10">
-      <img
-        class="mb-2 h-40"
-        src="https://unpkg.com/pokeapi-sprites@2.0.2/sprites/pokemon/other/dream-world/1.svg"
-        alt="" />
-      <h2 class="text-3xl font-normal capitalize">Bulbasaur</h2>
-      <p class="py-2 text-black">#0001</p>
-      <p class="text-sm text-white">
-        <span class="mr-2 rounded-md bg-[#9BCC50] px-2 py-1 text-gray-600">Grass</span>
-        <span class="rounded-md bg-[#B97FC9] px-2 py-1">Poison</span>
+  <ul
+    class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(9rem,calc((100%_-_3*0.75rem)/4))),1fr))] gap-3 sm:grid-cols-[repeat(auto-fill,minmax(min(100%,max(9rem,calc((100%_-_3*1rem)/4))),1fr))] sm:gap-4"
+    :aria-busy="busy ? 'true' : undefined">
+    <li
+      v-for="entry in pokemon"
+      :key="entry.id"
+      class="card lift relative flex min-w-0 flex-col items-center justify-center border-gray-300 bg-gray-100 p-3 text-center hover:shadow-lg dark:border-gray-700 dark:bg-gray-800 sm:p-4">
+      <div class="mb-2 flex size-24 items-center justify-center sm:size-28">
+        <Pokeball
+          v-if="failed.has(entry.id)"
+          class="size-16 text-gray-400 dark:text-gray-500"
+          data-test="pokemon-fallback" />
+        <img
+          v-else
+          class="size-24 object-contain sm:size-28"
+          :src="spriteUrl(entry.id)"
+          :alt="t('pokedex.card.artworkAlt', { name: entry.name })"
+          width="112"
+          height="112"
+          loading="lazy"
+          decoding="async"
+          @error="failed.add(entry.id)" />
+      </div>
+      <h3 class="max-w-full break-words text-lg font-bold text-gray-900 dark:text-white">
+        <button
+          type="button"
+          :aria-label="t('pokedex.card.showDetails', { name: entry.name })"
+          aria-haspopup="dialog"
+          class="cursor-pointer after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-pokeball-red-dark dark:focus-visible:after:outline-pokeball-red-light"
+          @click="emit('select', entry, $event)">
+          {{ entry.name }}
+        </button>
+      </h3>
+      <p class="py-1 text-sm text-gray-600 dark:text-gray-300">
+        {{ formatPokedexNumber(entry.id) }}
       </p>
-    </div>
-    <div
-      class="flex cursor-pointer flex-col items-center justify-center rounded-lg bg-gray-200 p-10">
-      <img
-        class="mb-2 h-40"
-        src="https://unpkg.com/pokeapi-sprites@2.0.2/sprites/pokemon/other/dream-world/2.svg"
-        alt="" />
-      <h2 class="text-3xl font-normal capitalize">Ivysaur</h2>
-      <p class="py-2 text-black">#0002</p>
-      <p class="text-sm text-white">
-        <span class="mr-2 rounded-md bg-[#9BCC50] px-2 py-1 text-gray-600">Grass</span>
-        <span class="rounded-md bg-[#B97FC9] px-2 py-1">Poison</span>
+      <p
+        v-if="entry.types?.length"
+        class="flex flex-wrap justify-center gap-1.5 text-xs font-medium sm:text-sm">
+        <span
+          v-for="type in entry.types"
+          :key="type"
+          class="rounded-md px-2 py-0.5"
+          :style="{ backgroundColor: TYPE_COLORS[type].bg, color: TYPE_COLORS[type].text }"
+          >{{ t(`pokedex.types.${type}`) }}</span
+        >
       </p>
-    </div>
-    <div
-      class="flex cursor-pointer flex-col items-center justify-center rounded-lg bg-gray-200 p-10">
-      <img
-        class="mb-2 h-40"
-        src="https://unpkg.com/pokeapi-sprites@2.0.2/sprites/pokemon/other/dream-world/3.svg"
-        alt="" />
-      <h2 class="text-3xl font-normal capitalize">Venusaur</h2>
-      <p class="py-2 text-black">#0003</p>
-      <p class="text-sm text-white">
-        <span class="mr-2 rounded-md bg-[#9BCC50] px-2 py-1 text-gray-600">Grass</span>
-        <span class="rounded-md bg-[#B97FC9] px-2 py-1">Poison</span>
-      </p>
-    </div>
-    <div
-      class="flex cursor-pointer flex-col items-center justify-center rounded-lg bg-gray-200 p-10">
-      <img
-        class="mb-2 h-40"
-        src="https://unpkg.com/pokeapi-sprites@2.0.2/sprites/pokemon/other/dream-world/4.svg"
-        alt="" />
-      <h2 class="text-3xl font-normal capitalize">Charmander</h2>
-      <p class="py-2 text-black">#0004</p>
-      <p class="text-sm text-white">
-        <span class="mr-2 rounded-md bg-[#FD7D24] px-2 py-1">Fire</span>
-      </p>
-    </div>
-    <div
-      class="flex cursor-pointer flex-col items-center justify-center rounded-lg bg-gray-200 p-10">
-      <img
-        class="mb-2 h-40"
-        src="https://unpkg.com/pokeapi-sprites@2.0.2/sprites/pokemon/other/dream-world/5.svg"
-        alt="" />
-      <h2 class="text-3xl font-normal capitalize">Charmeleon</h2>
-      <p class="py-2 text-black">#0005</p>
-      <p class="text-sm text-white">
-        <span class="mr-2 rounded-md bg-[#FD7D24] px-2 py-1">Fire</span>
-      </p>
-    </div>
-    <div
-      class="flex cursor-pointer flex-col items-center justify-center rounded-lg bg-gray-200 p-10">
-      <img
-        class="mb-2 h-40"
-        src="https://unpkg.com/pokeapi-sprites@2.0.2/sprites/pokemon/other/dream-world/6.svg"
-        alt="" />
-      <h2 class="text-3xl font-normal capitalize">Charizard</h2>
-      <p class="py-2 text-black">#0006</p>
-      <p class="text-sm text-white">
-        <span class="mr-2 rounded-md bg-[#FD7D24] px-2 py-1">Fire</span>
-        <span class="rounded-md bg-[#BDB9B8] px-2 py-1">Flying</span>
-      </p>
-    </div>
-    <div
-      class="flex cursor-pointer flex-col items-center justify-center rounded-lg bg-gray-200 p-10">
-      <img
-        class="mb-2 h-40"
-        src="https://unpkg.com/pokeapi-sprites@2.0.2/sprites/pokemon/other/dream-world/7.svg"
-        alt="" />
-      <h2 class="text-3xl font-normal capitalize">Squirtle</h2>
-      <p class="py-2 text-center text-black">#0007</p>
-      <p class="text-sm text-white">
-        <span class="mr-2 rounded-md bg-[#4592C4] px-2 py-1">Water</span>
-      </p>
-    </div>
-    <div
-      class="flex cursor-pointer flex-col items-center justify-center rounded-lg bg-gray-200 p-10">
-      <img
-        class="mb-2 h-40"
-        src="https://unpkg.com/pokeapi-sprites@2.0.2/sprites/pokemon/other/dream-world/8.svg"
-        alt="" />
-      <h2 class="text-3xl font-normal capitalize">Wartortle</h2>
-      <p class="py-2 text-center text-black">#0008</p>
-      <p class="text-sm text-white">
-        <span class="mr-2 rounded-md bg-[#4592C4] px-2 py-1">Water</span>
-      </p>
-    </div>
-    <div
-      class="flex cursor-pointer flex-col items-center justify-center rounded-lg bg-gray-200 p-10">
-      <img
-        class="mb-2 h-40"
-        src="https://unpkg.com/pokeapi-sprites@2.0.2/sprites/pokemon/other/dream-world/9.svg"
-        alt="" />
-      <h2 class="text-3xl font-normal capitalize">Blastoise</h2>
-      <p class="py-2 text-center text-black">#0009</p>
-      <p class="text-sm text-white">
-        <span class="mr-2 rounded-md bg-[#4592C4] px-2 py-1">Water</span>
-      </p>
-    </div>
-    <div
-      class="flex cursor-pointer flex-col items-center justify-center rounded-lg bg-gray-200 p-10">
-      <img
-        class="mb-2 h-40"
-        src="https://unpkg.com/pokeapi-sprites@2.0.2/sprites/pokemon/other/dream-world/10.svg"
-        alt="" />
-      <h2 class="text-3xl font-normal capitalize">Caterpie</h2>
-      <p class="py-2 text-center text-black">#0010</p>
-      <p class="text-sm text-white">
-        <span class="mr-2 rounded-md bg-[#729F3F] px-2 py-1">Bug</span>
-      </p>
-    </div>
-    <div
-      class="flex cursor-pointer flex-col items-center justify-center rounded-lg bg-gray-200 p-10">
-      <img
-        class="mb-2 h-40"
-        src="https://unpkg.com/pokeapi-sprites@2.0.2/sprites/pokemon/other/dream-world/11.svg"
-        alt="" />
-      <h2 class="text-3xl font-normal capitalize">Metapod</h2>
-      <p class="py-2 text-center text-black">#0011</p>
-      <p class="text-sm text-white">
-        <span class="mr-2 rounded-md bg-[#729F3F] px-2 py-1">Bug</span>
-      </p>
-    </div>
-    <div
-      class="flex cursor-pointer flex-col items-center justify-center rounded-lg bg-gray-200 p-10">
-      <img
-        class="mb-2 h-40"
-        src="https://unpkg.com/pokeapi-sprites@2.0.2/sprites/pokemon/other/dream-world/12.svg"
-        alt="" />
-      <h2 class="text-3xl font-normal capitalize">Butterfree</h2>
-      <p class="py-2 text-center text-black">#0012</p>
-      <p class="text-sm text-white">
-        <span class="mr-2 rounded-md bg-[#729F3F] px-2 py-1">Bug</span>
-        <span class="rounded-md bg-[#BDB9B8] px-2 py-1">Flying</span>
-      </p>
-    </div>
-  </div>
+    </li>
+  </ul>
 </template>
+
+<script setup lang="ts">
+import { reactive } from 'vue';
+import { useI18n } from 'vue-i18n';
+import Pokeball from '@shared/Pokeball/Pokeball.vue';
+import { TYPE_COLORS, formatPokedexNumber, spriteUrl, type PokemonCard } from '@/content/pokemon';
+
+defineProps<{ pokemon: PokemonCard[]; busy?: boolean }>();
+
+const emit = defineEmits<{
+  (e: 'select', pokemon: PokemonCard, event: MouseEvent): void;
+}>();
+
+const { t } = useI18n();
+
+const failed = reactive(new Set<number>());
+</script>
