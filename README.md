@@ -1,46 +1,247 @@
-# pokepedia
+# Poképedia
 
-This template should help get you started developing with Vue 3 in Vite.
+Poképedia is a website for Pokemon geeks, built with Vue 3. It is a single-page
+site fully translated into English and Polish, with light and dark themes, and optional e-mail/Google/Facebook sign-in
+through Firebase.
 
-## Recommended IDE Setup
+Spelling note: the site writes "Pokemon" and "Pokedex" without the accent. Only the brand name "Poképedia" keeps it.
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
+## What the site does today
 
-## Type Support for `.vue` Imports in TS
+- **Home page** with a hero, and sections for About, Pokedex, Games & Apps, Trading Card Game, Contact and FAQ.
+- **Pokedex**: the full National Pokedex (about 1025 species) loaded from [PokeAPI](https://pokeapi.co), 12 per
+  page by default (a "Pokemon per page" select offers 12, 24 or 48 and the choice is remembered in
+  `localStorage`) with accessible pagination, searchable by name or number, filterable by type and sortable by number or name
+  (ascending or descending). Selecting a card opens an accessible
+  **details dialog** (artwork, types, height, weight, abilities, base stats, genus and a description), also loaded
+  live from PokeAPI. Loading, error and retry states are built in and responses are cached in memory. It needs an
+  internet connection.
+- **Games & Apps** overview (main-series games, mobile apps, spin-offs) and a **Trading Card Game** primer.
+- **Contact form** that sends an e-mail through EmailJS.
+- **Accounts** (optional): sign in, sign up (with verification e-mail), forgot password. Not needed to use the site.
+- **Dark mode** (class strategy, remembered by the browser).
+- **English and Polish UI**: every static text, label, message and document title is translated with vue-i18n
+  (Polish plural forms included). The header language menu switches instantly, updates `<html lang>` and is
+  remembered in `localStorage`. Data from PokeAPI (Pokemon names, genus, descriptions, abilities) stays in English.
+- A friendly 404 page.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin) to make the TypeScript language service aware of `.vue` types.
+## Quick start
 
-If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has also implemented a [Take Over Mode](https://github.com/johnsoncodehk/volar/discussions/471#discussioncomment-1361669) that is more performant. You can enable it by the following steps:
-
-1. Disable the built-in TypeScript Extension
-   1. Run `Extensions: Show Built-in Extensions` from VSCode's command palette
-   2. Find `TypeScript and JavaScript Language Features`, right click and select `Disable (Workspace)`
-2. Reload the VSCode window by running `Developer: Reload Window` from the command palette.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vitejs.dev/config/).
-
-## Project Setup
+Requirements: Node.js 20+ and npm.
 
 ```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
+npm ci
+cp .env.example .env.local
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+On Windows PowerShell, use `Copy-Item .env.example .env.local` instead of `cp`.
 
-```sh
-npm run build
+Fill in `.env.local` only for the features you want to try. The app starts without any Firebase or EmailJS
+values:
+
+- Without the Firebase variables, the sign-in, sign-up and forgot-password pages show an "Authentication is not
+  configured" notice and cannot submit. Firebase is never initialised.
+- Without the EmailJS variables, the contact form shows a "not configured" error on submit.
+
+`.env.local` is gitignored. All `VITE_*` variables end up in the client bundle, so use public values only.
+
+### Environment variables
+
+| Variable                            | Needed for | Description                                                       |
+| ----------------------------------- | ---------- | ----------------------------------------------------------------- |
+| `VITE_BASE_URL`                     | app        | Router base path (`/`). Committed in `.env`.                      |
+| `VITE_DEFAULT_LOCALE`               | app        | Default locale (`en`). Committed in `.env`.                       |
+| `VITE_FALLBACK_LOCALE`              | app        | Fallback locale (`pl`). Committed in `.env`.                      |
+| `VITE_SUPPORTED_LOCALES`            | app        | Comma-separated supported locales (`en,pl`). Committed in `.env`. |
+| `VITE_FIREBASE_API_KEY`             | sign-in    | Firebase web API key                                              |
+| `VITE_FIREBASE_AUTH_DOMAIN`         | sign-in    | e.g. `your-project.firebaseapp.com`                               |
+| `VITE_FIREBASE_PROJECT_ID`          | sign-in    | Firebase project id                                               |
+| `VITE_FIREBASE_STORAGE_BUCKET`      | sign-in    | Storage bucket                                                    |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | sign-in    | Messaging sender id                                               |
+| `VITE_FIREBASE_APP_ID`              | sign-in    | Firebase app id                                                   |
+| `VITE_FIREBASE_MEASUREMENT_ID`      | optional   | Enables Google Analytics only when set (and supported)            |
+| `VITE_EMAILJS_SERVICE_ID`           | contact    | EmailJS service id                                                |
+| `VITE_EMAILJS_TEMPLATE_ID`          | contact    | EmailJS template id                                               |
+| `VITE_EMAILJS_PUBLIC_KEY`           | contact    | EmailJS public key                                                |
+
+On Vercel, define the same variables under Project Settings > Environment Variables.
+
+## Scripts
+
+| Script                         | What it does                                                           |
+| ------------------------------ | ---------------------------------------------------------------------- |
+| `npm run dev`                  | Start the Vite dev server                                              |
+| `npm run build`                | Production build (also writes a gitignored `stats.html` bundle report) |
+| `npm run preview`              | Preview the production build                                           |
+| `npm run check-types`          | Type-check with `vue-tsc --noEmit`                                     |
+| `npm run check-lint`           | ESLint without modifying files                                         |
+| `npm run lint`                 | ESLint with `--fix`                                                    |
+| `npm run check-format`         | Prettier check of `./src`                                              |
+| `npm run format`               | Prettier write for `./src`                                             |
+| `npm run check-test`           | Run the unit tests once (`vitest run`)                                 |
+| `npm run check-tests-coverage` | Unit tests with v8 coverage (`coverage/`)                              |
+
+## Testing
+
+Unit tests are colocated: each `*.test.ts` sits next to the component or module it tests (for example
+`src/components/Faq/Faq.test.ts` beside `Faq.vue`). They run with Vitest and happy-dom, and the shared setup
+lives in `src/test/setup.ts`. Tests are type-checked by `vue-tsc` and excluded from coverage. Firebase and EmailJS are mocked, so the
+tests need no network and no environment variables. They cover the auth and contact services, the forms, the
+route guard, i18n (including `<html lang>`), the Pokedex filtering and details, the scroll-reveal directive, the
+FAQ accordion, section titles, footer social links, the skip link, and checks that the page sections contain
+no placeholder text.
+
+## Project structure
+
+```text
+src/
+  assets/            images and global styles (main.css: focus, buttons, motion rules)
+  components/        page sections (About, Pokedex with PokemonDetailsModal, GamesAndApps, TradingCards,
+                     Contact, Faq), Header/Navbar, Footer, ScrollToTopButton and shared pieces
+    shared/          Modal, Pokeball, PokeballDivider, SectionTitle, SkipLink, AuthWrapper, Image, Toast
+  composables/       useAuth, useSignOut
+  content/           static content: Pokemon data and filtering, legal notices
+  directives/        v-reveal (scroll reveal)
+  firebase/          lazy Firebase setup from env variables
+  i18n/              vue-i18n setup, Vuelidate messages and locale files (en, pl)
+  router/            routes, per-route document titles and the auth guard
+  services/          auth.ts (Firebase), contact.ts (EmailJS) and pokeapi.ts (PokeAPI index, types and details, cached)
+  test/              shared unit-test setup (setup.ts); unit tests are colocated as *.test.ts next to the source
+  utils/             small helpers (reduced-motion check)
+  views/             Home, NotFound and the Auth pages
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+## Design notes
 
-```sh
-npm run lint
-```
+- **Poké Ball palette.** Colours are defined in `tailwind.config.js` under `pokeball`: red
+  (`pokeball-red`, plus `-dark`, `-deep` and `-light` variants), white, a dark "band" grey and a button grey.
+  The plain red is for decoration only. White text uses `pokeball-red-dark` (contrast about 5.6:1), and
+  `pokeball-red-light` is the red accent on dark backgrounds. The ball emblem is an inline SVG in
+  `shared/Pokeball/Pokeball.vue`. The default `mono` variant uses `currentColor`, so each call site sets its
+  colour; the `color` variant draws the classic two-colour ball (red top, white bottom, dark band and button ring)
+  from the palette.
+- **Section title.** Every section heading uses `shared/SectionTitle`, which renders just the `h2` (optionally
+  centred). Each section has exactly one `h2`; cards and sub-items use `h3`. The old CSS-drawn `.ball-dot` was
+  removed because it rendered lopsided at small sizes.
+- **Divider.** `shared/Pokeball/PokeballDivider.vue` is a zero-height marker placed exactly on the border between
+  two sections (under the hero and at the top of the footer). A thin red line and the ball are centred on that
+  border and the marker has `z-10`. The earlier version was clipped because the ball was taller than its
+  container and the following `relative` `main` painted over it. A zero-height marker needs no extra spacing, and
+  the two-colour ball sits on a white disc with a dark ring, so it reads on light and dark surfaces.
+- **Section rhythm.** Sections use `py-12 lg:py-20`, `max-w-screen-2xl px-4 lg:px-6 xl:px-8` (text sections use
+  `max-w-screen-md`), and alternate between `theme-light` and white backgrounds (dark: `theme-dark` and a
+  translucent `gray-800`) so neighbours are distinguishable. Cards use `.card`; buttons use `.btn-primary` and
+  `.btn-light`.
+- **FAQ animation.** Answers open and close with a CSS grid-row transition (`0fr` to `1fr`) plus opacity, and the
+  chevron rotates. Collapsed answers get `visibility: hidden`, so they leave the tab order and the accessibility
+  tree once the transition ends. The transition classes are all `motion-safe:`, so nothing animates with
+  `prefers-reduced-motion: reduce`. Semantics: the button has `aria-expanded` and `aria-controls`, and the answer
+  is a `region` labelled by its button.
+- **Social links.** The footer lists Facebook, Instagram, X (Twitter), GitHub and Dribbble
+  in a `<ul aria-label="Social media">`. These point to the platforms' **home pages**, not to
+  Poképedia accounts, and their screen-reader labels say only the platform name plus "opens in a new tab". Each
+  link is a 44px touch target, and the list wraps on narrow screens.
+- **Motion is subtle and optional.** Sections fade in once as they scroll into view (`v-reveal`, about 0.5 s),
+  cards and buttons lift slightly on hover, and the emblem wobbles on hover. With `prefers-reduced-motion: reduce`
+  there are no transitions or animations and smooth scrolling is off. If `IntersectionObserver` is missing, content
+  is simply shown.
+- **Accessibility.** A "Skip to main content" link is the first focusable element and moves focus to
+  `<main id="main-content" tabindex="-1">` (home, 404 and auth pages each have one `main` and one `h1`). Header
+  navigation, `main` and footer are landmarks. The focus ring is Poké Ball red on light surfaces and a lighter red
+  on dark ones (3:1 or better). Sign-in/up links in the navbar are real links (no button inside a link), the
+  language menu (flag and language name) uses buttons: arrow keys, Home and End move between languages, Escape
+  and Tab close it, and the current language is marked with `aria-current` and a check icon; decorative icons
+  are `aria-hidden`, and `<html lang>` follows the active locale from the first render. Dark mode uses Tailwind's
+  `class` strategy. This is a best-effort review, not a claim of WCAG conformance.
+- **SEO basics.** `index.html` has a title, description, robots, theme-color and Open Graph / Twitter text tags.
+  See "SEO" under known limitations for what needs a domain.
+- Tailwind with the Flowbite plugin; Flowbite's JavaScript is used for modals.
+
+## Tech stack
+
+Vue 3.5, Vue Router 4.6, vue-i18n 9.14, Vite 4.5, TypeScript 5.1, Tailwind CSS 3.4 + Flowbite 1.8, Vuelidate 2,
+Firebase 9 (Auth, Analytics), EmailJS (`@emailjs/browser`), VueUse, Vitest 0.32 + Vue Test Utils + happy-dom.
+
+## Firebase console setup (manual)
+
+1. Create a Firebase project, register a web app and copy its config (Project settings > Your apps) into `.env.local`.
+2. Authentication > Sign-in method: enable **Email/Password**, **Google** and **Facebook**.
+3. Facebook: create a Facebook app, enter its App ID and secret in the Facebook provider, and add the OAuth
+   redirect URI shown by Firebase to the Facebook app settings.
+4. Authentication > Settings > Authorized domains: make sure `localhost` and the production domain are listed.
+5. Authentication > Templates: review the **Email address verification** and **Password reset** templates.
+
+How sign-up behaves: it creates the user, sets the display name to "First Last", sends a verification e-mail and
+signs the user in. On full success the user is redirected home after 3 seconds. If only the name or the
+verification e-mail fails, the account still exists: the form is replaced by an "account created" state with a
+"Continue to home" link, a warning per failed step and, when needed, a "Resend verification email" button.
+"Remember me" chooses local or session persistence. Signed-in users are redirected away from `/signin`,
+`/signup` and `/forgotpassword`; routes with `meta.requiresAuth` send guests to `/signin?redirect=<path>` (no
+route uses this yet). Public pages render without waiting for Firebase; only guest-only and protected routes wait
+for the initial auth state.
+
+## Contact form (EmailJS)
+
+The form calls `emailjs.send(serviceId, templateId, params, publicKey)`. Create an EmailJS template that uses:
+
+- `{{from_email}}` – sender address
+- `{{subject}}` – subject
+- `{{message}}` – message body
+
+## Deployment and CI
+
+The site is deployed on Vercel (`vercel.json` rewrites all paths to `index.html` for the SPA router).
+GitHub Actions run on push and pull request to `master` and `develop` (Node 20, `npm ci`, no secrets needed):
+
+- `build_check.yml` – `npm run build` on Ubuntu, macOS and Windows
+- `unit_tests.yml` – `npm run check-tests-coverage`
+- `quality_check.yml` – `npm run check-format`, `npm run check-lint`, `npm run check-types`
+
+## Known limitations and roadmap
+
+**Content**
+
+- The Pokedex depends on PokeAPI: when it is offline, rate-limited or slow, the list and the details dialog show
+  an error state with a **Retry** button. Names are humanized from PokeAPI slugs, so some differ from the official
+  spelling (for example "Mr Mime"). The type filter and badges need 18 extra type requests on load; if they fail,
+  search and pagination keep working. List artwork comes from `raw.githubusercontent.com` (PokeAPI sprites).
+  Icons are Iconify icons fetched at runtime from the Iconify API, so they need a connection too.
+- The Privacy Policy and Terms & Conditions have **not been published**. The footer and sign-up modals say so
+  and point to the contact form. Real texts are needed before a public launch.
+- PokeAPI descriptions and other API-provided data remain in English. `Trans.routeMiddleware` (locale in the URL)
+  is unused.
+- `shared/Toast/Toast.vue` is unused and has a fixed id, so it cannot be shown twice.
+
+**Authentication**
+
+- Verified e-mail is not enforced, and there is no profile page, change-password flow or protected page yet.
+- Firebase App Check is not configured, and the provider setup above is manual.
+- Open question: should partial sign-up success also redirect home automatically?
+- Sign-up still asks users to tick "I accept the Terms and Conditions" even though no terms exist yet.
+
+**Quality and tooling**
+
+- No end-to-end tests: Playwright is not scaffolded. Accessibility and responsive checks were done by hand with
+  headless Chrome, not automated. Coverage has no thresholds.
+- Husky hooks in `.husky/` print status messages but do not run checks. Commit linting is not configured.
+- `build` and `check-build` are duplicates, and `build` does not type-check.
+- ESLint `vue/multi-word-component-names` is disabled project-wide (`Home`, `Navbar`, `Image`, …).
+
+**SEO**
+
+- The site is a client-rendered single-page app. Search engines and link previews that do not run JavaScript see
+  only the static `index.html` title and description. There is no server-side rendering or prerendering.
+- There is **no canonical URL, no `sitemap.xml` and no absolute `og:image`**, because no production domain is
+  recorded anywhere in the repository. Add them once the domain is known (`og:image` also needs a real
+  1200×630 image; only a 500-byte favicon exists today). `public/robots.txt` allows all crawlers and lists no
+  sitemap.
+- Each route sets `document.title`. All routes share the one `index.html` description.
+
+**Dependencies**
+
+- Dependencies were upgraded within their current major versions (Vue 3.5.48, Vue Router 4.6.5, vue-i18n 9.14.5,
+  Vite 4.5.14, Vitest 0.32.4, TypeScript 5.1.6, Tailwind 3.4.19, `@types/node` 20).
+- `npm audit` reports 25 vulnerabilities (1 low, 9 moderate, 10 high, 5 critical). The rest can only be fixed by
+  major upgrades of the firebase, vite, vitest, vue-i18n and vue-tsc chain, which have not been done.
+- `tsconfig.json` sets `ignoreDeprecations: "5.0"` because of `@vue/tsconfig` 0.1.3.
