@@ -1,4 +1,3 @@
-/* eslint-env node */
 require('@rushstack/eslint-patch/modern-module-resolution');
 
 module.exports = {
@@ -15,4 +14,13 @@ module.exports = {
     ecmaVersion: 'latest',
   },
   plugins: ['tailwindcss'],
+  rules: {
+    'vue/multi-word-component-names': 'off',
+  },
+  overrides: [
+    {
+      files: ['*.config.js', '.eslintrc.cjs'],
+      env: { node: true },
+    },
+  ],
 };

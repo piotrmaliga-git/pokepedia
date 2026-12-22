@@ -1,3 +1,4 @@
+/// <reference types="vitest" />
 import { fileURLToPath, URL } from 'node:url';
 import { resolve, dirname } from 'node:path';
 
@@ -9,15 +10,26 @@ import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite';
 
 import path from 'path';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [
     vue(),
-    visualizer() as PluginOption,
+    mode !== 'test' && (visualizer() as PluginOption),
     VueI18nPlugin({
       runtimeOnly: false,
       include: resolve(dirname(fileURLToPath(import.meta.url)), './src/i18n/locales/**'),
     }),
   ],
+  test: {
+    environment: 'happy-dom',
+    include: ['src/**/*.{test,spec}.ts'],
+    setupFiles: ['src/test/setup.ts'],
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'lcov'],
+      include: ['src/**'],
+      exclude: ['**/*.test.ts', '**/*.spec.ts', 'src/test/**', '**/*.d.ts'],
+    },
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -28,4 +40,4 @@ export default defineConfig({
       '@views': path.resolve(__dirname, './src/views'),
     },
   },
-});
+}));
