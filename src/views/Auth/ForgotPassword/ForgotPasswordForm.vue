@@ -3,27 +3,27 @@
     class="mt-4 space-y-4 md:space-y-5 lg:mt-5"
     novalidate
     @submit.prevent="submit">
-    <p
+    <Notification
       v-if="!isFirebaseConfigured"
-      role="alert"
-      data-test="config-notice"
-      class="rounded-lg bg-yellow-50 p-3 text-sm text-yellow-800 dark:bg-gray-700 dark:text-yellow-400">
+      kind="warning"
+      test-id="config-notice">
       {{ configMessage }}
-    </p>
-    <p
+    </Notification>
+    <Notification
       v-if="errorMessage"
-      role="alert"
-      data-test="form-error"
-      class="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-gray-700 dark:text-red-300">
+      test-id="form-error"
+      dismissible
+      @dismiss="errorKey = ''">
       {{ errorMessage }}
-    </p>
-    <p
+    </Notification>
+    <Notification
       v-if="successMessage"
-      role="status"
-      data-test="form-success"
-      class="rounded-lg bg-green-50 p-3 text-sm text-green-700 dark:bg-gray-700 dark:text-green-400">
+      kind="success"
+      test-id="form-success"
+      dismissible
+      @dismiss="sentTo = ''">
       {{ successMessage }}
-    </p>
+    </Notification>
     <div>
       <label
         for="email"
@@ -70,6 +70,7 @@ import { useI18n } from 'vue-i18n';
 import { FirebaseNotConfiguredError, isFirebaseConfigured } from '@/firebase';
 import { getAuthErrorKey, getErrorMessage, sendPasswordReset } from '@/services/auth';
 import { email, required } from '@/i18n/validators';
+import Notification from '@shared/Notification/Notification.vue';
 
 const { t } = useI18n();
 

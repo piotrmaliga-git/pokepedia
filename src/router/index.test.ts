@@ -151,6 +151,26 @@ describe('router auth guard', () => {
     }
     expect(router.getRoutes().find(r => r.name === 'home')?.meta.guestOnly).toBeUndefined();
   });
+
+  it('protects the My Pokédex route', () => {
+    const saved = router.getRoutes().find(r => r.name === 'my-pokedex');
+    expect(saved?.path).toBe('/my-pokedex');
+    expect(saved?.meta.requiresAuth).toBe(true);
+  });
+
+  it('scrolls to an existing section when navigating with a hash', () => {
+    const section = document.createElement('section');
+    section.id = 'pokedex';
+    document.body.appendChild(section);
+    try {
+      expect(router.options.scrollBehavior?.(route({}, '/#pokedex'), route({}), null)).toBe(false);
+      expect(
+        router.options.scrollBehavior?.({ ...route({}), hash: '#pokedex' }, route({}), null)
+      ).toEqual({ el: section });
+    } finally {
+      section.remove();
+    }
+  });
 });
 
 describe('document titles', () => {

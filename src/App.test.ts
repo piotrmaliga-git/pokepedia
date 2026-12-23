@@ -10,7 +10,10 @@ import Faq from '@components/Faq/Faq.vue';
 import Contact from '@components/Contact/Contact.vue';
 import NotFound from '@views/NotFound/NotFound.vue';
 
-const stubs = { 'router-link': { template: '<a href="/"><slot /></a>' } };
+const stubs = {
+  'router-link': { template: '<a href="/"><slot /></a>' },
+  FeaturedCards: true,
+};
 
 const sections = {
   Hero,

@@ -10,8 +10,6 @@ vi.mock('@/services/auth', () => ({
   signIn: vi.fn(),
   signUp: vi.fn(),
   sendPasswordReset: vi.fn(),
-  signInWithGoogle: vi.fn(),
-  signInWithFacebook: vi.fn(),
   getErrorMessage: () => 'Authentication is not configured.',
 }));
 
@@ -20,7 +18,6 @@ vi.mock('vue-router', () => ({
   useRoute: () => ({ query: {} }),
 }));
 
-vi.mock('@iconify/vue', () => ({ Icon: { template: '<i />' } }));
 import SignInForm from '@views/Auth/SignIn/SignInForm.vue';
 
 const global = { stubs: { Modal: true, 'router-link': { template: '<a><slot /></a>' } } };

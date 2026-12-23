@@ -183,7 +183,6 @@ describe('Pokedex component', () => {
         .map(option => option.text())
     ).toEqual(['12', '24', '48']);
     expect(pageSizeSelect().element.value).toBe('12');
-    expect(wrapper.text()).toContain('12 Pokemon per page by default');
   });
 
   it('changes the number of cards per page and resets to page 1', async () => {
@@ -351,7 +350,7 @@ describe('Pokedex component', () => {
     handlers.index = () => Promise.resolve(fail());
     await mountAndLoad();
 
-    expect(wrapper.get('[role="alert"]').text()).toContain('could not load the Pokedex');
+    expect(wrapper.get('[role="alert"]').text()).toContain('could not load the Pokédex');
     expect(names()).toEqual([]);
 
     handlers.index = () => Promise.resolve(ok(buildIndex(60)));

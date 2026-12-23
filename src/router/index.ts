@@ -55,12 +55,22 @@ export const updateDocumentTitle = (
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.VITE_BASE_URL),
+  scrollBehavior: to => {
+    const target = to.hash && document.getElementById(to.hash.slice(1));
+    return target ? { el: target } : false;
+  },
   routes: [
     {
       path: '/',
       name: 'home',
       component: () => import('@views/Home/Home.vue'),
       meta: { titleKey: 'meta.titles.home' },
+    },
+    {
+      path: '/my-pokedex',
+      name: 'my-pokedex',
+      component: () => import('@views/MyPokedex/MyPokedex.vue'),
+      meta: { titleKey: 'meta.titles.myPokedex', requiresAuth: true },
     },
     {
       path: '/signin',

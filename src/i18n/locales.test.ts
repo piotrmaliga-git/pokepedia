@@ -33,6 +33,22 @@ describe('locale messages', () => {
     }
   });
 
+  it('uses the requested Pokédex spelling and question mark spacing', () => {
+    for (const value of [...flattenValues(en), ...flattenValues(pl)]) {
+      expect(value).not.toMatch(/\bPokedex/i);
+      expect(value).not.toMatch(/\S\?/);
+    }
+  });
+
+  it('omits a full stop for a single sentence but keeps it for multiple sentences', () => {
+    expect(i18n.global.t('pokedex.saved.signIn', {}, { locale: 'en' })).toBe(
+      'Sign in to save Pokemon'
+    );
+    expect(i18n.global.t('pokedex.saved.writeError', {}, { locale: 'en' })).toBe(
+      'Could not update saved Pokemon. Please try again.'
+    );
+  });
+
   it('translates every Pokemon type into Polish', () => {
     const types = (pl.pokedex as Messages).types as Messages;
 

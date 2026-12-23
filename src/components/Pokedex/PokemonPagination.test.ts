@@ -20,7 +20,7 @@ describe('PokemonPagination', () => {
   it('renders a labelled nav with decorative chevrons', () => {
     const wrapper = mount(PokemonPagination, { props: { page: 1, pageCount: 3 } });
 
-    expect(wrapper.get('nav').attributes('aria-label')).toBe('Pokedex pages');
+    expect(wrapper.get('nav').attributes('aria-label')).toBe('Pokédex pages');
     const icons = wrapper.findAllComponents(Icon);
     expect(icons.map(icon => icon.vm.$attrs.icon)).toEqual([
       'mdi:chevron-left',

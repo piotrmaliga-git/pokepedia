@@ -6,7 +6,6 @@ const mocks = vi.hoisted(() => ({
   sendEmailVerification: vi.fn(),
   setPersistence: vi.fn(),
   signInWithEmailAndPassword: vi.fn(),
-  signInWithPopup: vi.fn(),
   signOut: vi.fn(),
   sendPasswordResetEmail: vi.fn(),
   calls: [] as string[],
@@ -18,24 +17,14 @@ vi.mock('@/firebase', () => ({
 }));
 
 vi.mock('firebase/auth', () => {
-  class GoogleAuthProvider {
-    providerId = 'google.com';
-  }
-  class FacebookAuthProvider {
-    providerId = 'facebook.com';
-  }
-
   return {
     browserLocalPersistence: { type: 'LOCAL' },
     browserSessionPersistence: { type: 'SESSION' },
-    GoogleAuthProvider,
-    FacebookAuthProvider,
     createUserWithEmailAndPassword: mocks.createUserWithEmailAndPassword,
     updateProfile: mocks.updateProfile,
     sendEmailVerification: mocks.sendEmailVerification,
     setPersistence: mocks.setPersistence,
     signInWithEmailAndPassword: mocks.signInWithEmailAndPassword,
-    signInWithPopup: mocks.signInWithPopup,
     signOut: mocks.signOut,
     sendPasswordResetEmail: mocks.sendPasswordResetEmail,
   };
@@ -49,8 +38,6 @@ import {
   resendVerificationEmail,
   sendPasswordReset,
   signIn,
-  signInWithFacebook,
-  signInWithGoogle,
   signOut,
   signUp,
 } from '@/services/auth';
@@ -170,22 +157,6 @@ describe('auth service', () => {
     expect(mocks.setPersistence).toHaveBeenCalledWith(auth, { type: 'SESSION' });
   });
 
-  it('signInWithGoogle opens a popup with the Google provider', async () => {
-    await signInWithGoogle();
-
-    const [calledAuth, provider] = mocks.signInWithPopup.mock.calls[0];
-    expect(calledAuth).toEqual(auth);
-    expect(provider.providerId).toBe('google.com');
-  });
-
-  it('signInWithFacebook opens a popup with the Facebook provider', async () => {
-    await signInWithFacebook();
-
-    const [calledAuth, provider] = mocks.signInWithPopup.mock.calls[0];
-    expect(calledAuth).toEqual(auth);
-    expect(provider.providerId).toBe('facebook.com');
-  });
-
   it('signOut calls Firebase signOut', async () => {
     await signOut();
 
@@ -208,7 +179,6 @@ describe('auth service', () => {
       'auth/email-already-in-use',
       'auth/weak-password',
       'auth/too-many-requests',
-      'auth/popup-closed-by-user',
       'auth/account-exists-with-different-credential',
       'auth/network-request-failed',
     ])('maps %s to a readable message', code => {

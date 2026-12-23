@@ -8,8 +8,44 @@
         class="mx-auto max-w-screen-md">
         <SectionTitle centered>{{ t('nav.pokedex') }}</SectionTitle>
         <p class="mb-8 text-center text-gray-600 dark:text-gray-300 sm:text-lg">
-          {{ t('pokedex.intro', { count: DEFAULT_POKEMON_PAGE_SIZE }) }}
+          {{ t('pokedex.intro') }}
         </p>
+
+        <p
+          v-if="!authReady || (user && savedStatus === 'loading')"
+          class="mb-4 text-center text-sm text-gray-600 dark:text-gray-300">
+          {{ t('pokedex.saved.loading') }}
+        </p>
+        <p
+          v-else-if="!user"
+          class="mb-4 text-center text-sm text-gray-600 dark:text-gray-300">
+          {{ t('pokedex.saved.signIn') }}
+        </p>
+        <div
+          v-else-if="savedStatus === 'error'"
+          role="alert"
+          class="mb-4 flex flex-wrap items-center justify-center gap-3 text-center text-sm text-gray-900 dark:text-white">
+          <span>{{ t('pokedex.saved.loadError') }}</span>
+          <button
+            type="button"
+            class="min-h-11 rounded-lg bg-pokeball-red-dark px-4 py-2 text-white"
+            @click="retrySaved">
+            {{ t('pokedex.saved.retry') }}
+          </button>
+        </div>
+        <Notification
+          v-if="user && savedWriteError"
+          dismissible
+          @dismiss="clearWriteError">
+          {{ t('pokedex.saved.writeError') }}
+        </Notification>
+        <Notification
+          v-if="user && savedNotice"
+          kind="success"
+          dismissible
+          @dismiss="clearLastAction">
+          {{ savedNotice }}
+        </Notification>
 
         <form
           role="search"
@@ -146,8 +182,13 @@
         <PokemonList
           :pokemon="visiblePokemon"
           :busy="indexStatus === 'loading'"
+          :can-save="Boolean(user)"
+          :saved-ready="savedStatus === 'ready'"
+          :saved-ids="savedIds"
+          :pending-ids="pendingIds"
           class="mt-6"
-          @select="openDetails" />
+          @select="openDetails"
+          @toggle-saved="toggleSaved" />
 
         <div class="mt-8">
           <PokemonPagination
@@ -169,6 +210,7 @@ import PokemonDetailsModal from '@components/Pokedex/PokemonDetailsModal.vue';
 import PokemonList from '@components/Pokedex/PokemonList.vue';
 import PokemonPagination from '@components/Pokedex/PokemonPagination.vue';
 import SectionTitle from '@shared/SectionTitle/SectionTitle.vue';
+import Notification from '@shared/Notification/Notification.vue';
 
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Icon } from '@iconify/vue';
@@ -194,6 +236,7 @@ import {
 } from '@/content/pokemon';
 import { fetchPokemonIndex, fetchPokemonTypeMap } from '@/services/pokeapi';
 import { prefersReducedMotion } from '@/utils/motion';
+import { useSavedPokemon } from '@/composables/useSavedPokemon';
 
 const PAGE_SIZE_STORAGE_KEY = 'pokedex.pageSize';
 
@@ -208,6 +251,19 @@ function readStoredPageSize(): PokemonPageSize {
 }
 
 const { t, locale } = useI18n();
+const {
+  user,
+  isReady: authReady,
+  savedIds,
+  pendingIds,
+  status: savedStatus,
+  writeError: savedWriteError,
+  lastAction,
+  clearWriteError,
+  clearLastAction,
+  toggle: toggleSaved,
+  retry: retrySaved,
+} = useSavedPokemon();
 
 const selectClass =
   'block min-h-11 w-full rounded-lg border border-gray-300 bg-gray-50 px-3 py-2.5 text-sm text-gray-900 disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-600 dark:bg-gray-700 dark:text-white';
@@ -227,6 +283,16 @@ const statusRef = ref<HTMLElement | null>(null);
 let trigger: HTMLElement | null = null;
 let indexController: AbortController | null = null;
 let typeController: AbortController | null = null;
+
+const savedNotice = computed(() => {
+  if (!lastAction.value) return '';
+  const name =
+    index.value.find(entry => entry.id === lastAction.value?.id)?.name ??
+    t('myPokedex.unknown', { number: `#${lastAction.value.id}` });
+  return t(lastAction.value.saved ? 'pokedex.saved.addedNotice' : 'pokedex.saved.removedNotice', {
+    name,
+  });
+});
 
 const openDetails = (pokemon: PokemonCard, event: MouseEvent) => {
   trigger = event.currentTarget instanceof HTMLElement ? event.currentTarget : null;

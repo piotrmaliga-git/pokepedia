@@ -109,6 +109,7 @@ describe('formatting', () => {
   it('formats Pokedex numbers', () => {
     expect(formatPokedexNumber(7)).toBe('#0007');
     expect(formatPokedexNumber(1025)).toBe('#1025');
+    expect(formatPokedexNumber(10000)).toBe('#10000');
   });
 
   it('points to the official artwork', () => {

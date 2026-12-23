@@ -20,7 +20,7 @@
       <router-link
         to="/"
         class="mt-6 text-sm font-medium text-gray-200 underline underline-offset-2 hover:text-white focus-visible:outline-pokeball-red-light">
-        &larr; {{ $t('auth.backHome') }}
+        {{ $t('auth.backHome') }}
       </router-link>
     </div>
   </main>

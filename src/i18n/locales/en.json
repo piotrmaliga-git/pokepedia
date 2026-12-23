@@ -5,11 +5,15 @@
   },
   "nav": {
     "about": "About",
-    "pokedex": "Pokedex",
+    "pokedex": "Pokédex",
+    "myPokedex": "My Pokédex",
     "gamesAndApps": "Games & Apps",
-    "tradingCardGame": "Trading Card Game",
-    "contact": "Contact",
+    "tradingCardGame": "Trading card games",
+    "news": "News",
+    "contact": "Contact us",
     "faq": "FAQ",
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
     "label": "Main",
     "openMenu": "Open main menu",
     "closeMenu": "Close main menu"
@@ -33,6 +37,7 @@
     "titleTemplate": "Poképedia {'|'} {title}",
     "titles": {
       "home": "Home",
+      "myPokedex": "My Pokédex",
       "signin": "Sign in",
       "signup": "Sign up",
       "forgotPassword": "Forgot password",
@@ -41,8 +46,8 @@
   },
   "hero": {
     "title": "Discover, collect and play",
-    "text": "Browse the full Pokedex, explore Pokemon games and apps, and learn how the Trading Card Game works",
-    "browse": "Browse the Pokedex",
+    "text": "Browse the full Pokédex, explore Pokemon games and apps, and learn how the trading card game works",
+    "browse": "Browse the Pokédex",
     "contact": "Contact",
     "imageAlt": "Snorlax, the big sleepy Pokemon, sitting with its eyes closed"
   },
@@ -52,25 +57,38 @@
     "franchise": "Pokemon is about creatures that Trainers catch, train and battle with. It includes video games, a trading card game, an animated series and films.",
     "features": {
       "pokedex": {
-        "title": "Pokedex",
-        "text": "Browse the full National Pokedex, {count} Pokemon per page by default. Search by name or number, filter by type, sort, and open a card for details. Needs an internet connection."
+        "title": "Pokédex",
+        "text": "Explore the National Pokédex, search and filter Pokemon, and save your favourites"
       },
       "games": {
         "title": "Games & Apps",
-        "text": "A quick look at the main games, mobile apps and spin-offs"
+        "text": "A quick look at the main games, mobile apps and spin offs"
       },
       "tcg": {
-        "title": "Trading Card Game",
+        "title": "Trading card game",
         "text": "Learn the card types and how collecting and playing work"
       },
-      "contact": {
-        "title": "Get in touch",
-        "text": "Send feedback or a question with the contact form. No account needed."
+      "news": {
+        "title": "News",
+        "text": "Explore articles about the Pokemon world, collecting and games"
       }
     }
   },
   "pokedex": {
-    "intro": "The full National Pokedex, loaded live from PokeAPI. It shows {count} Pokemon per page by default; you can change this with “Pokemon per page”. Search by name or number, filter by type, sort, and select a card for details. You need an internet connection.",
+    "intro": "Explore the National Pokédex, search for Pokemon by name or number, filter by type and discover their details. Sign in to save your favourites.",
+    "saved": {
+      "signIn": "Sign in to save Pokemon",
+      "loading": "Loading saved Pokemon…",
+      "loadError": "Could not load saved Pokemon",
+      "writeError": "Could not update saved Pokemon. Please try again.",
+      "addedNotice": "Added {name} to your Pokédex",
+      "removedNotice": "Removed {name} from your Pokédex",
+      "retry": "Retry",
+      "save": "Save {name}",
+      "remove": "Remove {name} from saved Pokemon",
+      "saved": "Saved",
+      "saveButton": "Save"
+    },
     "search": {
       "label": "Search Pokemon by name or number",
       "placeholder": "e.g. Charizard or 6"
@@ -95,11 +113,11 @@
       "label": "Pokemon per page"
     },
     "status": {
-      "loading": "Loading the Pokedex…",
+      "loading": "Loading the Pokédex…",
       "empty": "No Pokemon match your search. Try another name or type.",
       "showing": "Showing {start}–{end} of {total} Pokemon | Showing {start}–{end} of {total} Pokemon"
     },
-    "indexError": "We could not load the Pokedex. Check your internet connection and try again.",
+    "indexError": "We could not load the Pokédex. Check your internet connection and try again.",
     "card": {
       "artworkAlt": "{name} artwork",
       "showDetails": "Show details for {name}"
@@ -133,6 +151,16 @@
       "speed": "Speed"
     }
   },
+  "myPokedex": {
+    "title": "My Pokédex",
+    "intro": "Your saved Pokemon, all in one place",
+    "back": "Back to the Pokédex",
+    "empty": "You haven't saved any Pokemon yet",
+    "browse": "Explore the Pokédex",
+    "detailsError": "Pokemon names could not be loaded. You can still remove saved Pokemon.",
+    "unknown": "Pokemon {number}",
+    "remove": "Remove"
+  },
   "details": {
     "close": "Close details",
     "loading": "Loading details…",
@@ -145,14 +173,55 @@
     "baseStats": "Base stats"
   },
   "pagination": {
-    "label": "Pokedex pages",
+    "label": "Pokédex pages",
     "previous": "Previous page",
     "next": "Next page",
     "page": "Page {page}"
   },
+  "news": {
+    "title": "News",
+    "intro": "Short reads from the Poképedia team about exploring, playing and collecting",
+    "categories": {
+      "exploring": "Exploring",
+      "cards": "Trading cards",
+      "games": "Games"
+    },
+    "articles": {
+      "explore": {
+        "title": "A fresh way to explore the Pokédex",
+        "summary": "Start with a favourite type and discover a Pokemon you have never noticed before",
+        "body": "Try searching by type using the type filter, or enter a name or number to find a particular Pokemon. You can also change the sort order and the number of entries shown on each page. These controls can be combined, so it is easy to narrow a large list to something more manageable.\n\nSelect a Pokemon to open its details. There you can explore its types, abilities and base stats, along with a description when one is available. Compare a few entries and notice how Pokemon of the same type can still have very different strengths.\n\nFor a different starting point, pick a type you rarely use or browse the Pokédex in reverse order. You might find a new favourite along the way."
+      },
+      "collect": {
+        "title": "Finding your own collecting style",
+        "summary": "A collection can follow a theme, an artist or simply the cards you enjoy",
+        "body": "There is no single right way to collect. You might focus on a favourite Pokemon, a particular set, a type, or artwork by an illustrator you admire. A smaller collection built around a theme can be just as rewarding as a large binder.\n\nBefore buying or trading, decide what you want from the hobby and set a comfortable budget. Compare the condition of cards as well as their artwork, and take your time with trades. A card does not need to be rare or expensive to be meaningful to you.\n\nProtect cards with sleeves and store them away from moisture, direct sunlight and excessive heat. Above all, choose cards you enjoy looking at and let your collection develop at its own pace."
+      },
+      "team": {
+        "title": "Building a team for adventure",
+        "summary": "A varied team gives you more ways to approach the challenges ahead",
+        "body": "A good adventure team begins with Pokemon you enjoy using. From there, consider how their types, moves and abilities complement one another. A mix of strengths gives you more options when a familiar strategy runs into trouble.\n\nLook beyond a single impressive stat. A fast Pokemon may act early, while a sturdier teammate can take more hits. Different moves can also give a Pokemon useful coverage against opponents that resist its usual attacks. The details vary between games, so check the rules and available moves in the game you are playing.\n\nTry your team in a few battles and notice where it struggles. Make small changes, experiment with new teammates and keep the journey fun rather than chasing a perfect lineup."
+      },
+      "pokedex": {
+        "title": "A closer look at the Pokédex",
+        "summary": "Each entry offers a starting point for learning about a Pokemon",
+        "body": "Each Pokédex entry is a useful starting point for getting to know a Pokemon. Open an entry to see its types, height, weight, abilities and base stats. When available, the details also include a short description and a category.\n\nBase stats describe a species' underlying strengths, such as Speed or Defense, rather than the exact values of every individual Pokemon. Abilities can add another layer to how a Pokemon plays, so it is worth considering them alongside its stats.\n\nCompare two Pokemon that interest you and look for differences in their strengths. The information is loaded from PokeAPI, so an internet connection is needed and details may take a moment to appear."
+      },
+      "types": {
+        "title": "Getting comfortable with types",
+        "summary": "Types can help you think through your choices before a battle",
+        "body": "Types are one way to understand how Pokemon and their moves interact. A move can be especially effective, less effective or have no effect depending on the defending Pokemon's type. For example, Water-type moves are generally strong against Fire-type Pokemon.\n\nSome Pokemon have two types, which can change how they respond to an attack. A Pokemon's own type and a move's type are also separate things: a Pokemon may learn moves of several types. Abilities, items and the rules of a particular game can introduce further exceptions.\n\nInstead of trying to memorise every matchup at once, pay attention during battles and practise a few common ones. Use the Pokédex type filter to discover Pokemon you might want to try."
+      },
+      "deck": {
+        "title": "Your first steps towards a deck",
+        "summary": "A balanced card selection can make a deck more enjoyable to play",
+        "body": "Start with a Pokemon you enjoy and think about how you want your deck to play. Pokemon cards provide the characters and attacks, Energy cards help pay for attacks, and Trainer cards offer effects that can help you find cards or support your strategy.\n\nA standard Pokemon trading card game deck contains 60 cards. Aim for a balance that lets you find the Pokemon and Energy you need without filling the deck with cards that do not help your plan. Card legality and deck-building rules can change, so check the current official rules for the format you want to play.\n\nPlay a few friendly games and notice what happens: do you draw the cards you need, or get stuck waiting for Energy ? Change a few cards at a time and see what works better."
+      }
+    }
+  },
   "contact": {
-    "title": "Get in touch",
-    "intro": "Found a mistake or have an idea? Send a message with the form below. It goes to the Poképedia maintainer by e-mail.",
+    "title": "Contact us",
+    "intro": "Have an idea, feedback or a question ? We'd love to hear from you. Use the form below to get in touch with Poképedia.",
     "form": {
       "emailLabel": "Your email",
       "emailPlaceholder": "mail{'@'}example.com",
@@ -177,32 +246,32 @@
     "title": "Frequently asked questions",
     "items": {
       "what": {
-        "question": "What is Poképedia?",
-        "answer": "A website for Pokemon geeks. It has the full Pokedex, an overview of Pokemon games and apps, and an introduction to the Trading Card Game."
+        "question": "What is Poképedia ?",
+        "answer": "A website for Pokemon geeks. It has the full Pokédex, an overview of Pokemon games and apps, and an introduction to the trading card game."
       },
       "official": {
-        "question": "Is Poképedia an official Pokemon website?",
+        "question": "Is Poképedia an official Pokemon website ?",
         "answer": "No. It is a fan website. For official news, visit pokemon.com."
       },
       "pokemon": {
-        "question": "What is Pokemon?",
+        "question": "What is Pokemon ?",
         "answer": "Pokemon, short for “Pocket Monsters”, are creatures that Trainers catch, train and battle with. The franchise includes video games, a trading card game, an animated series and films."
       },
       "pokedex": {
-        "question": "Is the Pokedex complete?",
-        "answer": "Yes, as far as PokeAPI goes. It lists the full National Pokedex, {count} Pokemon per page by default (you can change this). Search by name or number, filter by type, sort, and select a card for stats and abilities. Everything is loaded from PokeAPI, so you need an internet connection."
+        "question": "Is the Pokédex complete ?",
+        "answer": "Yes, as far as PokeAPI goes. It lists the full National Pokédex, {count} Pokemon per page by default (you can change this). Search by name or number, filter by type, sort, and select a card for stats and abilities. Everything is loaded from PokeAPI, so you need an internet connection."
       },
       "free": {
-        "question": "Is the site free, and do I need an account?",
+        "question": "Is the site free, and do I need an account ?",
         "answer": "The site is free, and nothing on it is for sale. You do not need an account to browse or to send a message. Sign-in and sign-up pages are there if you want an account."
       },
       "languages": {
-        "question": "Which languages are supported?",
-        "answer": "The interface is available in English and Polish. Use the language button in the header to switch. Pokedex data from PokeAPI, such as names and abilities, is shown in English."
+        "question": "Which languages are supported ?",
+        "answer": "The interface is available in English and Polish. Use the language button in the header to switch. Pokédex data from PokeAPI, such as names and abilities, is shown in English."
       },
       "contact": {
-        "question": "How can I contact you?",
-        "answer": "Use the contact form in the “Get in touch” section to send feedback, report a mistake or ask a question"
+        "question": "How can I contact you ?",
+        "answer": "Use the contact form in the “Contact us” section to send feedback, report a mistake or ask a question"
       }
     }
   },
@@ -222,69 +291,97 @@
   },
   "games": {
     "title": "Play the Pokemon world",
-    "intro": "You can play Pokemon on consoles and on your phone. Pick a category to learn more.",
-    "videoTitle": "Pokemon GO - Get Up and Go!",
+    "intro": "From exploring new regions on a console to finding Pokemon on your phone, there are many ways to play. Choose a category to discover the games and apps.",
+    "featured": {
+      "choose": "Choose a featured game video",
+      "videos": {
+        "scarlet": {
+          "label": "Pokemon Scarlet & Violet",
+          "title": "Pokemon Scarlet and Pokemon Violet overview trailer"
+        },
+        "go": {
+          "label": "Pokemon GO",
+          "title": "Pokemon GO - Get Up and Go!"
+        },
+        "snap": {
+          "label": "New Pokemon Snap",
+          "title": "New Pokemon Snap overview trailer"
+        }
+      }
+    },
     "tablistLabel": "Pokemon games and apps",
     "tabs": {
       "main": {
-        "label": "Main-series games",
-        "intro": "The core role-playing games have been on Nintendo consoles since the 1990s. You explore a region, catch Pokemon, challenge Gym Leaders and aim for the Champion title.",
+        "label": "Main series games",
+        "intro": "The main role-playing games take you on an adventure through a Pokemon region. Meet people, discover new places and build a team as you follow the story. Each game offers its own world and challenges.",
         "items": {
           "catch": {
             "name": "Catch and train",
-            "text": "build a team of Pokemon and help them grow stronger and evolve"
+            "text": "explore different areas to find and catch Pokemon. Add them to your team, help them gain experience and watch some evolve into new forms."
           },
           "battle": {
             "name": "Battle",
-            "text": "fight in turn-based battles where a Pokemon’s type decides its strengths and weaknesses"
+            "text": "choose moves in turn-based battles and consider each Pokemon's types, abilities and strengths. Many games also feature Gym challenges and battles against other Trainers."
           },
           "generations": {
             "name": "New generations",
-            "text": "each generation usually brings a new region and new Pokemon to discover"
+            "text": "new generations introduce Pokemon and places to explore, often alongside familiar favourites. Features and adventures vary from game to game."
           }
         }
       },
       "apps": {
         "label": "Mobile apps",
-        "intro": "Several official apps bring Pokemon to your phone. Availability depends on your country and device.",
+        "intro": "Official mobile apps let you explore, organise your collection or play cards in different ways. Availability and features depend on your country and device.",
         "items": {
           "go": {
             "name": "Pokemon GO",
-            "text": "find and catch Pokemon in the real world using your phone’s location"
+            "text": "explore the real world using your phone's location to encounter and catch Pokemon. Visit PokeStops for items, hatch Eggs as you walk, and join battles or raids with other Trainers."
           },
           "home": {
             "name": "Pokemon HOME",
-            "text": "a cloud service for storing Pokemon and moving them between compatible games"
+            "text": "store and organise Pokemon in cloud-based Boxes and connect with supported games. Use the mobile app or Nintendo Switch version to manage your collection; transfer options depend on game compatibility, and some transfers are one-way."
           },
           "tcgLive": {
             "name": "Pokemon TCG Live",
-            "text": "the digital version of the Pokemon Trading Card Game"
+            "text": "collect digital cards, build decks and challenge other players in the Pokemon trading card game. You can learn the basics and complete challenges as you play."
           }
         }
       },
       "spinoffs": {
-        "label": "Spin-offs",
-        "intro": "Besides the main series, spin-offs try different styles of play. For example:",
+        "label": "Spin offs",
+        "intro": "Beyond the main series, these games explore different ways to enjoy the Pokemon world, from photography and dungeon adventures to team battles",
         "items": {
           "mysteryDungeon": {
             "name": "Pokemon Mystery Dungeon",
-            "text": "explore ever-changing dungeons as a Pokemon"
+            "text": "become a Pokemon, meet partners and explore changing dungeons while completing missions and following a story"
           },
           "snap": {
             "name": "New Pokemon Snap",
-            "text": "photograph Pokemon in their natural habitats"
+            "text": "travel through a variety of habitats, observe Pokemon behaviour and take photos to document your discoveries"
           },
           "unite": {
             "name": "Pokemon UNITE",
-            "text": "team up with other players in five-on-five battles"
+            "text": "team up with other players in five-on-five battles, score points and work together to outplay the opposing team"
           }
         }
       }
     }
   },
   "tcg": {
-    "title": "The Pokemon Trading Card Game",
-    "intro": "In the Pokemon Trading Card Game (TCG) you collect cards with your favourite Pokemon and play matches against other Trainers. Some people collect for the artwork, others build decks to compete, and many do both.",
+    "title": "Trading card game",
+    "intro": "In the Pokemon trading card game you collect cards with your favourite Pokemon and play matches against other Trainers. Some people collect for the artwork, others build decks to compete, and many do both.",
+    "cardTypes": "Get to know the cards",
+    "featured": {
+      "title": "Popular first generation Pokemon cards",
+      "description": "Take a closer look at some classics from the original Base Set",
+      "previous": "Previous featured card",
+      "next": "Next featured card",
+      "loading": "Loading featured cards…",
+      "error": "Featured cards could not be loaded. Check your connection and try again.",
+      "imageAlt": "{name} trading card",
+      "imageUnavailable": "Card image unavailable",
+      "position": "{current} of {total}"
+    },
     "cards": {
       "pokemon": {
         "title": "Pokemon cards",
@@ -313,9 +410,7 @@
         "title": "Play.",
         "text": "Take turns attacking, and knock out your opponent’s Pokemon to win."
       }
-    },
-    "outro": "Rules, card sets and products change over time. For the latest information, visit the {link}.",
-    "outroLink": "official Pokemon TCG website"
+    }
   },
   "theme": {
     "toLight": "Switch to light mode",
@@ -331,9 +426,9 @@
     "label": "Skip to main content"
   },
   "notFound": {
-    "title": "404 – Page not found",
-    "text": "This page got away, just like a wild Pokemon. Go back to the home page.",
-    "back": "Back to Homepage"
+    "title": "Page not found",
+    "text": "We couldn't find the page you're looking for. Head back home and keep exploring.",
+    "back": "Back to home"
   },
   "auth": {
     "backHome": "Back to the home page",
@@ -351,13 +446,12 @@
     "signIn": {
       "link": "Sign in",
       "title": "Sign in to your account",
-      "withGoogle": "Sign in with Google",
-      "withFacebook": "Sign in with Facebook",
       "remember": "Remember me",
-      "forgotPassword": "Forgot password?",
+      "forgotPassword": "Forgot password ?",
       "submit": "Sign in",
       "submitting": "Signing in…",
-      "noAccount": "Don't have an account yet?"
+      "success": "You are signed in",
+      "noAccount": "Don't have an account yet ?"
     },
     "signUp": {
       "link": "Sign up",
@@ -366,7 +460,7 @@
       "termsLink": "Terms and Conditions",
       "submit": "Create an account",
       "submitting": "Creating account…",
-      "haveAccount": "Already have an account?",
+      "haveAccount": "Already have an account ?",
       "signInLink": "Login here",
       "successComplete": "Account created and you are signed in. We sent a verification email to {email}. Redirecting to the home page…",
       "successPartial": "Account created and you are signed in",
@@ -394,7 +488,6 @@
     "emailInUse": "An account with this email already exists",
     "weakPassword": "The password is too weak. Use at least 6 characters.",
     "tooManyRequests": "Too many attempts. Please try again later.",
-    "popupClosed": "The sign-in window was closed before finishing",
     "differentCredential": "An account already exists with the same email but a different sign-in method",
     "network": "Network error. Check your connection and try again."
   }

@@ -10,8 +10,6 @@ vi.mock('@/services/auth', () => ({
   signIn: vi.fn(),
   signUp: vi.fn(),
   sendPasswordReset: vi.fn(),
-  signInWithGoogle: vi.fn(),
-  signInWithFacebook: vi.fn(),
   getErrorMessage: () => 'Authentication is not configured.',
 }));
 
