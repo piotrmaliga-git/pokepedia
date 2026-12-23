@@ -1,6 +1,7 @@
 import { initializeApp, type FirebaseApp } from 'firebase/app';
 import { getAnalytics, isSupported } from 'firebase/analytics';
 import { getAuth, type Auth } from 'firebase/auth';
+import { getFirestore, type Firestore } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -43,17 +44,22 @@ const startAnalytics = (firebaseApp: FirebaseApp): void => {
 };
 
 let auth: Auth | undefined;
+let firestore: Firestore | undefined;
+let app: FirebaseApp | undefined;
 
-export const getFirebaseAuth = (): Auth => {
+const getFirebaseApp = (): FirebaseApp => {
   if (!isFirebaseConfigured) {
     throw new FirebaseNotConfiguredError();
   }
 
-  if (!auth) {
-    const app = initializeApp(firebaseConfig);
-    auth = getAuth(app);
+  if (!app) {
+    app = initializeApp(firebaseConfig);
     startAnalytics(app);
   }
 
-  return auth;
+  return app;
 };
+
+export const getFirebaseAuth = (): Auth => (auth ??= getAuth(getFirebaseApp()));
+
+export const getFirebaseFirestore = (): Firestore => (firestore ??= getFirestore(getFirebaseApp()));

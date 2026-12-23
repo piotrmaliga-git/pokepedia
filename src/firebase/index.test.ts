@@ -3,11 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
   initializeApp: vi.fn(() => ({ name: 'app-mock' })),
   getAuth: vi.fn(() => ({ name: 'auth-mock' })),
+  getFirestore: vi.fn(() => ({ name: 'firestore-mock' })),
   getAnalytics: vi.fn(),
   isSupported: vi.fn(() => Promise.resolve(true)),
   onAuthStateChanged: vi.fn(),
-  signInWithPopup: vi.fn(),
-  GoogleAuthProvider: class {},
 }));
 
 vi.mock('firebase/app', () => ({ initializeApp: mocks.initializeApp }));
@@ -18,9 +17,6 @@ vi.mock('firebase/analytics', () => ({
 vi.mock('firebase/auth', () => ({
   getAuth: mocks.getAuth,
   onAuthStateChanged: mocks.onAuthStateChanged,
-  signInWithPopup: mocks.signInWithPopup,
-  GoogleAuthProvider: mocks.GoogleAuthProvider,
-  FacebookAuthProvider: class {},
   browserLocalPersistence: {},
   browserSessionPersistence: {},
   createUserWithEmailAndPassword: vi.fn(),
@@ -31,6 +27,7 @@ vi.mock('firebase/auth', () => ({
   signOut: vi.fn(),
   updateProfile: vi.fn(),
 }));
+vi.mock('firebase/firestore', () => ({ getFirestore: mocks.getFirestore }));
 
 const KEYS = [
   'VITE_FIREBASE_API_KEY',
@@ -66,9 +63,12 @@ describe('firebase module without configuration', () => {
   });
 
   it('getFirebaseAuth throws FirebaseNotConfiguredError without initializing', async () => {
-    const { getFirebaseAuth, FirebaseNotConfiguredError } = await import('@/firebase');
+    const { getFirebaseAuth, getFirebaseFirestore, FirebaseNotConfiguredError } = await import(
+      '@/firebase'
+    );
 
     expect(() => getFirebaseAuth()).toThrow(FirebaseNotConfiguredError);
+    expect(() => getFirebaseFirestore()).toThrow(FirebaseNotConfiguredError);
     expect(mocks.initializeApp).not.toHaveBeenCalled();
     expect(mocks.getAuth).not.toHaveBeenCalled();
   });
@@ -89,8 +89,6 @@ describe('firebase module without configuration', () => {
     const calls = [
       () => auth.signUp('a@b.com', 'secret1', 'A', 'B'),
       () => auth.signIn('a@b.com', 'secret1', true),
-      () => auth.signInWithGoogle(),
-      () => auth.signInWithFacebook(),
       () => auth.signOut(),
       () => auth.sendPasswordReset('a@b.com'),
     ];
@@ -121,18 +119,23 @@ describe('firebase module with configuration', () => {
   });
 
   it('initializes lazily and only once, and starts analytics', async () => {
-    const { getFirebaseAuth, isFirebaseConfigured } = await import('@/firebase');
+    const { getFirebaseAuth, getFirebaseFirestore, isFirebaseConfigured } = await import(
+      '@/firebase'
+    );
 
     expect(isFirebaseConfigured).toBe(true);
     expect(mocks.initializeApp).not.toHaveBeenCalled();
 
     const first = getFirebaseAuth();
     const second = getFirebaseAuth();
+    const firestore = getFirebaseFirestore();
+    expect(getFirebaseFirestore()).toBe(firestore);
     await Promise.resolve();
 
     expect(first).toBe(second);
     expect(mocks.initializeApp).toHaveBeenCalledTimes(1);
     expect(mocks.getAuth).toHaveBeenCalledTimes(1);
+    expect(mocks.getFirestore).toHaveBeenCalledTimes(1);
     expect(mocks.isSupported).toHaveBeenCalledTimes(1);
   });
 });

@@ -21,6 +21,13 @@
           >{{ $t('nav.pokedex') }}</a
         >
       </li>
+      <li v-if="isAuthenticated">
+        <router-link
+          to="/my-pokedex"
+          class="navbar-link navbar-link--dark"
+          >{{ $t('nav.myPokedex') }}</router-link
+        >
+      </li>
       <li>
         <a
           href="#gamesAndApps"
@@ -54,14 +61,14 @@
           <router-link
             to="/signin"
             class="btn my-4 mr-2 w-full border border-gray-500 py-2 text-gray-700 hover:text-gray-900 dark:border-white dark:text-white">
-            {{ $t('auth.signIn.link') }}
+            {{ $t('nav.signIn') }}
           </router-link>
         </li>
         <li class="xl:hidden">
           <router-link
             to="/signup"
             class="btn btn--red mb-4 mr-2 w-full py-2">
-            {{ $t('auth.signUp.link') }}
+            {{ $t('nav.signUp') }}
           </router-link>
         </li>
       </template>

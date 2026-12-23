@@ -3,20 +3,19 @@
     class="space-y-4 md:space-y-6"
     novalidate
     @submit.prevent="submit">
-    <p
+    <Notification
       v-if="!isFirebaseConfigured"
-      role="alert"
-      data-test="config-notice"
-      class="rounded-lg bg-yellow-50 p-3 text-sm text-yellow-800 dark:bg-gray-700 dark:text-yellow-400">
+      kind="warning"
+      test-id="config-notice">
       {{ configMessage }}
-    </p>
-    <p
+    </Notification>
+    <Notification
       v-if="errorMessage"
-      role="alert"
-      data-test="form-error"
-      class="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-gray-700 dark:text-red-300">
+      test-id="form-error"
+      dismissible
+      @dismiss="errorKey = ''">
       {{ errorMessage }}
-    </p>
+    </Notification>
     <div>
       <label
         for="email"
@@ -58,41 +57,6 @@
         class="mt-2 text-sm text-red-700 dark:text-red-300">
         {{ error.$message }}
       </p>
-    </div>
-    <div class="inline-flex w-full items-center justify-center">
-      <hr class="my-4 h-px w-full border-0 bg-gray-200 dark:bg-gray-700" />
-      <span
-        class="absolute left-1/2 -translate-x-1/2 bg-white px-3 font-medium text-gray-900 dark:bg-gray-800 dark:text-gray-400"
-        >{{ t('common.or') }}</span
-      >
-    </div>
-    <div class="flex items-center justify-between">
-      <button
-        @click="socialSignIn(signInWithGoogle)"
-        :disabled="loading || !isFirebaseConfigured"
-        data-test="google-signin"
-        type="button"
-        class="mb-2 inline-flex w-full items-center rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-center text-sm font-medium text-gray-900 hover:bg-gray-100 disabled:opacity-60 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700">
-        <Icon
-          class="-ml-1 mr-2"
-          icon="logos:google-icon"
-          width="20"
-          height="20" />
-        {{ t('auth.signIn.withGoogle') }}
-      </button>
-      <button
-        @click="socialSignIn(signInWithFacebook)"
-        :disabled="loading || !isFirebaseConfigured"
-        data-test="facebook-signin"
-        type="button"
-        class="mb-2 ml-4 inline-flex w-full items-center rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-center text-sm font-medium text-gray-900 hover:bg-gray-100 disabled:opacity-60 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700">
-        <Icon
-          class="-ml-1 mr-2"
-          icon="logos:facebook"
-          width="20"
-          height="20" />
-        {{ t('auth.signIn.withFacebook') }}
-      </button>
     </div>
     <div class="flex items-center justify-between">
       <div class="flex items-start">
@@ -141,20 +105,15 @@ import { computed, reactive, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import useVuelidate from '@vuelidate/core';
 import { useI18n } from 'vue-i18n';
-import { Icon } from '@iconify/vue';
-
 import { email, minLength, required } from '@/i18n/validators';
 
 import { FirebaseNotConfiguredError, isFirebaseConfigured } from '@/firebase';
-import {
-  getAuthErrorKey,
-  getErrorMessage,
-  signIn,
-  signInWithFacebook,
-  signInWithGoogle,
-} from '@/services/auth';
+import { getAuthErrorKey, getErrorMessage, signIn } from '@/services/auth';
+import Notification from '@shared/Notification/Notification.vue';
+import { useNotifications } from '@/composables/useNotifications';
 
 const { t } = useI18n();
+const { show: notify } = useNotifications();
 
 const configMessage = computed(() => getErrorMessage(new FirebaseNotConfiguredError()));
 
@@ -192,6 +151,7 @@ const run = async (action: () => Promise<unknown>): Promise<void> => {
   try {
     await action();
     await router.push(getRedirectPath());
+    notify('auth.signIn.success');
   } catch (error) {
     errorKey.value = getAuthErrorKey(error);
   } finally {
@@ -205,13 +165,5 @@ const submit = async (): Promise<void> => {
   }
 
   await run(() => signIn(signInForm.email, signInForm.password, signInForm.remember));
-};
-
-const socialSignIn = async (provider: () => Promise<unknown>): Promise<void> => {
-  if (loading.value) {
-    return;
-  }
-
-  await run(provider);
 };
 </script>

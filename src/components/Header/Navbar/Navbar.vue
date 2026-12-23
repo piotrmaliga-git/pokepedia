@@ -19,12 +19,12 @@
           <router-link
             to="/signin"
             class="btn mr-2 hidden px-4 py-2 xl:inline-flex">
-            {{ $t('auth.signIn.link') }}
+            {{ $t('nav.signIn') }}
           </router-link>
           <router-link
             to="/signup"
             class="btn btn--red mr-2 hidden px-4 py-2 xl:inline-flex">
-            {{ $t('auth.signUp.link') }}
+            {{ $t('nav.signUp') }}
           </router-link>
         </template>
         <template v-else>

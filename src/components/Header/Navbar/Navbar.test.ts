@@ -74,8 +74,8 @@ describe('Navbar', () => {
   it('shows sign in and sign up when signed out', () => {
     const wrapper = mountNavbar();
 
-    expect(wrapper.text()).toContain('Sign in');
-    expect(wrapper.text()).toContain('Sign up');
+    expect(wrapper.text()).toContain('Sign In');
+    expect(wrapper.text()).toContain('Sign Up');
     expect(wrapper.find('[data-test="signout"]').exists()).toBe(false);
   });
 
@@ -85,7 +85,7 @@ describe('Navbar', () => {
 
     expect(wrapper.find('[data-test="user-name"]').text()).toBe('Ash Ketchum');
     expect(wrapper.find('[data-test="signout"]').exists()).toBe(true);
-    expect(wrapper.text()).not.toContain('Sign up');
+    expect(wrapper.text()).not.toContain('Sign Up');
   });
 
   it('falls back to the email when there is no display name', () => {
@@ -109,7 +109,7 @@ describe('Navbar', () => {
     expect(mocks.signOut).toHaveBeenCalledTimes(1);
     expect(mocks.push).toHaveBeenCalledWith('/signin');
     expect(wrapper.find('[data-test="signout"]').exists()).toBe(false);
-    expect(wrapper.text()).toContain('Sign in');
+    expect(wrapper.text()).toContain('Sign In');
   });
 
   it('does not navigate when sign out fails', async () => {
@@ -135,14 +135,16 @@ describe('NavbarLinks', () => {
   it('shows sign in/up links when signed out', () => {
     const wrapper = mountLinks();
 
-    expect(wrapper.text()).toContain('Sign in');
+    expect(wrapper.text()).toContain('Sign In');
     expect(wrapper.find('[data-test="signout-mobile"]').exists()).toBe(false);
+    expect(wrapper.text()).not.toContain('My Pokédex');
   });
 
   it('shows sign out for an email-only user and uses the shared sign out', async () => {
     mocks.user.value = { displayName: null, email: 'ash@pallet.town' };
     const wrapper = mountLinks();
 
+    expect(wrapper.text()).toContain('My Pokédex');
     await wrapper.find('[data-test="signout-mobile"]').trigger('click');
     await flushPromises();
 

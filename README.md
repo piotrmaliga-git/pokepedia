@@ -1,10 +1,10 @@
 # Poképedia
 
 Poképedia is a website for Pokemon geeks, built with Vue 3. It is a single-page
-site fully translated into English and Polish, with light and dark themes, and optional e-mail/Google/Facebook sign-in
+site fully translated into English and Polish, with light and dark themes, and optional e-mail/password sign-in
 through Firebase.
 
-Spelling note: the site writes "Pokemon" and "Pokedex" without the accent. Only the brand name "Poképedia" keeps it.
+Spelling note: the site writes "Pokemon" without an accent and uses "Pokédex" and "Poképedia" with accents.
 
 ## What the site does today
 
@@ -161,24 +161,44 @@ src/
 ## Tech stack
 
 Vue 3.5, Vue Router 4.6, vue-i18n 9.14, Vite 4.5, TypeScript 5.1, Tailwind CSS 3.4 + Flowbite 1.8, Vuelidate 2,
-Firebase 9 (Auth, Analytics), EmailJS (`@emailjs/browser`), VueUse, Vitest 0.32 + Vue Test Utils + happy-dom.
+Firebase 9 (Auth, Firestore, Analytics), EmailJS (`@emailjs/browser`), VueUse, Vitest 0.32 + Vue Test Utils + happy-dom.
 
 ## Firebase console setup (manual)
 
 1. Create a Firebase project, register a web app and copy its config (Project settings > Your apps) into `.env.local`.
-2. Authentication > Sign-in method: enable **Email/Password**, **Google** and **Facebook**.
-3. Facebook: create a Facebook app, enter its App ID and secret in the Facebook provider, and add the OAuth
-   redirect URI shown by Firebase to the Facebook app settings.
-4. Authentication > Settings > Authorized domains: make sure `localhost` and the production domain are listed.
-5. Authentication > Templates: review the **Email address verification** and **Password reset** templates.
+2. Authentication > Sign-in method: enable **Email/Password**.
+3. Authentication > Settings > Authorized domains: make sure `localhost` and the production domain are listed.
+4. Authentication > Templates: review the **Email address verification** and **Password reset** templates.
+5. Create a Cloud Firestore database in the same project. Deploy the checked-in rules before enabling saved
+   Pokemon: install the Firebase CLI, sign in with `firebase login`, then run
+   `firebase deploy --only firestore:rules --project YOUR_PROJECT_ID` from the repository root. Review the
+   rules before deployment; this command replaces the project's deployed Firestore rules.
+
+If Google or Facebook sign-in was previously enabled, removing the buttons does not disable those providers in
+Firebase. Before disabling them, plan how existing social-only users will regain access to their accounts and
+saved Pokemon; creating a separate account does not automatically transfer their collection.
+
+Signed-in users can save or remove Pokemon from cards in the Pokedex and manage their collection at
+`/my-pokedex`. The application subscribes to
+`users/{uid}/savedPokemon/{pokemonId}` and stores an empty document per saved species. The rules restrict reads
+and writes to the authenticated owner, validate document IDs and reject extra fields; all other paths are denied.
+The client clears the list on sign-out or account changes. Saving needs a configured Firebase web app, enabled
+authentication, Firestore and deployed rules; this repository does not configure or deploy those services.
+Browser Firebase configuration values are public, not credentials: access control is enforced by the rules.
+If loading or updating fails, check connectivity, Firestore availability and the deployed rules.
+
+To exercise the rules locally without a live Firebase project, install the Firebase CLI and a Java runtime
+supported by your CLI version, then run `firebase emulators:exec --project demo-pokepedia --only auth,firestore "npx vitest run src/firebase/firestore.rules.test.ts"`.
+The emulator test checks owner access, cross-user and signed-out denial, invalid documents and unrelated paths.
+It is skipped in ordinary unit runs when the emulator host environment variables are absent.
 
 How sign-up behaves: it creates the user, sets the display name to "First Last", sends a verification e-mail and
 signs the user in. On full success the user is redirected home after 3 seconds. If only the name or the
 verification e-mail fails, the account still exists: the form is replaced by an "account created" state with a
 "Continue to home" link, a warning per failed step and, when needed, a "Resend verification email" button.
 "Remember me" chooses local or session persistence. Signed-in users are redirected away from `/signin`,
-`/signup` and `/forgotpassword`; routes with `meta.requiresAuth` send guests to `/signin?redirect=<path>` (no
-route uses this yet). Public pages render without waiting for Firebase; only guest-only and protected routes wait
+`/signup` and `/forgotpassword`; the protected `/my-pokedex` route sends guests to
+`/signin?redirect=/my-pokedex`. Public pages render without waiting for Firebase; only guest-only and protected routes wait
 for the initial auth state.
 
 ## Contact form (EmailJS)

@@ -96,6 +96,8 @@ describe('ContactForm', () => {
     await flushPromises();
 
     expect(wrapper.find('[data-test="form-error"]').text()).toContain('not configured');
+    await wrapper.get('[data-test="form-error"] button').trigger('click');
+    expect(wrapper.find('[data-test="form-error"]').exists()).toBe(false);
   });
 
   it('disables the submit control while sending', async () => {

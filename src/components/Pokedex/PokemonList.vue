@@ -46,6 +46,16 @@
           >{{ t(`pokedex.types.${type}`) }}</span
         >
       </p>
+      <button
+        v-if="canSave"
+        type="button"
+        class="relative z-10 mt-3 min-h-11 rounded-lg border border-gray-500 px-3 py-2 text-sm font-medium text-gray-900 disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-400 dark:text-white"
+        :aria-label="t('pokedex.saved.save', { name: entry.name })"
+        :aria-pressed="savedIds?.has(entry.id) ? 'true' : 'false'"
+        :disabled="!savedReady || pendingIds?.has(entry.id)"
+        @click="emit('toggle-saved', entry.id)">
+        {{ t(savedIds?.has(entry.id) ? 'pokedex.saved.saved' : 'pokedex.saved.saveButton') }}
+      </button>
     </li>
   </ul>
 </template>
@@ -56,10 +66,18 @@ import { useI18n } from 'vue-i18n';
 import Pokeball from '@shared/Pokeball/Pokeball.vue';
 import { TYPE_COLORS, formatPokedexNumber, spriteUrl, type PokemonCard } from '@/content/pokemon';
 
-defineProps<{ pokemon: PokemonCard[]; busy?: boolean }>();
+defineProps<{
+  pokemon: PokemonCard[];
+  busy?: boolean;
+  canSave?: boolean;
+  savedReady?: boolean;
+  savedIds?: Set<number>;
+  pendingIds?: Set<number>;
+}>();
 
 const emit = defineEmits<{
   (e: 'select', pokemon: PokemonCard, event: MouseEvent): void;
+  (e: 'toggle-saved', id: number): void;
 }>();
 
 const { t } = useI18n();

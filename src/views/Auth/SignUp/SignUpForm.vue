@@ -3,55 +3,50 @@
     class="space-y-4 md:space-y-6"
     novalidate
     @submit.prevent="submit">
-    <p
+    <Notification
       v-if="!isFirebaseConfigured"
-      role="alert"
-      data-test="config-notice"
-      class="rounded-lg bg-yellow-50 p-3 text-sm text-yellow-800 dark:bg-gray-700 dark:text-yellow-400">
+      kind="warning"
+      test-id="config-notice">
       {{ configMessage }}
-    </p>
-    <p
+    </Notification>
+    <Notification
       v-if="errorMessage"
-      role="alert"
-      data-test="form-error"
-      class="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-gray-700 dark:text-red-300">
+      test-id="form-error"
+      dismissible
+      @dismiss="errorKey = ''">
       {{ errorMessage }}
-    </p>
-    <p
+    </Notification>
+    <Notification
       v-if="successMessage"
-      role="status"
-      data-test="form-success"
-      class="rounded-lg bg-green-50 p-3 text-sm text-green-700 dark:bg-gray-700 dark:text-green-400">
+      kind="success"
+      test-id="form-success">
       {{ successMessage }}
-    </p>
-    <p
+    </Notification>
+    <Notification
       v-if="profileWarning"
-      role="status"
-      data-test="form-warning"
-      class="rounded-lg bg-yellow-50 p-3 text-sm text-yellow-800 dark:bg-gray-700 dark:text-yellow-400">
+      kind="warning"
+      test-id="form-warning">
       {{ profileWarning }}
-    </p>
-    <p
+    </Notification>
+    <Notification
       v-if="verificationWarning"
-      role="status"
-      data-test="form-warning"
-      class="rounded-lg bg-yellow-50 p-3 text-sm text-yellow-800 dark:bg-gray-700 dark:text-yellow-400">
+      kind="warning"
+      test-id="form-warning">
       {{ verificationWarning }}
-    </p>
-    <p
+    </Notification>
+    <Notification
       v-if="resendSent"
-      role="status"
-      data-test="resend-success"
-      class="rounded-lg bg-green-50 p-3 text-sm text-green-700 dark:bg-gray-700 dark:text-green-400">
+      kind="success"
+      test-id="resend-success">
       {{ t('auth.signUp.resendSuccess', { email: createdEmail }) }}
-    </p>
-    <p
+    </Notification>
+    <Notification
       v-if="resendError"
-      role="alert"
-      data-test="resend-error"
-      class="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-gray-700 dark:text-red-300">
+      test-id="resend-error"
+      dismissible
+      @dismiss="resendErrorKey = ''">
       {{ resendError }}
-    </p>
+    </Notification>
     <div
       v-if="accountCreated && isPartial"
       class="flex flex-col gap-3 sm:flex-row">
@@ -241,6 +236,7 @@
 
 <script setup lang="ts">
 import Modal from '@shared/Modal/Modal.vue';
+import Notification from '@shared/Notification/Notification.vue';
 
 import { computed, onBeforeUnmount, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';

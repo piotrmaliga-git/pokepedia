@@ -54,7 +54,7 @@ export const TYPE_COLORS: Record<PokemonType, { bg: string; text: string }> = {
 
 export const POKEMON_TYPES = Object.keys(TYPE_COLORS) as PokemonType[];
 
-export const formatPokedexNumber = (id: number): string => `#${`000${id}`.slice(-4)}`;
+export const formatPokedexNumber = (id: number): string => `#${String(id).padStart(4, '0')}`;
 
 export const spriteUrl = (id: number): string =>
   `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;

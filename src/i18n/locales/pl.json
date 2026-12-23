@@ -5,11 +5,15 @@
   },
   "nav": {
     "about": "O stronie",
-    "pokedex": "Pokedex",
+    "pokedex": "Pokédex",
+    "myPokedex": "Mój Pokédex",
     "gamesAndApps": "Gry i aplikacje",
-    "tradingCardGame": "Gra karciana",
-    "contact": "Kontakt",
+    "tradingCardGame": "Gry karciane",
+    "news": "Aktualności",
+    "contact": "Skontaktuj się z nami",
     "faq": "FAQ",
+    "signIn": "Zaloguj się",
+    "signUp": "Zarejestruj się",
     "label": "Główna",
     "openMenu": "Otwórz menu główne",
     "closeMenu": "Zamknij menu"
@@ -33,6 +37,7 @@
     "titleTemplate": "Poképedia {'|'} {title}",
     "titles": {
       "home": "Strona główna",
+      "myPokedex": "Mój Pokédex",
       "signin": "Logowanie",
       "signup": "Rejestracja",
       "forgotPassword": "Nie pamiętam hasła",
@@ -41,8 +46,8 @@
   },
   "hero": {
     "title": "Odkrywaj, kolekcjonuj i graj",
-    "text": "Przeglądaj pełny Pokedex, poznaj gry i aplikacje Pokemon oraz dowiedz się, jak działa kolekcjonerska gra karciana",
-    "browse": "Przeglądaj Pokedex",
+    "text": "Przeglądaj pełny Pokédex, poznaj gry i aplikacje Pokemon oraz dowiedz się, jak działa kolekcjonerska gra karciana",
+    "browse": "Przeglądaj Pokédex",
     "contact": "Kontakt",
     "imageAlt": "Snorlax, duży i senny Pokemon, siedzący z zamkniętymi oczami"
   },
@@ -52,8 +57,8 @@
     "franchise": "Pokemon to opowieść o stworzeniach, które Trenerzy łapią, trenują i z którymi walczą. Obejmuje gry wideo, kolekcjonerską grę karcianą, serial animowany i filmy.",
     "features": {
       "pokedex": {
-        "title": "Pokedex",
-        "text": "Przeglądaj pełny Pokedex krajowy, domyślnie {count} Pokemonów na stronę. Szukaj po nazwie lub numerze, filtruj po typie, sortuj i otwórz kartę, by zobaczyć szczegóły. Wymaga internetu."
+        "title": "Pokédex",
+        "text": "Odkrywaj Pokédex krajowy, wyszukuj i filtruj Pokemony oraz zapisuj ulubione"
       },
       "games": {
         "title": "Gry i aplikacje",
@@ -63,6 +68,10 @@
         "title": "Gra karciana",
         "text": "Poznaj rodzaje kart oraz zasady kolekcjonowania i gry"
       },
+      "news": {
+        "title": "Aktualności",
+        "text": "Poznaj artykuły o świecie Pokemonów, kolekcjonowaniu i grach"
+      },
       "contact": {
         "title": "Napisz do nas",
         "text": "Wyślij opinię lub pytanie przez formularz kontaktowy. Konto nie jest potrzebne."
@@ -70,7 +79,20 @@
     }
   },
   "pokedex": {
-    "intro": "Pełny Pokedex krajowy, wczytywany na bieżąco z PokeAPI. Domyślnie widzisz {count} Pokemonów na stronę, a liczbę zmienisz opcją „Pokemonów na stronę”. Szukaj po nazwie lub numerze, filtruj po typie, sortuj i wybierz kartę, by zobaczyć szczegóły. Potrzebujesz internetu.",
+    "intro": "Odkrywaj Pokédex krajowy, wyszukuj Pokemony po nazwie lub numerze, filtruj je według typu i poznawaj ich szczegóły. Zaloguj się, aby zapisywać ulubione Pokemony.",
+    "saved": {
+      "signIn": "Zaloguj się, aby zapisywać Pokemony",
+      "loading": "Wczytywanie zapisanych Pokemonów…",
+      "loadError": "Nie udało się wczytać zapisanych Pokemonów",
+      "writeError": "Nie udało się zaktualizować zapisanych Pokemonów. Spróbuj ponownie.",
+      "addedNotice": "Dodano {name} do Twojego Pokédexu",
+      "removedNotice": "Usunięto {name} z Twojego Pokédexu",
+      "retry": "Ponów",
+      "save": "Zapisz: {name}",
+      "remove": "Usuń {name} z zapisanych Pokemonów",
+      "saved": "Zapisano",
+      "saveButton": "Zapisz"
+    },
     "search": {
       "label": "Szukaj Pokemona po nazwie lub numerze",
       "placeholder": "np. Charizard lub 6"
@@ -95,11 +117,11 @@
       "label": "Pokemonów na stronę"
     },
     "status": {
-      "loading": "Wczytywanie Pokedexu…",
+      "loading": "Wczytywanie Pokédexu…",
       "empty": "Żaden Pokemon nie pasuje do wyszukiwania. Spróbuj innej nazwy lub typu.",
       "showing": "Wyświetlono {start}–{end} z {total} Pokemona | Wyświetlono {start}–{end} z {total} Pokemonów | Wyświetlono {start}–{end} z {total} Pokemonów"
     },
-    "indexError": "Nie udało się wczytać Pokedexu. Sprawdź połączenie z internetem i spróbuj ponownie.",
+    "indexError": "Nie udało się wczytać Pokédexu. Sprawdź połączenie z internetem i spróbuj ponownie.",
     "card": {
       "artworkAlt": "Grafika: {name}",
       "showDetails": "Pokaż szczegóły: {name}"
@@ -133,6 +155,16 @@
       "speed": "Szybkość"
     }
   },
+  "myPokedex": {
+    "title": "Mój Pokédex",
+    "intro": "Twoje zapisane Pokemony w jednym miejscu",
+    "back": "Wróć do Pokédexu",
+    "empty": "Nie masz jeszcze zapisanych Pokemonów",
+    "browse": "Odkryj Pokédex",
+    "detailsError": "Nie udało się wczytać nazw Pokemonów. Nadal możesz usunąć zapisane Pokemony.",
+    "unknown": "Pokemon {number}",
+    "remove": "Usuń"
+  },
   "details": {
     "close": "Zamknij szczegóły",
     "loading": "Wczytywanie szczegółów…",
@@ -145,14 +177,55 @@
     "baseStats": "Statystyki bazowe"
   },
   "pagination": {
-    "label": "Strony Pokedexu",
+    "label": "Strony Pokédexu",
     "previous": "Poprzednia strona",
     "next": "Następna strona",
     "page": "Strona {page}"
   },
+  "news": {
+    "title": "Aktualności",
+    "intro": "Krótkie teksty zespołu Poképedii o odkrywaniu, graniu i kolekcjonowaniu",
+    "categories": {
+      "exploring": "Odkrywanie",
+      "cards": "Karty kolekcjonerskie",
+      "games": "Gry"
+    },
+    "articles": {
+      "explore": {
+        "title": "Nowy sposób na odkrywanie Pokédexu",
+        "summary": "Zacznij od ulubionego typu i odkryj Pokemona, którego wcześniej nie zauważyłeś",
+        "body": "Użyj filtra typu albo wpisz nazwę lub numer, aby znaleźć konkretnego Pokemona. Możesz też zmienić kolejność sortowania i liczbę wpisów na stronie. Połączenie tych opcji pomaga zawęzić długą listę do interesujących Cię wyników.\n\nWybierz Pokemona, aby otworzyć jego szczegóły. Znajdziesz tam typy, zdolności i statystyki bazowe, a także opis, jeśli jest dostępny. Porównaj kilka wpisów i zobacz, jak różne mocne strony mogą mieć Pokemony tego samego typu.\n\nDla odmiany wybierz typ, po który rzadko sięgasz, albo przeglądaj Pokédex w odwrotnej kolejności. Być może po drodze znajdziesz nowego ulubieńca."
+      },
+      "collect": {
+        "title": "Znajdź własny styl kolekcjonowania",
+        "summary": "Kolekcję może łączyć motyw, ilustrator lub po prostu karty, które lubisz",
+        "body": "Nie ma jednego właściwego sposobu na kolekcjonowanie. Możesz zbierać karty ulubionego Pokemona, konkretnego zestawu lub typu, a także ilustracje wybranego artysty. Niewielka kolekcja skupiona wokół jednego motywu może dawać tyle samo radości co duży album.\n\nPrzed zakupem lub wymianą zastanów się, czego szukasz, i ustal wygodny dla siebie budżet. Zwracaj uwagę nie tylko na ilustrację, ale też na stan karty, i nie spiesz się z wymianą. Karta nie musi być rzadka ani droga, aby była dla Ciebie ważna.\n\nChroń karty w koszulkach i przechowuj je z dala od wilgoci, bezpośredniego słońca i nadmiernego ciepła. Przede wszystkim wybieraj te, które lubisz, i rozwijaj kolekcję we własnym tempie."
+      },
+      "team": {
+        "title": "Drużyna gotowa na przygodę",
+        "summary": "Zróżnicowana drużyna daje więcej możliwości w obliczu wyzwań",
+        "body": "Budowanie drużyny warto zacząć od Pokemonów, którymi lubisz grać. Następnie zastanów się, jak ich typy, ruchy i zdolności się uzupełniają. Różnorodne mocne strony dają więcej możliwości, gdy sprawdzona strategia przestaje działać.\n\nSpójrz szerzej niż na jedną wysoką statystykę. Szybki Pokemon może zaatakować wcześniej, a wytrzymalszy towarzysz przyjąć więcej ciosów. Różne ruchy pomagają też radzić sobie z przeciwnikami odpornymi na podstawowe ataki. Szczegóły zależą od gry, dlatego sprawdź obowiązujące w niej zasady i dostępne ruchy.\n\nWypróbuj drużynę w kilku pojedynkach i obserwuj, co sprawia jej trudność. Wprowadzaj niewielkie zmiany, poznawaj nowych towarzyszy i przede wszystkim ciesz się przygodą."
+      },
+      "pokedex": {
+        "title": "Przyjrzyj się Pokédexowi",
+        "summary": "Każdy wpis to punkt wyjścia do poznania Pokemona",
+        "body": "Każdy wpis w Pokédexie to dobry punkt wyjścia do poznania Pokemona. Otwórz szczegóły, aby zobaczyć jego typy, wzrost, wagę, zdolności i statystyki bazowe. Jeśli są dostępne, znajdziesz tam również krótki opis i kategorię.\n\nStatystyki bazowe opisują typowe mocne strony gatunku, takie jak szybkość czy obrona, a nie dokładne wartości każdego pojedynczego Pokemona. Zdolności mogą dodatkowo wpływać na sposób gry, dlatego warto spojrzeć na nie razem ze statystykami.\n\nPorównaj dwa interesujące Cię Pokemony i poszukaj różnic w ich mocnych stronach. Dane pochodzą z PokeAPI, więc potrzebne jest połączenie z internetem, a wczytanie szczegółów może chwilę potrwać."
+      },
+      "types": {
+        "title": "Poznaj typy Pokemonów",
+        "summary": "Znajomość typów pomaga przemyśleć wybory przed walką",
+        "body": "Typy pomagają zrozumieć, jak Pokemony i ich ruchy oddziałują na siebie w walce. Ruch może być szczególnie skuteczny, mniej skuteczny albo nie zadziałać, zależnie od typu broniącego się Pokemona. Na przykład ruchy wodne są zazwyczaj silne przeciw Pokemonom ognistym.\n\nNiektóre Pokemony mają dwa typy, co może zmienić ich reakcję na atak. Typ Pokemona i typ ruchu to również różne rzeczy: Pokemon może nauczyć się ruchów kilku typów. Zdolności, przedmioty i zasady danej gry mogą wprowadzać kolejne wyjątki.\n\nZamiast zapamiętywać wszystkie zależności naraz, obserwuj walki i ćwicz kilka najczęstszych połączeń. Użyj filtra typów w Pokédexie, aby odkryć Pokemony, które chcesz wypróbować."
+      },
+      "deck": {
+        "title": "Pierwsze kroki w budowaniu talii",
+        "summary": "Zrównoważony wybór kart może zwiększyć przyjemność z gry",
+        "body": "Zacznij od Pokemona, którego lubisz, i zastanów się, jak ma działać Twoja talia. Karty Pokemonów zapewniają postacie i ataki, karty Energii pomagają opłacać ataki, a karty Trenerów oferują efekty ułatwiające dobieranie kart lub wspierające strategię.\n\nStandardowa talia w kolekcjonerskiej grze karcianej Pokemon zawiera 60 kart. Szukaj równowagi, która pozwoli Ci znaleźć potrzebne Pokemony i Energię, nie zapełniając talii kartami niepasującymi do planu. Dopuszczalność kart i zasady budowania talii mogą się zmieniać, dlatego sprawdź aktualne oficjalne reguły wybranego formatu.\n\nRozegraj kilka przyjacielskich partii i obserwuj, co się dzieje: czy dobierasz potrzebne karty, czy może brakuje Ci Energii ? Zmieniaj po kilka kart i sprawdzaj, co działa lepiej."
+      }
+    }
+  },
   "contact": {
-    "title": "Napisz do nas",
-    "intro": "Znalazłeś błąd lub masz pomysł? Wyślij wiadomość przez formularz poniżej. Trafi e-mailem do opiekuna Poképedii.",
+    "title": "Skontaktuj się z nami",
+    "intro": "Masz pomysł, opinię lub pytanie ? Chętnie Cię wysłuchamy. Skorzystaj z poniższego formularza, aby skontaktować się z Poképedią.",
     "form": {
       "emailLabel": "Twój e-mail",
       "emailPlaceholder": "mail{'@'}example.com",
@@ -177,32 +250,32 @@
     "title": "Najczęściej zadawane pytania",
     "items": {
       "what": {
-        "question": "Czym jest Poképedia?",
-        "answer": "To strona dla maniaków Pokemon. Zawiera pełny Pokedex, przegląd gier i aplikacji Pokemon oraz wprowadzenie do kolekcjonerskiej gry karcianej."
+        "question": "Czym jest Poképedia ?",
+        "answer": "To strona dla maniaków Pokemon. Zawiera pełny Pokédex, przegląd gier i aplikacji Pokemon oraz wprowadzenie do kolekcjonerskiej gry karcianej."
       },
       "official": {
-        "question": "Czy Poképedia to oficjalna strona Pokemon?",
+        "question": "Czy Poképedia to oficjalna strona Pokemon ?",
         "answer": "Nie. To strona fanowska. Oficjalne wiadomości znajdziesz na pokemon.com."
       },
       "pokemon": {
-        "question": "Czym są Pokemony?",
+        "question": "Czym są Pokemony ?",
         "answer": "Pokemony, czyli „Pocket Monsters” (kieszonkowe potwory), to stworzenia, które Trenerzy łapią, trenują i z którymi walczą. Marka obejmuje gry wideo, kolekcjonerską grę karcianą, serial animowany i filmy."
       },
       "pokedex": {
-        "question": "Czy Pokedex jest kompletny?",
-        "answer": "Tak, w zakresie danych z PokeAPI. Zawiera pełny Pokedex krajowy, domyślnie po {count} Pokemonów na stronę (możesz to zmienić). Szukaj po nazwie lub numerze, filtruj po typie, sortuj i wybierz kartę, by zobaczyć statystyki i zdolności. Wszystkie dane pochodzą z PokeAPI, więc potrzebujesz internetu."
+        "question": "Czy Pokédex jest kompletny ?",
+        "answer": "Tak, w zakresie danych z PokeAPI. Zawiera pełny Pokédex krajowy, domyślnie po {count} Pokemonów na stronę (możesz to zmienić). Szukaj po nazwie lub numerze, filtruj po typie, sortuj i wybierz kartę, by zobaczyć statystyki i zdolności. Wszystkie dane pochodzą z PokeAPI, więc potrzebujesz internetu."
       },
       "free": {
-        "question": "Czy strona jest darmowa i czy potrzebuję konta?",
+        "question": "Czy strona jest darmowa i czy potrzebuję konta ?",
         "answer": "Strona jest darmowa i nic się na niej nie sprzedaje. Konto nie jest potrzebne do przeglądania ani do wysłania wiadomości. Strony logowania i rejestracji są dla osób, które chcą założyć konto."
       },
       "languages": {
-        "question": "Jakie języki są obsługiwane?",
-        "answer": "Interfejs jest dostępny po angielsku i po polsku. Język zmienisz przyciskiem w nagłówku. Dane Pokedexu z PokeAPI, takie jak nazwy i zdolności, są wyświetlane po angielsku."
+        "question": "Jakie języki są obsługiwane ?",
+        "answer": "Interfejs jest dostępny po angielsku i po polsku. Język zmienisz przyciskiem w nagłówku. Dane Pokédexu z PokeAPI, takie jak nazwy i zdolności, są wyświetlane po angielsku."
       },
       "contact": {
-        "question": "Jak mogę się z wami skontaktować?",
-        "answer": "Użyj formularza w sekcji „Napisz do nas”, by wysłać opinię, zgłosić błąd lub zadać pytanie"
+        "question": "Jak mogę się z wami skontaktować ?",
+        "answer": "Użyj formularza w sekcji „Skontaktuj się z nami”, by wysłać opinię, zgłosić błąd lub zadać pytanie"
       }
     }
   },
@@ -222,69 +295,98 @@
   },
   "games": {
     "title": "Zagraj w świecie Pokemonów",
-    "intro": "W Pokemony zagrasz na konsoli i w telefonie. Wybierz kategorię, by dowiedzieć się więcej.",
+    "intro": "Od odkrywania nowych regionów na konsoli po szukanie Pokemonów z telefonem w ręku – sposobów na zabawę jest wiele. Wybierz kategorię, aby poznać gry i aplikacje.",
+    "featured": {
+      "choose": "Wybierz film o polecanej grze",
+      "videos": {
+        "scarlet": {
+          "label": "Pokemon Scarlet & Violet",
+          "title": "Zwiastun prezentujący Pokemon Scarlet i Pokemon Violet"
+        },
+        "go": {
+          "label": "Pokemon GO",
+          "title": "Pokemon GO - Get Up and Go!"
+        },
+        "snap": {
+          "label": "New Pokemon Snap",
+          "title": "Zwiastun prezentujący New Pokemon Snap"
+        }
+      }
+    },
     "videoTitle": "Pokemon GO - Get Up and Go!",
     "tablistLabel": "Gry i aplikacje Pokemon",
     "tabs": {
       "main": {
         "label": "Gry z głównej serii",
-        "intro": "Główne gry RPG ukazują się na konsolach Nintendo od lat 90. Odkrywasz region, łapiesz Pokemony, rzucasz wyzwanie Liderom Sal i dążysz do tytułu Mistrza.",
+        "intro": "Główne gry RPG zabierają Cię w podróż po regionie świata Pokemonów. Poznawaj ludzi, odkrywaj nowe miejsca i buduj drużynę podczas przygody. Każda gra oferuje własny świat i wyzwania.",
         "items": {
           "catch": {
             "name": "Łap i trenuj",
-            "text": "zbuduj drużynę Pokemonów i pomóż im stać się silniejszymi oraz ewoluować"
+            "text": "odwiedzaj różne miejsca, aby znajdować i łapać Pokemony. Dodawaj je do drużyny, pomagaj zdobywać doświadczenie i obserwuj, jak niektóre ewoluują."
           },
           "battle": {
             "name": "Walcz",
-            "text": "staczaj turowe pojedynki, w których typ Pokemona decyduje o jego mocnych i słabych stronach"
+            "text": "wybieraj ruchy w turowych pojedynkach, zwracając uwagę na typy, zdolności i mocne strony Pokemonów. W wielu grach czekają też wyzwania Sal i walki z innymi Trenerami."
           },
           "generations": {
             "name": "Nowe generacje",
-            "text": "każda generacja zwykle przynosi nowy region i nowe Pokemony do odkrycia"
+            "text": "nowe generacje wprowadzają Pokemony i miejsca do odkrycia, często obok znanych ulubieńców. Funkcje i przygody różnią się między grami."
           }
         }
       },
       "apps": {
         "label": "Aplikacje mobilne",
-        "intro": "Kilka oficjalnych aplikacji przenosi Pokemony do telefonu. Dostępność zależy od kraju i urządzenia.",
+        "intro": "Oficjalne aplikacje mobilne pozwalają odkrywać świat, porządkować kolekcję lub grać w karty. Dostępność i funkcje zależą od kraju i urządzenia.",
         "items": {
           "go": {
             "name": "Pokemon GO",
-            "text": "szukaj i łap Pokemony w prawdziwym świecie dzięki lokalizacji telefonu"
+            "text": "odkrywaj prawdziwy świat z pomocą lokalizacji telefonu, spotykając i łapiąc Pokemony. Odwiedzaj PokeStopy po przedmioty, wykluwaj Jajka podczas spacerów oraz walcz lub bierz udział w rajdach z innymi Trenerami."
           },
           "home": {
             "name": "Pokemon HOME",
-            "text": "usługa w chmurze do przechowywania Pokemonów i przenoszenia ich między zgodnymi grami"
+            "text": "przechowuj i porządkuj Pokemony w chmurowych Boxach oraz łącz się z obsługiwanymi grami. Zarządzaj kolekcją w aplikacji mobilnej lub na Nintendo Switch; możliwości przenoszenia zależą od zgodności gier, a niektóre transfery są jednokierunkowe."
           },
           "tcgLive": {
             "name": "Pokemon TCG Live",
-            "text": "cyfrowa wersja kolekcjonerskiej gry karcianej Pokemon"
+            "text": "zbieraj cyfrowe karty, buduj talie i rywalizuj z innymi graczami w kolekcjonerskiej grze karcianej Pokemon. Podczas gry możesz poznawać zasady i wykonywać wyzwania."
           }
         }
       },
       "spinoffs": {
         "label": "Spin-offy",
-        "intro": "Poza główną serią spin-offy proponują inne style rozgrywki. Na przykład:",
+        "intro": "Gry spoza głównej serii pozwalają odkrywać świat Pokemonów na inne sposoby: od fotografowania i wypraw do lochów po walki drużynowe",
         "items": {
           "mysteryDungeon": {
             "name": "Pokemon Mystery Dungeon",
-            "text": "eksploruj wciąż zmieniające się lochy jako Pokemon"
+            "text": "wciel się w Pokemona, poznaj towarzyszy i eksploruj zmieniające się lochy, wykonując misje i odkrywając historię"
           },
           "snap": {
             "name": "New Pokemon Snap",
-            "text": "fotografuj Pokemony w ich naturalnym środowisku"
+            "text": "podróżuj przez różne środowiska, obserwuj zachowanie Pokemonów i fotografuj swoje odkrycia"
           },
           "unite": {
             "name": "Pokemon UNITE",
-            "text": "łącz siły z innymi graczami w bitwach pięciu na pięciu"
+            "text": "łącz siły z innymi graczami w bitwach pięciu na pięciu, zdobywaj punkty i współpracuj, aby pokonać przeciwną drużynę"
           }
         }
       }
     }
   },
   "tcg": {
-    "title": "Kolekcjonerska gra karciana Pokemon",
-    "intro": "W kolekcjonerskiej grze karcianej Pokemon (TCG) zbierasz karty z ulubionymi Pokemonami i rozgrywasz pojedynki z innymi Trenerami. Jedni kolekcjonują dla ilustracji, inni budują talie do rywalizacji, a wielu robi jedno i drugie.",
+    "title": "Gra karciana",
+    "intro": "W kolekcjonerskiej grze karcianej Pokemon zbierasz karty z ulubionymi Pokemonami i rozgrywasz pojedynki z innymi Trenerami. Jedni kolekcjonują dla ilustracji, inni budują talie do rywalizacji, a wielu robi jedno i drugie.",
+    "cardTypes": "Poznaj rodzaje kart",
+    "featured": {
+      "title": "Popularne karty Pokemonów pierwszej generacji",
+      "description": "Poznaj klasyczne karty z oryginalnego zestawu Base Set. Nazwy kart są dostępne po angielsku.",
+      "previous": "Poprzednia polecana karta",
+      "next": "Następna polecana karta",
+      "loading": "Wczytywanie polecanych kart…",
+      "error": "Nie udało się wczytać polecanych kart. Sprawdź połączenie i spróbuj ponownie.",
+      "imageAlt": "Karta kolekcjonerska {name}",
+      "imageUnavailable": "Obraz karty jest niedostępny",
+      "position": "{current} z {total}"
+    },
     "cards": {
       "pokemon": {
         "title": "Karty Pokemonów",
@@ -331,8 +433,8 @@
     "label": "Przejdź do treści głównej"
   },
   "notFound": {
-    "title": "404 – Nie znaleziono strony",
-    "text": "Ta strona uciekła jak dziki Pokemon. Wróć na stronę główną.",
+    "title": "Nie znaleziono strony",
+    "text": "Nie udało się znaleźć tej strony. Wróć na stronę główną i odkrywaj dalej.",
     "back": "Wróć na stronę główną"
   },
   "auth": {
@@ -351,13 +453,12 @@
     "signIn": {
       "link": "Zaloguj się",
       "title": "Zaloguj się na swoje konto",
-      "withGoogle": "Zaloguj przez Google",
-      "withFacebook": "Zaloguj przez Facebook",
       "remember": "Zapamiętaj mnie",
-      "forgotPassword": "Nie pamiętasz hasła?",
+      "forgotPassword": "Nie pamiętasz hasła ?",
       "submit": "Zaloguj się",
       "submitting": "Logowanie…",
-      "noAccount": "Nie masz jeszcze konta?"
+      "success": "Zalogowano",
+      "noAccount": "Nie masz jeszcze konta ?"
     },
     "signUp": {
       "link": "Zarejestruj się",
@@ -366,7 +467,7 @@
       "termsLink": "regulamin",
       "submit": "Utwórz konto",
       "submitting": "Tworzenie konta…",
-      "haveAccount": "Masz już konto?",
+      "haveAccount": "Masz już konto ?",
       "signInLink": "Zaloguj się",
       "successComplete": "Konto zostało utworzone i jesteś zalogowany. Wysłaliśmy wiadomość weryfikacyjną na adres {email}. Przekierowanie na stronę główną…",
       "successPartial": "Konto zostało utworzone i jesteś zalogowany",
@@ -394,7 +495,6 @@
     "emailInUse": "Konto z tym adresem e-mail już istnieje",
     "weakPassword": "Hasło jest zbyt słabe. Użyj co najmniej 6 znaków.",
     "tooManyRequests": "Zbyt wiele prób. Spróbuj ponownie później.",
-    "popupClosed": "Okno logowania zostało zamknięte przed zakończeniem",
     "differentCredential": "Konto z tym adresem e-mail już istnieje, ale używa innej metody logowania",
     "network": "Błąd sieci. Sprawdź połączenie i spróbuj ponownie."
   }

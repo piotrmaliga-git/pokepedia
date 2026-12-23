@@ -3,10 +3,13 @@ import { flushPromises, mount } from '@vue/test-utils';
 
 const mocks = vi.hoisted(() => ({
   signIn: vi.fn(),
-  signInWithGoogle: vi.fn(),
-  signInWithFacebook: vi.fn(),
   push: vi.fn(),
+  notify: vi.fn(),
   query: {} as Record<string, unknown>,
+}));
+
+vi.mock('@/composables/useNotifications', () => ({
+  useNotifications: () => ({ show: mocks.notify }),
 }));
 
 vi.mock('@/firebase', () => ({
@@ -16,15 +19,12 @@ vi.mock('@/firebase', () => ({
 
 vi.mock('@/services/auth', () => ({
   signIn: mocks.signIn,
-  signInWithGoogle: mocks.signInWithGoogle,
-  signInWithFacebook: mocks.signInWithFacebook,
   getErrorMessage: (error: { code?: string }) => `mapped:${error?.code}`,
   getAuthErrorKey: (error: { code?: string }) =>
     `authErrors.${
       (
         {
           'auth/wrong-password': 'invalidCredentials',
-          'auth/popup-closed-by-user': 'popupClosed',
         } as Record<string, string>
       )[error?.code ?? ''] ?? 'generic'
     }`,
@@ -34,8 +34,6 @@ vi.mock('vue-router', () => ({
   useRouter: () => ({ push: mocks.push }),
   useRoute: () => ({ query: mocks.query }),
 }));
-
-vi.mock('@iconify/vue', () => ({ Icon: { template: '<i />' } }));
 
 import i18n from '@/i18n';
 import SignInForm from '@views/Auth/SignIn/SignInForm.vue';
@@ -53,8 +51,6 @@ describe('SignInForm', () => {
     vi.clearAllMocks();
     mocks.query = {};
     mocks.signIn.mockResolvedValue({});
-    mocks.signInWithGoogle.mockResolvedValue({});
-    mocks.signInWithFacebook.mockResolvedValue({});
   });
 
   it('shows inline errors and does not call the service for an empty form', async () => {
@@ -89,6 +85,7 @@ describe('SignInForm', () => {
 
     expect(mocks.signIn).toHaveBeenCalledWith('a@b.com', 'secret1', false);
     expect(mocks.push).toHaveBeenCalledWith('/');
+    expect(mocks.notify).toHaveBeenCalledWith('auth.signIn.success');
   });
 
   it('passes remember me when checked', async () => {
@@ -151,30 +148,13 @@ describe('SignInForm', () => {
     expect(wrapper.find('[data-test="submit"]').attributes('disabled')).toBeUndefined();
   });
 
-  it('signs in with Google and Facebook', async () => {
+  it('offers email and password sign-in without social sign-in', () => {
     const wrapper = mountForm();
 
-    await wrapper.find('[data-test="google-signin"]').trigger('click');
-    await flushPromises();
-    await wrapper.find('[data-test="facebook-signin"]').trigger('click');
-    await flushPromises();
-
-    expect(mocks.signInWithGoogle).toHaveBeenCalledTimes(1);
-    expect(mocks.signInWithFacebook).toHaveBeenCalledTimes(1);
-    expect(mocks.push).toHaveBeenCalledTimes(2);
-  });
-
-  it('shows a mapped error when social sign-in fails', async () => {
-    mocks.signInWithGoogle.mockRejectedValue({ code: 'auth/popup-closed-by-user' });
-    const wrapper = mountForm();
-
-    await wrapper.find('[data-test="google-signin"]').trigger('click');
-    await flushPromises();
-
-    expect(wrapper.find('[data-test="form-error"]').text()).toBe(
-      i18n.global.t('authErrors.popupClosed')
-    );
-    expect(mocks.push).not.toHaveBeenCalled();
+    expect(wrapper.find('[data-test="google-signin"]').exists()).toBe(false);
+    expect(wrapper.find('[data-test="facebook-signin"]').exists()).toBe(false);
+    expect(wrapper.find('#email').exists()).toBe(true);
+    expect(wrapper.find('#password').exists()).toBe(true);
   });
 });
 

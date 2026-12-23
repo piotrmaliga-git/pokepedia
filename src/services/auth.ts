@@ -2,13 +2,10 @@ import {
   browserLocalPersistence,
   browserSessionPersistence,
   createUserWithEmailAndPassword,
-  FacebookAuthProvider,
-  GoogleAuthProvider,
   sendEmailVerification,
   sendPasswordResetEmail,
   setPersistence,
   signInWithEmailAndPassword,
-  signInWithPopup,
   signOut as firebaseSignOut,
   updateProfile,
   type User,
@@ -32,7 +29,6 @@ const ERROR_KEYS: Record<string, string> = {
   'auth/email-already-in-use': 'emailInUse',
   'auth/weak-password': 'weakPassword',
   'auth/too-many-requests': 'tooManyRequests',
-  'auth/popup-closed-by-user': 'popupClosed',
   'auth/account-exists-with-different-credential': 'differentCredential',
   'auth/network-request-failed': 'network',
 };
@@ -96,12 +92,6 @@ export const signIn = async (
 
   return signInWithEmailAndPassword(auth, email, password);
 };
-
-export const signInWithGoogle = async (): Promise<UserCredential> =>
-  signInWithPopup(getFirebaseAuth(), new GoogleAuthProvider());
-
-export const signInWithFacebook = async (): Promise<UserCredential> =>
-  signInWithPopup(getFirebaseAuth(), new FacebookAuthProvider());
 
 export const signOut = async (): Promise<void> => firebaseSignOut(getFirebaseAuth());
 
