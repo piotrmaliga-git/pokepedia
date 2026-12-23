@@ -71,10 +71,6 @@
       "news": {
         "title": "Aktualności",
         "text": "Poznaj artykuły o świecie Pokemonów, kolekcjonowaniu i grach"
-      },
-      "contact": {
-        "title": "Napisz do nas",
-        "text": "Wyślij opinię lub pytanie przez formularz kontaktowy. Konto nie jest potrzebne."
       }
     }
   },
@@ -313,7 +309,6 @@
         }
       }
     },
-    "videoTitle": "Pokemon GO - Get Up and Go!",
     "tablistLabel": "Gry i aplikacje Pokemon",
     "tabs": {
       "main": {
@@ -415,9 +410,7 @@
         "title": "Graj.",
         "text": "Atakuj na zmianę z przeciwnikiem i nokautuj jego Pokemony, by wygrać."
       }
-    },
-    "outro": "Zasady, zestawy kart i produkty zmieniają się z czasem. Najnowsze informacje znajdziesz na {link}.",
-    "outroLink": "oficjalnej stronie Pokemon TCG"
+    }
   },
   "theme": {
     "toLight": "Włącz tryb jasny",

@@ -7,7 +7,7 @@
       leave-to-class="opacity-0">
       <div
         v-if="pokemon && shown"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/60 p-3 sm:p-4"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/60 p-3 dark:bg-gray-900/30 dark:backdrop-blur-sm sm:p-4"
         data-testid="pokemon-backdrop"
         @click.self="emit('close')">
         <div

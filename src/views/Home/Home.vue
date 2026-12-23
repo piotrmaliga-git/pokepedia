@@ -8,6 +8,7 @@
     <Pokedex />
     <GamesAndApps />
     <TradingsCards />
+    <News />
     <Contact />
     <Faq />
     <ScrollToTopButton />
@@ -21,6 +22,7 @@ import About from '@components/About/About.vue';
 import Pokedex from '@components/Pokedex/Pokedex.vue';
 import GamesAndApps from '@components/GamesAndApps/GamesAndApps.vue';
 import TradingsCards from '@/components/TradingCards/TradingsCards.vue';
+import News from '@components/News/News.vue';
 import Contact from '@components/Contact/Contact.vue';
 import Faq from '@components/Faq/Faq.vue';
 import ScrollToTopButton from '@components/ScrollToTopButton/ScrollToTopButton.vue';

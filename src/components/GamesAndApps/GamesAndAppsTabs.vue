@@ -20,7 +20,7 @@
               ? 'border-pokeball-red-dark text-pokeball-red-dark dark:border-pokeball-red-light dark:text-pokeball-red-light'
               : 'border-transparent text-gray-600 hover:border-gray-400 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white'
           "
-          @click="selected = tab.id"
+          @click="emit('update:selected', tab.id)"
           @keydown.right.prevent="focusTab(index + 1)"
           @keydown.left.prevent="focusTab(index - 1)">
           {{ t(`games.tabs.${tab.id}.label`) }}
@@ -53,7 +53,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 interface GameTab {
@@ -61,6 +60,8 @@ interface GameTab {
   items: string[];
 }
 
+defineProps<{ selected: GameTab['id'] }>();
+const emit = defineEmits<{ (e: 'update:selected', value: GameTab['id']): void }>();
 const { t } = useI18n();
 
 const tabs: GameTab[] = [
@@ -68,11 +69,9 @@ const tabs: GameTab[] = [
   { id: 'apps', items: ['go', 'home', 'tcgLive'] },
   { id: 'spinoffs', items: ['mysteryDungeon', 'snap', 'unite'] },
 ];
-const selected = ref(tabs[0].id);
-
 const focusTab = (index: number): void => {
   const next = tabs[(index + tabs.length) % tabs.length];
-  selected.value = next.id;
+  emit('update:selected', next.id);
   document.getElementById(`games-tab-${next.id}`)?.focus();
 };
 </script>

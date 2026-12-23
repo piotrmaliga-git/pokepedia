@@ -71,10 +71,6 @@
       "news": {
         "title": "News",
         "text": "Explore articles about the Pokemon world, collecting and games"
-      },
-      "contact": {
-        "title": "Get in touch",
-        "text": "Send feedback or a question with the contact form. No account needed."
       }
     }
   },
@@ -313,7 +309,6 @@
         }
       }
     },
-    "videoTitle": "Pokemon GO - Get Up and Go!",
     "tablistLabel": "Pokemon games and apps",
     "tabs": {
       "main": {
@@ -415,9 +410,7 @@
         "title": "Play.",
         "text": "Take turns attacking, and knock out your opponent’s Pokemon to win."
       }
-    },
-    "outro": "Rules, card sets and products change over time. For the latest information, visit the {link}.",
-    "outroLink": "official Pokemon TCG website"
+    }
   },
   "theme": {
     "toLight": "Switch to light mode",

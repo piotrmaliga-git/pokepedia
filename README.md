@@ -8,7 +8,7 @@ Spelling note: the site writes "Pokemon" without an accent and uses "Pokédex" a
 
 ## What the site does today
 
-- **Home page** with a hero, and sections for About, Pokedex, Games & Apps, Trading Card Game, Contact and FAQ.
+- **Home page** with a hero, and sections for About, Pokedex, Games & Apps, Trading Card Game, News, Contact and FAQ.
 - **Pokedex**: the full National Pokedex (about 1025 species) loaded from [PokeAPI](https://pokeapi.co), 12 per
   page by default (a "Pokemon per page" select offers 12, 24 or 48 and the choice is remembered in
   `localStorage`) with accessible pagination, searchable by name or number, filterable by type and sortable by number or name
@@ -16,7 +16,8 @@ Spelling note: the site writes "Pokemon" without an accent and uses "Pokédex" a
   **details dialog** (artwork, types, height, weight, abilities, base stats, genus and a description), also loaded
   live from PokeAPI. Loading, error and retry states are built in and responses are cached in memory. It needs an
   internet connection.
-- **Games & Apps** overview (main-series games, mobile apps, spin-offs) and a **Trading Card Game** primer.
+- **Games & Apps** overview (main-series games, mobile apps, spin-offs) with selectable YouTube trailers, and a **Trading Card Game** primer with featured Base Set cards loaded from TCGdex. Card names and images are in English; browsing the cards needs an internet connection.
+- **News**: original static articles in English and Polish, with featured cards and a grid; select a card to read it in a dialog.
 - **Contact form** that sends an e-mail through EmailJS.
 - **Accounts** (optional): sign in, sign up (with verification e-mail), forgot password. Not needed to use the site.
 - **Dark mode** (class strategy, remembered by the browser).
@@ -98,7 +99,7 @@ no placeholder text.
 src/
   assets/            images and global styles (main.css: focus, buttons, motion rules)
   components/        page sections (About, Pokedex with PokemonDetailsModal, GamesAndApps, TradingCards,
-                     Contact, Faq), Header/Navbar, Footer, ScrollToTopButton and shared pieces
+                     News, Contact, Faq), Header/Navbar, Footer, ScrollToTopButton and shared pieces
     shared/          Modal, Pokeball, PokeballDivider, SectionTitle, SkipLink, AuthWrapper, Image, Toast
   composables/       useAuth, useSignOut
   content/           static content: Pokemon data and filtering, legal notices

@@ -44,6 +44,13 @@
       </li>
       <li>
         <a
+          href="#news"
+          class="navbar-link navbar-link--dark"
+          >{{ $t('nav.news') }}</a
+        >
+      </li>
+      <li>
+        <a
           href="#contact"
           class="navbar-link navbar-link--dark"
           >{{ $t('nav.contact') }}</a

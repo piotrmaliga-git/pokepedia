@@ -12,15 +12,16 @@ describe('About component tests', () => {
     expect(wrapper.find('section#about').exists()).toBe(true);
   });
 
-  it('shows a decorative colour Poké Ball on a light panel', () => {
+  it('links each feature to the matching section', () => {
     const wrapper = mount(About);
-    const ball = wrapper.get('[data-test="about-pokeball-panel"] svg');
 
-    expect(ball.attributes('data-variant')).toBe('color');
-    expect(ball.attributes('aria-hidden')).toBe('true');
-    expect(wrapper.get('[data-test="about-pokeball-panel"]').classes()).not.toContain(
-      'bg-gradient-to-br'
-    );
+    expect(wrapper.findAll('a').map(link => link.attributes('href'))).toEqual([
+      '#pokedex',
+      '#gamesAndApps',
+      '#tradingCards',
+      '#news',
+    ]);
+    expect(wrapper.get('a[href="#news"] h3').text()).toBe('News');
   });
 
   it('should not contain placeholder text or remote template images', () => {
@@ -40,5 +41,6 @@ describe('About component tests', () => {
 
     expect(wrapper.find('h2').text()).toBe(i18n.global.t('about.title'));
     expect(wrapper.text()).not.toContain(i18n.global.t('about.title', {}, { locale: 'en' }));
+    expect(wrapper.get('a[href="#news"] h3').text()).toBe('Aktualności');
   });
 });

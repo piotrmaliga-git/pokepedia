@@ -37,6 +37,11 @@
 }
 
 @layer components {
+  .dark [modal-backdrop] {
+    background-color: rgb(17 24 39 / 30%);
+    backdrop-filter: blur(4px);
+  }
+
   .navbar-link {
     @apply block rounded px-3 py-2 text-gray-700 hover:bg-gray-200 xl:p-0 xl:text-white xl:underline xl:decoration-transparent xl:decoration-2 xl:underline-offset-8 xl:transition-colors xl:hover:bg-transparent xl:hover:decoration-pokeball-red-light;
   }
