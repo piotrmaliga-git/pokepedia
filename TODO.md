@@ -5,6 +5,10 @@ and saving Pokemon IDs to Firestore. Pokemon details still come from PokeAPI;
 only each user's saved IDs are stored in Firestore. Firebase configuration,
 deployment and live verification are still needed.
 
+## Copilot: repository work
+
+- [ ] Implement proper architecture in the `src` folder.
+
 ## Your attention: service setup, decisions and live verification
 
 - [ ] Create or select a Firebase project, register a web app and create a
