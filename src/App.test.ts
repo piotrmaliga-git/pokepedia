@@ -36,7 +36,7 @@ describe.each(Object.entries(sections))('%s content', (_name, component) => {
 
 describe('Skip link', () => {
   it('is the first element of the app and points to the main content', () => {
-    const wrapper = mount(App, { global: { stubs: { RouterView: true } } });
+    const wrapper = mount(App, { global: { stubs: { RouterView: true, FloatingControls: true } } });
     const link = wrapper.get('[data-test="skip-link"]');
 
     expect(wrapper.html().trimStart().startsWith('<a')).toBe(true);

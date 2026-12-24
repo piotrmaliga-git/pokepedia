@@ -35,6 +35,7 @@ export interface NotificationProps {
   kind?: NotificationKind;
   testId?: string;
   dismissible?: boolean;
+  inline?: boolean;
 }
 
 export type PokeballVariant = 'color' | 'mono';
@@ -68,4 +69,17 @@ export interface SectionTitleProps {
 
 export interface SkipLinkProps {
   targetId?: string;
+}
+
+export interface FloatingButtonProps {
+  label: string;
+}
+
+export interface SidePanelProps {
+  id: string;
+  title: string;
+}
+
+export interface SavedPokemonCollectionProps {
+  compact?: boolean;
 }

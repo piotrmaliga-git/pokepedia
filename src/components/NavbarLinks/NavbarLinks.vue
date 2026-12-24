@@ -92,12 +92,14 @@
       </template>
     </ul>
   </div>
+  <Notification v-if="signOutError">{{ signOutError }}</Notification>
 </template>
 
 <script setup lang="ts">
 import type { NavbarLinksProps } from '@/common/types/components';
 import { useAuth } from '@/composables/useAuth/useAuth';
 import { useSignOut } from '@/composables/useSignOut/useSignOut';
+import Notification from '@/components/Notification/Notification.vue';
 
 withDefaults(defineProps<NavbarLinksProps>(), {
   id: 'mobile-menu-language-select',
@@ -113,5 +115,5 @@ const onMenuClick = (event: MouseEvent): void => {
 };
 
 const { isAuthenticated } = useAuth();
-const { signOutUser } = useSignOut();
+const { signOutUser, signOutError } = useSignOut();
 </script>

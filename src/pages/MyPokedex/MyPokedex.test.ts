@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import { ref } from 'vue';
 import MyPokedex from './MyPokedex.vue';
+import SavedPokemonCollection from '@/components/SavedPokemonCollection/SavedPokemonCollection.vue';
 
 const mocks = vi.hoisted(() => ({
   subscribe: vi.fn(),
@@ -53,8 +54,9 @@ describe('My Pokédex', () => {
 
   afterEach(() => wrapper?.unmount());
 
-  const render = () => {
-    wrapper = mount(MyPokedex, {
+  const render = (compact = false) => {
+    wrapper = mount(compact ? SavedPokemonCollection : MyPokedex, {
+      props: compact ? { compact: true } : {},
       global: { stubs: { 'router-link': { template: '<a><slot /></a>' } } },
     });
     return wrapper;
@@ -152,5 +154,20 @@ describe('My Pokédex', () => {
     await flushPromises();
     expect(wrapper.text()).toContain("You haven't saved any Pokemon yet");
     expect(wrapper.text()).toContain('Removed Bulbasaur from your Pokédex');
+  });
+
+  it('supports removing saved Pokemon in the panel without adding another main landmark or redirecting on sign out', async () => {
+    render(true);
+    listeners[0].update(new Set([25]));
+    await flushPromises();
+    expect(wrapper.find('main').exists()).toBe(false);
+    expect(wrapper.find('#main-content').exists()).toBe(false);
+    await wrapper.get('li button').trigger('click');
+    expect(mocks.write).toHaveBeenCalledWith('alice', 25, false);
+
+    user.value = null;
+    await flushPromises();
+    expect(mocks.replace).not.toHaveBeenCalled();
+    expect(wrapper.findAll('li')).toHaveLength(0);
   });
 });

@@ -27,16 +27,16 @@ describe('ScrollToTopButton', () => {
     vi.clearAllMocks();
   });
 
-  it('stays hidden until the page is scrolled past 1000px', async () => {
+  it('stays hidden until the page is scrolled past 500px', async () => {
     const w = mount(ScrollToTopButton);
 
     expect(isShown(w)).toBe(false);
 
-    scrollY.value = 1000;
+    scrollY.value = 500;
     await flushPromises();
     expect(isShown(w)).toBe(false);
 
-    scrollY.value = 1001;
+    scrollY.value = 501;
     await flushPromises();
     expect(isShown(w)).toBe(true);
   });
