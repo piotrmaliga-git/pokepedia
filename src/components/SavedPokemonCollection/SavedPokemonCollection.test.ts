@@ -1,14 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import { ref } from 'vue';
-import MyPokedex from './MyPokedex.vue';
-import SavedPokemonCollection from '@/components/SavedPokemonCollection/SavedPokemonCollection.vue';
+import SavedPokemonCollection from './SavedPokemonCollection.vue';
 
 const mocks = vi.hoisted(() => ({
   subscribe: vi.fn(),
   write: vi.fn(),
   fetchIndex: vi.fn(),
-  replace: vi.fn(),
 }));
 
 vi.mock('@/services/savedPokemon/savedPokemon', () => ({
@@ -16,7 +14,6 @@ vi.mock('@/services/savedPokemon/savedPokemon', () => ({
   setPokemonSaved: mocks.write,
 }));
 vi.mock('@/services/pokeapi/pokeapi', () => ({ fetchPokemonIndex: mocks.fetchIndex }));
-vi.mock('vue-router', () => ({ useRouter: () => ({ replace: mocks.replace }) }));
 
 const user = ref<{ uid: string } | null>(null);
 const ready = ref(true);
@@ -49,14 +46,13 @@ describe('My Pokédex', () => {
       { id: 1, name: 'Bulbasaur', slug: 'bulbasaur' },
       { id: 25, name: 'Pikachu', slug: 'pikachu' },
     ]);
-    mocks.replace.mockReset().mockResolvedValue(undefined);
   });
 
   afterEach(() => wrapper?.unmount());
 
-  const render = (compact = false) => {
-    wrapper = mount(compact ? SavedPokemonCollection : MyPokedex, {
-      props: compact ? { compact: true } : {},
+  const render = () => {
+    wrapper = mount(SavedPokemonCollection, {
+      props: { compact: true },
       global: { stubs: { 'router-link': { template: '<a><slot /></a>' } } },
     });
     return wrapper;
@@ -105,10 +101,6 @@ describe('My Pokédex', () => {
     user.value = null;
     await flushPromises();
     expect(wrapper.findAll('li')).toHaveLength(0);
-    expect(mocks.replace).toHaveBeenCalledWith({
-      name: 'signin',
-      query: { redirect: '/my-pokedex' },
-    });
   });
 
   it('reports subscription and write errors and retries the subscription', async () => {
@@ -157,7 +149,7 @@ describe('My Pokédex', () => {
   });
 
   it('supports removing saved Pokemon in the panel without adding another main landmark or redirecting on sign out', async () => {
-    render(true);
+    render();
     listeners[0].update(new Set([25]));
     await flushPromises();
     expect(wrapper.find('main').exists()).toBe(false);
@@ -167,7 +159,6 @@ describe('My Pokédex', () => {
 
     user.value = null;
     await flushPromises();
-    expect(mocks.replace).not.toHaveBeenCalled();
     expect(wrapper.findAll('li')).toHaveLength(0);
   });
 });

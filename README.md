@@ -20,7 +20,7 @@ Spelling note: the site writes "Pokemon" without an accent and uses "Pokédex" a
 - **News**: original static articles in English and Polish, with featured cards and a grid; select a card to read it in a dialog.
 - **Contact form** that sends an e-mail through EmailJS.
 - **Accounts** (optional): sign in, sign up (with verification e-mail), forgot password. Signed-in users see an avatar and sign-out control; the avatar opens their account details. Not needed to use the site.
-- **My Pokédex**: an always-visible floating Pokédex button opens a right-side panel for viewing and removing saved Pokemon. Signed-out users see a sign-in prompt. The matching back-to-top button appears after scrolling more than 500 px.
+- **My Pokédex**: a floating Pokédex button on the main page opens a right-side panel for viewing and removing saved Pokemon. Signed-out users see a sign-in prompt. The matching back-to-top button appears after scrolling more than 500 px.
 - **Dark mode** (class strategy, remembered by the browser).
 - **English and Polish UI**: every static text, label, message and document title is translated with vue-i18n
   (Polish plural forms included). The header language menu switches instantly, updates `<html lang>` and is
@@ -197,8 +197,8 @@ If Google or Facebook sign-in was previously enabled, removing the buttons does 
 Firebase. Before disabling them, plan how existing social-only users will regain access to their accounts and
 saved Pokemon; creating a separate account does not automatically transfer their collection.
 
-Signed-in users can save or remove Pokemon from cards in the Pokedex and manage their collection at
-`/my-pokedex`. The application subscribes to
+Signed-in users can save or remove Pokemon from cards in the Pokedex and manage their collection in
+the main page's right-side Pokédex panel. The application subscribes to
 `users/{uid}/savedPokemon/{pokemonId}` and stores an empty document per saved species. The rules restrict reads
 and writes to the authenticated owner, validate document IDs and reject extra fields; all other paths are denied.
 The client clears the list on sign-out or account changes. Saving needs a configured Firebase web app, enabled
@@ -216,8 +216,7 @@ signs the user in. On full success the user is redirected home after 3 seconds. 
 verification e-mail fails, the account still exists: the form is replaced by an "account created" state with a
 "Continue to home" link, a warning per failed step and, when needed, a "Resend verification email" button.
 "Remember me" chooses local or session persistence. Signed-in users are redirected away from `/signin`,
-`/signup` and `/forgotpassword`; the protected `/my-pokedex` route sends guests to
-`/signin?redirect=/my-pokedex`. Public pages render without waiting for Firebase; only guest-only and protected routes wait
+`/signup` and `/forgotpassword`. Public pages render without waiting for Firebase; only guest-only and protected routes wait
 for the initial auth state.
 
 ## Contact form (EmailJS)

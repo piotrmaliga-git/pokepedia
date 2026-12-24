@@ -3,6 +3,7 @@
     class="pointer-events-none fixed bottom-5 right-4 z-40 flex flex-col items-end gap-3 sm:bottom-10 sm:right-10">
     <ScrollToTopButton />
     <FloatingButton
+      v-if="route.name === 'home'"
       data-test="pokedex-toggle"
       :label="$t('nav.myPokedex')"
       aria-controls="saved-pokedex-panel"
@@ -57,7 +58,7 @@
     </FloatingButton>
   </div>
   <SidePanel
-    v-if="open"
+    v-if="open && route.name === 'home'"
     id="saved-pokedex-panel"
     :title="$t('nav.myPokedex')"
     @close="open = false">
@@ -76,7 +77,7 @@
       class="mt-6 space-y-4">
       <p>{{ $t('pokedex.saved.signIn') }}</p>
       <router-link
-        to="/signin?redirect=/my-pokedex"
+        to="/signin"
         class="btn-primary inline-flex min-h-11 items-center"
         @click="open = false">
         {{ $t('nav.signIn') }}
