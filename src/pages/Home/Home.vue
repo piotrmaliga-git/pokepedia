@@ -11,7 +11,6 @@
     <News />
     <Contact />
     <Faq />
-    <ScrollToTopButton />
   </main>
   <Footer />
 </template>
@@ -25,6 +24,5 @@ import TradingCards from '@/components/TradingCards/TradingCards.vue';
 import News from '@/components/News/News.vue';
 import Contact from '@/components/Contact/Contact.vue';
 import Faq from '@/components/Faq/Faq.vue';
-import ScrollToTopButton from '@/components/ScrollToTopButton/ScrollToTopButton.vue';
 import Footer from '@/components/Footer/Footer.vue';
 </script>

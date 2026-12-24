@@ -11,10 +11,12 @@
     {{ $t(messageKey) }}
   </Notification>
   <RouterView />
+  <FloatingControls />
 </template>
 
 <script setup lang="ts">
 import SkipLink from '@/components/SkipLink/SkipLink.vue';
+import FloatingControls from '@/components/FloatingControls/FloatingControls.vue';
 import Notification from '@/components/Notification/Notification.vue';
 import { useNotifications } from '@/composables/useNotifications/useNotifications';
 

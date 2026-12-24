@@ -18,6 +18,15 @@
     "openMenu": "Otwórz menu główne",
     "closeMenu": "Zamknij menu"
   },
+  "account": {
+    "open": "Pokaż dane konta: {name}",
+    "title": "Twoje konto",
+    "name": "Nazwa",
+    "email": "E-mail",
+    "verification": "Weryfikacja adresu e-mail",
+    "verified": "Zweryfikowany",
+    "unverified": "Niezweryfikowany"
+  },
   "language": {
     "label": "Język",
     "current": "Język: {language}",

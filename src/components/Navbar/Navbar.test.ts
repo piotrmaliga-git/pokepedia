@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { flushPromises, mount } from '@vue/test-utils';
+import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils';
+
+enableAutoUnmount(afterEach);
 
 const mocks = vi.hoisted(() => ({
   signOut: vi.fn(),
@@ -122,6 +124,55 @@ describe('Navbar', () => {
 
     expect(mocks.push).not.toHaveBeenCalled();
     expect(wrapper.find('[data-test="signout"]').exists()).toBe(true);
+    expect(wrapper.get('[role="alert"]').text()).toContain('Network error');
+  });
+
+  it('opens account details from the avatar and closes on Escape', async () => {
+    mocks.user.value = {
+      uid: 'ash',
+      displayName: 'Ash Ketchum',
+      email: 'ash@pallet.town',
+      emailVerified: true,
+    };
+    const wrapper = mountNavbar();
+    document.body.appendChild(wrapper.element);
+    const avatar = wrapper.get('[data-test="user-avatar"]');
+    (avatar.element as HTMLButtonElement).focus();
+    expect(avatar.text()).toContain('AK');
+    expect(wrapper.get('[data-test="signout"]').classes()).not.toContain('hidden');
+
+    await avatar.trigger('click');
+    const panel = document.getElementById('account-panel');
+    expect(panel?.textContent).toContain('Ash Ketchum');
+    expect(panel?.textContent).toContain('ash@pallet.town');
+    expect(panel?.textContent).toContain('Verified');
+    expect(avatar.attributes('aria-expanded')).toBe('true');
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await flushPromises();
+    expect(document.getElementById('account-panel')).toBeNull();
+    expect(document.activeElement).toBe(avatar.element);
+  });
+
+  it('uses the profile image with an initials fallback and clears account data on sign out', async () => {
+    mocks.user.value = {
+      uid: 'ash',
+      displayName: 'Ash Ketchum',
+      email: 'ash@pallet.town',
+      photoURL: 'https://example.com/avatar.png',
+    };
+    const wrapper = mountNavbar();
+    const avatar = wrapper.get('[data-test="user-avatar"]');
+    expect(avatar.get('img').attributes('src')).toBe('https://example.com/avatar.png');
+    await avatar.get('img').trigger('error');
+    expect(avatar.find('img').exists()).toBe(false);
+    expect(avatar.text()).toContain('AK');
+    await avatar.trigger('click');
+
+    mocks.user.value = null;
+    await flushPromises();
+    expect(document.getElementById('account-panel')).toBeNull();
+    expect(wrapper.find('[data-test="user-avatar"]').exists()).toBe(false);
   });
 });
 

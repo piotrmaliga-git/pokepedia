@@ -1,14 +1,17 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 import Notification from './Notification.vue';
 
 describe('Notification', () => {
   const target = document.createElement('div');
   target.id = 'notification-stack';
-  document.body.appendChild(target);
+  beforeEach(() => {
+    document.body.appendChild(target);
+  });
 
   afterEach(() => {
     target.replaceChildren();
+    target.remove();
   });
 
   it('places notifications in the shared stack and dismisses on request', async () => {
@@ -29,6 +32,17 @@ describe('Notification', () => {
     expect(first.emitted('dismiss')).toHaveLength(1);
     first.unmount();
     second.unmount();
-    target.remove();
+  });
+
+  it('keeps panel notifications inline even when the shared stack exists', async () => {
+    const wrapper = mount(Notification, {
+      props: { inline: true },
+      slots: { default: 'Could not save' },
+    });
+    await wrapper.vm.$nextTick();
+
+    expect(target.children).toHaveLength(0);
+    expect(wrapper.get('[role="alert"]').text()).toBe('Could not save');
+    wrapper.unmount();
   });
 });

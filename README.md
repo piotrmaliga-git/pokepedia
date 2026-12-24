@@ -19,7 +19,8 @@ Spelling note: the site writes "Pokemon" without an accent and uses "Pokédex" a
 - **Games & Apps** overview (main-series games, mobile apps, spin-offs) with selectable YouTube trailers, and a **Trading Card Game** primer with featured Base Set cards loaded from TCGdex. Card names and images are in English; browsing the cards needs an internet connection.
 - **News**: original static articles in English and Polish, with featured cards and a grid; select a card to read it in a dialog.
 - **Contact form** that sends an e-mail through EmailJS.
-- **Accounts** (optional): sign in, sign up (with verification e-mail), forgot password. Not needed to use the site.
+- **Accounts** (optional): sign in, sign up (with verification e-mail), forgot password. Signed-in users see an avatar and sign-out control; the avatar opens their account details. Not needed to use the site.
+- **My Pokédex**: an always-visible floating Pokédex button opens a right-side panel for viewing and removing saved Pokemon. Signed-out users see a sign-in prompt. The matching back-to-top button appears after scrolling more than 500 px.
 - **Dark mode** (class strategy, remembered by the browser).
 - **English and Polish UI**: every static text, label, message and document title is translated with vue-i18n
   (Polish plural forms included). The header language menu switches instantly, updates `<html lang>` and is
@@ -102,7 +103,7 @@ a flat list: one unit per folder, with its test next to it, and no nested compon
 ```text
 src/
   main.ts            app entry: creates the app, installs the router and i18n
-  App.vue            root shell (skip link, router view, notification stack) + App.test.ts
+  App.vue            root shell (skip link, router view, notification stack, floating controls) + App.test.ts
   assets/            images only
   styles/            global CSS (main.css: focus, buttons, motion rules)
   pages/             one folder per route: Home, MyPokedex, SignIn, SignUp, ForgotPassword, NotFound

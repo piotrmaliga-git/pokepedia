@@ -1,7 +1,7 @@
 <template>
   <Teleport
     :to="target ?? 'body'"
-    :disabled="!target">
+    :disabled="inline || !target">
     <div
       :role="kind === 'error' ? 'alert' : 'status'"
       :data-test="testId"
@@ -36,6 +36,7 @@ withDefaults(defineProps<NotificationProps>(), {
   kind: 'error',
   testId: undefined,
   dismissible: false,
+  inline: false,
 });
 defineEmits<{ dismiss: [] }>();
 
