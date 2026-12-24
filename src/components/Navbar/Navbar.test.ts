@@ -195,7 +195,7 @@ describe('NavbarLinks', () => {
     mocks.user.value = { displayName: null, email: 'ash@pallet.town' };
     const wrapper = mountLinks();
 
-    expect(wrapper.text()).toContain('My Pokédex');
+    expect(wrapper.text()).not.toContain('My Pokédex');
     await wrapper.find('[data-test="signout-mobile"]').trigger('click');
     await flushPromises();
 

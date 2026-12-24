@@ -59,12 +59,6 @@ const router = createRouter({
       meta: { titleKey: 'meta.titles.home' },
     },
     {
-      path: '/my-pokedex',
-      name: 'my-pokedex',
-      component: () => import('@/pages/MyPokedex/MyPokedex.vue'),
-      meta: { titleKey: 'meta.titles.myPokedex', requiresAuth: true },
-    },
-    {
       path: '/signin',
       name: 'signin',
       component: () => import('@/pages/SignIn/SignIn.vue'),

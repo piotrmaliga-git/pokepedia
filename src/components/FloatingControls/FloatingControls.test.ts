@@ -5,7 +5,7 @@ import FloatingControls from './FloatingControls.vue';
 
 const user = ref<{ uid: string } | null>(null);
 const isReady = ref(true);
-const route = reactive({ fullPath: '/' });
+const route = reactive({ name: 'home', fullPath: '/' });
 vi.mock('@/composables/useAuth/useAuth', () => ({
   useAuth: () => ({ user, isReady }),
 }));
@@ -19,7 +19,7 @@ const render = () =>
     global: {
       stubs: {
         teleport: true,
-        'router-link': { template: '<a><slot /></a>' },
+        'router-link': { props: ['to'], template: '<a :href="to"><slot /></a>' },
         SavedPokemonCollection: {
           props: ['compact'],
           template: '<div data-test="collection">Saved Pokemon</div>',
@@ -32,6 +32,7 @@ describe('FloatingControls', () => {
   beforeEach(() => {
     user.value = null;
     isReady.value = true;
+    route.name = 'home';
     route.fullPath = '/';
   });
 
@@ -44,6 +45,7 @@ describe('FloatingControls', () => {
     );
     await toggle.trigger('click');
     expect(wrapper.get('[role="dialog"]').text()).toContain('Sign in to save Pokemon');
+    expect(wrapper.get('[role="dialog"] a').attributes('href')).toBe('/signin');
     expect(toggle.attributes('aria-expanded')).toBe('true');
     expect(route.fullPath).toBe('/');
   });
@@ -63,8 +65,27 @@ describe('FloatingControls', () => {
   it('closes when the route changes', async () => {
     const wrapper = render();
     await wrapper.get('[data-test="pokedex-toggle"]').trigger('click');
+    route.name = 'signin';
     route.fullPath = '/signin';
     await flushPromises();
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false);
+    expect(wrapper.find('[data-test="pokedex-toggle"]').exists()).toBe(false);
+  });
+
+  it.each(['signin', 'signup', 'forgotpassword', 'NotFound'])(
+    'hides the Pokédex button on %s while retaining scroll-to-top',
+    name => {
+      route.name = name;
+      const wrapper = render();
+      expect(wrapper.find('[data-test="pokedex-toggle"]').exists()).toBe(false);
+      expect(wrapper.find('[data-test="scroll-to-top"]').exists()).toBe(true);
+    }
+  );
+
+  it('keeps the button available when navigating between home page sections', async () => {
+    const wrapper = render();
+    route.fullPath = '/#pokedex';
+    await flushPromises();
+    expect(wrapper.find('[data-test="pokedex-toggle"]').exists()).toBe(true);
   });
 });

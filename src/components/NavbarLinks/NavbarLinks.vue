@@ -21,13 +21,6 @@
           >{{ $t('nav.pokedex') }}</a
         >
       </li>
-      <li v-if="isAuthenticated">
-        <router-link
-          to="/my-pokedex"
-          class="navbar-link navbar-link--dark"
-          >{{ $t('nav.myPokedex') }}</router-link
-        >
-      </li>
       <li>
         <a
           href="#gamesAndApps"

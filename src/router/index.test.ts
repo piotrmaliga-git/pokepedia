@@ -152,10 +152,8 @@ describe('router auth guard', () => {
     expect(router.getRoutes().find(r => r.name === 'home')?.meta.guestOnly).toBeUndefined();
   });
 
-  it('protects the My Pokédex route', () => {
-    const saved = router.getRoutes().find(r => r.name === 'my-pokedex');
-    expect(saved?.path).toBe('/my-pokedex');
-    expect(saved?.meta.requiresAuth).toBe(true);
+  it('does not expose a separate My Pokédex page', () => {
+    expect(router.resolve('/my-pokedex').name).toBe('NotFound');
   });
 
   it('scrolls to an existing section when navigating with a hash', () => {
