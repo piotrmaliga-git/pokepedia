@@ -35,3 +35,17 @@ jobs:
 
       - name: type check
         run: npm run check-types
+
+  dependency-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: set up node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: audit dependencies
+        run: npm audit --audit-level=low

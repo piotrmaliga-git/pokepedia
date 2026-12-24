@@ -234,7 +234,8 @@ GitHub Actions run on push and pull request to `master` on Ubuntu, macOS and Win
 
 - `build_check.yml` – `npm run build`
 - `unit_tests.yml` – `npm run check-tests-coverage`
-- `quality_check.yml` – `npm run check-format`, `npm run check-lint`, `npm run check-types`
+- `quality_check.yml` – `npm run check-format`, `npm run check-lint`, `npm run check-types`, and a separate
+  `npm audit --audit-level=low` job that fails on known dependency vulnerabilities, including development dependencies
 
 ## Git hooks and commit messages
 
