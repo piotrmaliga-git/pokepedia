@@ -11,7 +11,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest]
-        version: [20]
+        version: [24]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
 

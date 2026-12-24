@@ -29,7 +29,7 @@ Spelling note: the site writes "Pokemon" without an accent and uses "Pokédex" a
 
 ## Quick start
 
-Requirements: Node.js 20+ and npm.
+Requirements: Node.js 24.12 or later in the Node 24 series, or Node.js 26+, and npm.
 
 ```sh
 npm ci
@@ -179,8 +179,8 @@ Rules of thumb:
 
 ## Tech stack
 
-Vue 3.5, Vue Router 4.6, vue-i18n 9.14, Vite 4.5, TypeScript 5.1, Tailwind CSS 3.4 + Flowbite 1.8, Vuelidate 2,
-Firebase 9 (Auth, Firestore, Analytics), EmailJS (`@emailjs/browser`), VueUse, Vitest 0.32 + Vue Test Utils + happy-dom.
+Vue 3.5, Vue Router 4.6, vue-i18n 11, Vite 7, TypeScript 5.9, Tailwind CSS 3.4 + Flowbite 1.8, Vuelidate 2,
+Firebase 13 (Auth, Firestore, Analytics), EmailJS (`@emailjs/browser`), VueUse, Vitest 5 + Vue Test Utils + happy-dom.
 
 ## Firebase console setup (manual)
 
@@ -230,7 +230,7 @@ The form calls `emailjs.send(serviceId, templateId, params, publicKey)`. Create 
 ## Deployment and CI
 
 The site is deployed on Vercel (`vercel.json` rewrites all paths to `index.html` for the SPA router).
-GitHub Actions run on push and pull request to `master` on Ubuntu, macOS and Windows (Node 20, `npm ci`, no secrets needed):
+GitHub Actions run on push and pull request to `master` on Ubuntu (Node 24, `npm ci`, no secrets needed):
 
 - `build_check.yml` – `npm run build`
 - `unit_tests.yml` – `npm run check-tests-coverage`
@@ -287,8 +287,6 @@ Husky installs the hooks on `npm ci` / `npm install` (`prepare` script):
 
 **Dependencies**
 
-- Dependencies were upgraded within their current major versions (Vue 3.5.48, Vue Router 4.6.5, vue-i18n 9.14.5,
-  Vite 4.5.14, Vitest 0.32.4, TypeScript 5.1.6, Tailwind 3.4.19, `@types/node` 20).
-- `npm audit` reports 25 vulnerabilities (1 low, 9 moderate, 10 high, 5 critical). The rest can only be fixed by
-  major upgrades of the firebase, vite, vitest, vue-i18n and vue-tsc chain, which have not been done.
-- `tsconfig.json` sets `ignoreDeprecations: "5.0"` because of `@vue/tsconfig` 0.1.3.
+- `npm audit --audit-level=low` checks all dependencies, including development dependencies.
+- Scoped overrides upgrade `js-beautify`'s `glob` and `editorconfig` dependencies to address advisories; review
+  their compatibility and remove the overrides when upstream supports patched versions.
