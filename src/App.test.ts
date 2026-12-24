@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 
-import App from '@/App.vue';
-import Hero from '@components/Header/Hero.vue';
-import Pokedex from '@components/Pokedex/Pokedex.vue';
-import GamesAndApps from '@components/GamesAndApps/GamesAndApps.vue';
-import TradingsCards from '@components/TradingCards/TradingsCards.vue';
-import Faq from '@components/Faq/Faq.vue';
-import Contact from '@components/Contact/Contact.vue';
-import NotFound from '@views/NotFound/NotFound.vue';
+import App from './App.vue';
+import Hero from '@/components/Hero/Hero.vue';
+import Pokedex from '@/components/Pokedex/Pokedex.vue';
+import GamesAndApps from '@/components/GamesAndApps/GamesAndApps.vue';
+import TradingCards from '@/components/TradingCards/TradingCards.vue';
+import Faq from '@/components/Faq/Faq.vue';
+import Contact from '@/components/Contact/Contact.vue';
+import NotFound from '@/pages/NotFound/NotFound.vue';
 
 const stubs = {
   'router-link': { template: '<a href="/"><slot /></a>' },
@@ -19,7 +19,7 @@ const sections = {
   Hero,
   Pokedex,
   GamesAndApps,
-  TradingsCards,
+  TradingCards,
   Faq,
   Contact,
   NotFound,

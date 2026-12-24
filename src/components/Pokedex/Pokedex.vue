@@ -206,49 +206,36 @@
 </template>
 
 <script setup lang="ts">
-import PokemonDetailsModal from '@components/Pokedex/PokemonDetailsModal.vue';
-import PokemonList from '@components/Pokedex/PokemonList.vue';
-import PokemonPagination from '@components/Pokedex/PokemonPagination.vue';
-import SectionTitle from '@shared/SectionTitle/SectionTitle.vue';
-import Notification from '@shared/Notification/Notification.vue';
+import PokemonDetailsModal from '@/components/PokemonDetailsModal/PokemonDetailsModal.vue';
+import PokemonList from '@/components/PokemonList/PokemonList.vue';
+import PokemonPagination from '@/components/PokemonPagination/PokemonPagination.vue';
+import SectionTitle from '@/components/SectionTitle/SectionTitle.vue';
+import Notification from '@/components/Notification/Notification.vue';
 
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Icon } from '@iconify/vue';
 import { useI18n } from 'vue-i18n';
-import { vReveal } from '@/directives/reveal';
+import { vReveal } from '@/directives/reveal/reveal';
 import {
-  DEFAULT_POKEMON_PAGE_SIZE,
+  POKEDEX_PAGE_SIZE_STORAGE_KEY,
   POKEMON_PAGE_SIZES,
   POKEMON_SORTS,
   POKEMON_TYPES,
-  clampPage,
-  filterPokemon,
-  getPageCount,
-  paginate,
-  parsePokemonPageSize,
-  sortPokemon,
-  type PokemonCard,
-  type PokemonIndexEntry,
-  type PokemonPageSize,
-  type PokemonSort,
-  type PokemonType,
-  type PokemonTypeMap,
-} from '@/content/pokemon';
-import { fetchPokemonIndex, fetchPokemonTypeMap } from '@/services/pokeapi';
-import { prefersReducedMotion } from '@/utils/motion';
-import { useSavedPokemon } from '@/composables/useSavedPokemon';
-
-const PAGE_SIZE_STORAGE_KEY = 'pokedex.pageSize';
-
-type LoadStatus = 'loading' | 'error' | 'success';
-
-function readStoredPageSize(): PokemonPageSize {
-  try {
-    return parsePokemonPageSize(globalThis.localStorage?.getItem(PAGE_SIZE_STORAGE_KEY));
-  } catch {
-    return DEFAULT_POKEMON_PAGE_SIZE;
-  }
-}
+} from '@/common/constants/pokemon';
+import { filterPokemon, readStoredPokemonPageSize, sortPokemon } from '@/common/utils/pokemon';
+import { clampPage, getPageCount, paginate } from '@/common/utils/pagination';
+import type { LoadStatus } from '@/common/types/status';
+import type {
+  PokemonCard,
+  PokemonIndexEntry,
+  PokemonPageSize,
+  PokemonSort,
+  PokemonType,
+  PokemonTypeMap,
+} from '@/common/types/pokemon';
+import { fetchPokemonIndex, fetchPokemonTypeMap } from '@/services/pokeapi/pokeapi';
+import { prefersReducedMotion } from '@/common/utils/motion';
+import { useSavedPokemon } from '@/composables/useSavedPokemon/useSavedPokemon';
 
 const { t, locale } = useI18n();
 const {
@@ -272,7 +259,7 @@ const query = ref('');
 const selectedType = ref<PokemonType | null>(null);
 const sort = ref<PokemonSort>('number-asc');
 const page = ref(1);
-const pageSize = ref<PokemonPageSize>(readStoredPageSize());
+const pageSize = ref<PokemonPageSize>(readStoredPokemonPageSize());
 const selected = ref<PokemonIndexEntry | null>(null);
 const index = ref<PokemonIndexEntry[]>([]);
 const typeMap = ref<PokemonTypeMap | null>(null);
@@ -381,7 +368,7 @@ watch([query, selectedType, sort, pageSize], () => {
 
 watch(pageSize, value => {
   try {
-    globalThis.localStorage?.setItem(PAGE_SIZE_STORAGE_KEY, String(value));
+    globalThis.localStorage?.setItem(POKEDEX_PAGE_SIZE_STORAGE_KEY, String(value));
   } catch {
     return;
   }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 
-import GamesAndApps from '@components/GamesAndApps/GamesAndApps.vue';
+import GamesAndApps from './GamesAndApps.vue';
 
 describe('Games and apps tabs', () => {
   it('shows one panel at a time and switches on click', async () => {

@@ -59,11 +59,11 @@
 </template>
 
 <script setup lang="ts">
-import Pokeball from '@shared/Pokeball/Pokeball.vue';
+import Pokeball from '@/components/Pokeball/Pokeball.vue';
 
 import { Icon } from '@iconify/vue';
 import { useI18n } from 'vue-i18n';
-import { vReveal } from '@/directives/reveal';
+import { vReveal } from '@/directives/reveal/reveal';
 
 const { t } = useI18n();
 

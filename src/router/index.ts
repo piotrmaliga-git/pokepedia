@@ -6,16 +6,8 @@ import {
 } from 'vue-router';
 import { watch } from 'vue';
 
-import { isAuthenticated, waitForAuthReady } from '@/composables/useAuth';
-import i18n from '@/i18n';
-
-declare module 'vue-router' {
-  interface RouteMeta {
-    titleKey?: string;
-    guestOnly?: boolean;
-    requiresAuth?: boolean;
-  }
-}
+import { isAuthenticated, waitForAuthReady } from '@/composables/useAuth/useAuth';
+import i18n from '@/common/translations/i18n';
 
 export const authGuard = async (to: RouteLocationNormalized): Promise<RouteLocationRaw | true> => {
   if (!to.meta.guestOnly && !to.meta.requiresAuth) {
@@ -63,37 +55,37 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: () => import('@views/Home/Home.vue'),
+      component: () => import('@/pages/Home/Home.vue'),
       meta: { titleKey: 'meta.titles.home' },
     },
     {
       path: '/my-pokedex',
       name: 'my-pokedex',
-      component: () => import('@views/MyPokedex/MyPokedex.vue'),
+      component: () => import('@/pages/MyPokedex/MyPokedex.vue'),
       meta: { titleKey: 'meta.titles.myPokedex', requiresAuth: true },
     },
     {
       path: '/signin',
       name: 'signin',
-      component: () => import('@views/Auth/SignIn/SignIn.vue'),
+      component: () => import('@/pages/SignIn/SignIn.vue'),
       meta: { titleKey: 'meta.titles.signin', guestOnly: true },
     },
     {
       path: '/signup',
       name: 'signup',
-      component: () => import('@views/Auth/SignUp/SignUp.vue'),
+      component: () => import('@/pages/SignUp/SignUp.vue'),
       meta: { titleKey: 'meta.titles.signup', guestOnly: true },
     },
     {
       path: '/forgotpassword',
       name: 'forgotpassword',
-      component: () => import('@views/Auth/ForgotPassword/ForgotPassword.vue'),
+      component: () => import('@/pages/ForgotPassword/ForgotPassword.vue'),
       meta: { titleKey: 'meta.titles.forgotPassword', guestOnly: true },
     },
     {
       path: '/:pathMatch(.*)*',
       name: 'NotFound',
-      component: () => import('@views/NotFound/NotFound.vue'),
+      component: () => import('@/pages/NotFound/NotFound.vue'),
       meta: { titleKey: 'meta.titles.notFound' },
     },
   ],

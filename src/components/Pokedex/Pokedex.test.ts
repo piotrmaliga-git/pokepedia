@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 
-import Pokedex from '@components/Pokedex/Pokedex.vue';
-import i18n from '@/i18n';
-import { clearPokemonIndexCache, clearPokemonTypeMapCache } from '@/services/pokeapi';
+import Pokedex from './Pokedex.vue';
+import i18n from '@/common/translations/i18n';
+import { clearPokemonIndexCache, clearPokemonTypeMapCache } from '@/services/pokeapi/pokeapi';
 
 const NAMES: Record<number, string> = {
   1: 'Bulbasaur',

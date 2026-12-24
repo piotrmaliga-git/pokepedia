@@ -8,7 +8,7 @@
 </template>
 
 <script setup lang="ts">
-import Navbar from '@components/Header/Navbar/Navbar.vue';
-import Hero from '@components/Header/Hero.vue';
-import PokeballDivider from '@shared/Pokeball/PokeballDivider.vue';
+import Navbar from '@/components/Navbar/Navbar.vue';
+import Hero from '@/components/Hero/Hero.vue';
+import PokeballDivider from '@/components/PokeballDivider/PokeballDivider.vue';
 </script>
