@@ -1,16 +1,11 @@
 {
   "extends": "@vue/tsconfig/tsconfig.web.json",
-  "include": ["env.d.ts", "src/**/*", "src/**/*.vue"],
+  "include": ["env.d.ts", "vitest.setup.ts", "src/**/*", "src/**/*.vue"],
   "compilerOptions": {
     "ignoreDeprecations": "5.0",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"],
-      "@assets/*": ["src/assets/*"],
-      "@components/*": ["src/components/*"],
-      "@shared/*": ["src/components/shared/*"],
-      "@interfaces/*": ["src/types/interfaces/*"],
-      "@views/*": ["src/views/*"]
+      "@/*": ["./src/*"]
     }
   },
 

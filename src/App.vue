@@ -14,9 +14,9 @@
 </template>
 
 <script setup lang="ts">
-import SkipLink from '@shared/SkipLink/SkipLink.vue';
-import Notification from '@shared/Notification/Notification.vue';
-import { useNotifications } from '@/composables/useNotifications';
+import SkipLink from '@/components/SkipLink/SkipLink.vue';
+import Notification from '@/components/Notification/Notification.vue';
+import { useNotifications } from '@/composables/useNotifications/useNotifications';
 
 const { messageKey, clear } = useNotifications();
 </script>

@@ -123,20 +123,14 @@
 import { nextTick, onBeforeUnmount, ref, useId } from 'vue';
 import { Icon } from '@iconify/vue';
 import { useI18n } from 'vue-i18n';
-import SectionTitle from '@shared/SectionTitle/SectionTitle.vue';
-import NewsArt from './NewsArt.vue';
+import SectionTitle from '@/components/SectionTitle/SectionTitle.vue';
+import NewsArt from '@/components/NewsArt/NewsArt.vue';
+import { NEWS_ARTICLES as articles } from '@/common/constants/news';
+import { formatDate as formatLocaleDate } from '@/common/utils/date';
+import type { NewsArticle } from '@/common/types/news';
 
-const articles = [
-  { id: 'explore', category: 'exploring', variant: 0, date: '2026-12-23' },
-  { id: 'collect', category: 'cards', variant: 1, date: '2026-12-23' },
-  { id: 'team', category: 'games', variant: 2, date: '2026-12-23' },
-  { id: 'pokedex', category: 'exploring', variant: 3, date: '2026-12-23' },
-  { id: 'types', category: 'games', variant: 4, date: '2026-12-23' },
-  { id: 'deck', category: 'cards', variant: 5, date: '2026-12-23' },
-] as const;
-type Article = (typeof articles)[number];
 const { t, locale } = useI18n();
-const selected = ref<Article | null>(null);
+const selected = ref<NewsArticle | null>(null);
 const panel = ref<HTMLElement | null>(null);
 const closeButton = ref<HTMLButtonElement | null>(null);
 const uid = `news-${useId()}`;
@@ -145,13 +139,7 @@ const bodyId = `${uid}-body`;
 let trigger: HTMLElement | null = null;
 let previousOverflow = '';
 
-const formatDate = (date: string) =>
-  new Intl.DateTimeFormat(locale.value === 'pl' ? 'pl-PL' : 'en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(`${date}T00:00:00Z`));
+const formatDate = (date: string) => formatLocaleDate(date, locale.value);
 
 const onKeydown = (event: KeyboardEvent) => {
   if (event.key === 'Escape') {
@@ -163,7 +151,7 @@ const onKeydown = (event: KeyboardEvent) => {
   }
 };
 
-const openArticle = async (article: Article, event: MouseEvent) => {
+const openArticle = async (article: NewsArticle, event: MouseEvent) => {
   trigger = event.currentTarget as HTMLElement;
   previousOverflow = document.body.style.overflow;
   document.body.style.overflow = 'hidden';

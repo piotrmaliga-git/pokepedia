@@ -6,11 +6,11 @@ const scrollY = ref(0);
 const reducedMotion = vi.fn(() => false);
 
 vi.mock('@vueuse/core', () => ({ useWindowScroll: () => ({ x: ref(0), y: scrollY }) }));
-vi.mock('@/utils/motion', () => ({ prefersReducedMotion: () => reducedMotion() }));
+vi.mock('@/common/utils/motion', () => ({ prefersReducedMotion: () => reducedMotion() }));
 vi.mock('@iconify/vue', () => ({ Icon: { template: '<i />' } }));
 
-import i18n from '@/i18n';
-import ScrollToTopButton from '@components/ScrollToTopButton/ScrollToTopButton.vue';
+import i18n from '@/common/translations/i18n';
+import ScrollToTopButton from './ScrollToTopButton.vue';
 
 const button = (w: ReturnType<typeof mount>) => w.get('[data-test="scroll-to-top"]');
 const isShown = (w: ReturnType<typeof mount>) =>

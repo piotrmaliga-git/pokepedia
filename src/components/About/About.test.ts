@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { nextTick } from 'vue';
-import About from '@components/About/About.vue';
+import About from './About.vue';
 
 describe('About component tests', () => {
   it('should contain the proper HTML tags', () => {
@@ -33,7 +33,7 @@ describe('About component tests', () => {
   });
 
   it('renders in Polish when the locale is switched', async () => {
-    const i18n = (await import('@/i18n')).default;
+    const i18n = (await import('@/common/translations/i18n')).default;
     const wrapper = mount(About);
 
     i18n.global.locale.value = 'pl';

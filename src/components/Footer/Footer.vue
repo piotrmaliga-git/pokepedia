@@ -30,12 +30,12 @@
 </template>
 
 <script setup lang="ts">
-import FooterLinks from '@components/Footer/FooterLinks.vue';
-import FooterIcons from '@components/Footer/FooterIcons.vue';
-import Image from '@shared/Image/Image.vue';
-import PokeballDivider from '@shared/Pokeball/PokeballDivider.vue';
+import FooterLinks from '@/components/FooterLinks/FooterLinks.vue';
+import FooterIcons from '@/components/FooterIcons/FooterIcons.vue';
+import Image from '@/components/Image/Image.vue';
+import PokeballDivider from '@/components/PokeballDivider/PokeballDivider.vue';
 
-import logoImage from '@assets/images/logo/Pokepedia.png';
+import logoImage from '@/assets/images/logo/Pokepedia.png';
 
 import { onMounted } from 'vue';
 import { initFlowbite } from 'flowbite';

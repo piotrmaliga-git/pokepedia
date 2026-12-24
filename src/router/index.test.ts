@@ -8,7 +8,7 @@ const auth = vi.hoisted(() => ({
   waitForAuthReady: vi.fn(),
 }));
 
-vi.mock('@/composables/useAuth', async () => {
+vi.mock('@/composables/useAuth/useAuth', async () => {
   const { computed, ref } = await import('vue');
   const flag = ref(false);
   auth.authenticated = flag;
@@ -176,7 +176,7 @@ describe('router auth guard', () => {
 describe('document titles', () => {
   it('builds localized titles and updates them when the locale changes', async () => {
     const { getDocumentTitle } = await import('@/router');
-    const i18n = (await import('@/i18n')).default;
+    const i18n = (await import('@/common/translations/i18n')).default;
     const signin = router.getRoutes().find(r => r.name === 'signin')!;
     const home = router.getRoutes().find(r => r.name === 'home')!;
 
@@ -190,7 +190,7 @@ describe('document titles', () => {
   });
 
   it('re-renders document.title for the current route on locale change', async () => {
-    const i18n = (await import('@/i18n')).default;
+    const i18n = (await import('@/common/translations/i18n')).default;
     await router.push('/missing-page');
     await router.isReady();
 

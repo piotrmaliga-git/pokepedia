@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import News from './News.vue';
-import i18n from '@/i18n';
+import i18n from '@/common/translations/i18n';
 
 describe('News', () => {
   let wrapper: ReturnType<typeof mount>;

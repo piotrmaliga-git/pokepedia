@@ -24,7 +24,7 @@
 import { useWindowScroll } from '@vueuse/core';
 import { Icon } from '@iconify/vue';
 
-import { prefersReducedMotion } from '@/utils/motion';
+import { prefersReducedMotion } from '@/common/utils/motion';
 
 const { y } = useWindowScroll();
 

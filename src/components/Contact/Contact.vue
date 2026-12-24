@@ -15,11 +15,11 @@
 </template>
 
 <script setup lang="ts">
-import ContactForm from '@components/Contact/ContactForm.vue';
-import SectionTitle from '@shared/SectionTitle/SectionTitle.vue';
+import ContactForm from '@/components/ContactForm/ContactForm.vue';
+import SectionTitle from '@/components/SectionTitle/SectionTitle.vue';
 
 import { useI18n } from 'vue-i18n';
-import { vReveal } from '@/directives/reveal';
+import { vReveal } from '@/directives/reveal/reveal';
 
 const { t } = useI18n();
 </script>

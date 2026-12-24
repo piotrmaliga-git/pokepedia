@@ -7,7 +7,7 @@ deployment and live verification are still needed.
 
 ## Copilot: repository work
 
-- [ ] Implement proper architecture in the `src` folder.
+- [x] Implement proper architecture in the `src` folder.
 
 ## Your attention: service setup, decisions and live verification
 

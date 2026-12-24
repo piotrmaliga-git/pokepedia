@@ -16,7 +16,7 @@
         class="mt-10 lg:mt-0">
         <iframe
           class="aspect-video w-full rounded-xl bg-gray-900 shadow-lg"
-          :src="`https://www.youtube-nocookie.com/embed/${activeVideo.id}`"
+          :src="`${YOUTUBE_EMBED_URL}/${activeVideo.id}`"
           :title="t(`games.featured.videos.${activeVideo.key}.title`)"
           loading="lazy"
           referrerpolicy="strict-origin-when-cross-origin"
@@ -27,7 +27,7 @@
           :aria-label="t('games.featured.choose')"
           role="group">
           <button
-            v-for="(video, category) in videos"
+            v-for="(video, category) in GAME_TRAILERS"
             :key="video.id"
             type="button"
             :aria-pressed="activeVideo.id === video.id"
@@ -39,7 +39,7 @@
             class="overflow-hidden rounded-lg border-2 text-left transition-colors"
             @click="selectedCategory = category">
             <img
-              :src="`https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`"
+              :src="`${YOUTUBE_THUMBNAIL_URL}/${video.id}/mqdefault.jpg`"
               alt=""
               loading="lazy"
               class="aspect-video w-full object-cover" />
@@ -54,19 +54,17 @@
 </template>
 
 <script setup lang="ts">
-import GamesAndAppsTabs from '@components/GamesAndApps/GamesAndAppsTabs.vue';
-import SectionTitle from '@shared/SectionTitle/SectionTitle.vue';
+import GamesAndAppsTabs from '@/components/GamesAndAppsTabs/GamesAndAppsTabs.vue';
+import SectionTitle from '@/components/SectionTitle/SectionTitle.vue';
 
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { vReveal } from '@/directives/reveal';
+import { vReveal } from '@/directives/reveal/reveal';
+import { GAME_TRAILERS } from '@/common/constants/games';
+import { YOUTUBE_EMBED_URL, YOUTUBE_THUMBNAIL_URL } from '@/common/references/urls';
+import type { GameTabId } from '@/common/types/games';
 
 const { t } = useI18n();
-const videos = {
-  main: { key: 'scarlet', id: 'dAQBo9BGRdA' },
-  apps: { key: 'go', id: 'SWtDeeXtMZM' },
-  spinoffs: { key: 'snap', id: 'Q2f-ivvGw0U' },
-} as const;
-const selectedCategory = ref<keyof typeof videos>('main');
-const activeVideo = computed(() => videos[selectedCategory.value]);
+const selectedCategory = ref<GameTabId>('main');
+const activeVideo = computed(() => GAME_TRAILERS[selectedCategory.value]);
 </script>

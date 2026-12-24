@@ -53,13 +53,13 @@
 </template>
 
 <script setup lang="ts">
-import SectionTitle from '@shared/SectionTitle/SectionTitle.vue';
+import SectionTitle from '@/components/SectionTitle/SectionTitle.vue';
 
 import { ref } from 'vue';
 import { Icon } from '@iconify/vue';
 import { useI18n } from 'vue-i18n';
-import { vReveal } from '@/directives/reveal';
-import { DEFAULT_POKEMON_PAGE_SIZE } from '@/content/pokemon';
+import { vReveal } from '@/directives/reveal/reveal';
+import { DEFAULT_POKEMON_PAGE_SIZE } from '@/common/constants/pokemon';
 
 const { t } = useI18n();
 

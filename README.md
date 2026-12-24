@@ -87,7 +87,7 @@ On Vercel, define the same variables under Project Settings > Environment Variab
 
 Unit tests are colocated: each `*.test.ts` sits next to the component or module it tests (for example
 `src/components/Faq/Faq.test.ts` beside `Faq.vue`). They run with Vitest and happy-dom, and the shared setup
-lives in `src/test/setup.ts`. Tests are type-checked by `vue-tsc` and excluded from coverage. Firebase and EmailJS are mocked, so the
+lives in `vitest.setup.ts` at the repository root (it registers the i18n plugin for every mounted component and resets the locale before each test). `src/App.test.ts` tests the root `App.vue` shell, so it sits next to it. Tests are type-checked by `vue-tsc` and excluded from coverage. Firebase and EmailJS are mocked, so the
 tests need no network and no environment variables. They cover the auth and contact services, the forms, the
 route guard, i18n (including `<html lang>`), the Pokedex filtering and details, the scroll-reveal directive, the
 FAQ accordion, section titles, footer social links, the skip link, and checks that the page sections contain
@@ -95,23 +95,40 @@ no placeholder text.
 
 ## Project structure
 
+The app uses a **layered (type-based) folder structure**. It suits a small-to-medium single-page app like this one
+better than a feature-sliced layout, which adds overhead that only pays off in much larger codebases. Every layer is
+a flat list: one unit per folder, with its test next to it, and no nested component folders.
+
 ```text
 src/
-  assets/            images and global styles (main.css: focus, buttons, motion rules)
-  components/        page sections (About, Pokedex with PokemonDetailsModal, GamesAndApps, TradingCards,
-                     News, Contact, Faq), Header/Navbar, Footer, ScrollToTopButton and shared pieces
-    shared/          Modal, Pokeball, PokeballDivider, SectionTitle, SkipLink, AuthWrapper, Image, Toast
-  composables/       useAuth, useSignOut
-  content/           static content: Pokemon data and filtering, legal notices
-  directives/        v-reveal (scroll reveal)
-  firebase/          lazy Firebase setup from env variables
-  i18n/              vue-i18n setup, Vuelidate messages and locale files (en, pl)
+  main.ts            app entry: creates the app, installs the router and i18n
+  App.vue            root shell (skip link, router view, notification stack) + App.test.ts
+  assets/            images only
+  styles/            global CSS (main.css: focus, buttons, motion rules)
+  pages/             one folder per route: Home, MyPokedex, SignIn, SignUp, ForgotPassword, NotFound
+  components/        one folder per component, flat (e.g. Navbar/, NavbarLinks/, Pokedex/, PokemonList/, Modal/)
+  composables/       one folder per composable: useAuth/, useNotifications/, useSavedPokemon/, useSignOut/
+  services/          one folder per external integration: auth/, contact/, firebase/, pokeapi/, savedPokemon/, tcgdex/
+  directives/        one folder per directive: reveal/ (v-reveal scroll reveal)
   router/            routes, per-route document titles and the auth guard
-  services/          auth.ts (Firebase), contact.ts (EmailJS) and pokeapi.ts (PokeAPI index, types and details, cached)
-  test/              shared unit-test setup (setup.ts); unit tests are colocated as *.test.ts next to the source
-  utils/             small helpers (reduced-motion check)
-  views/             Home, NotFound and the Auth pages
+  common/            code shared by every layer (no Vue components here)
+    constants/       fixed values: Pokemon types/colours, page sizes, news articles, games, legal notices, UI values
+    references/      external URLs: APIs (PokeAPI, TCGdex), YouTube, footer and social links
+    translations/    vue-i18n setup (i18n.ts), locale switching (translation.ts), Vuelidate messages, locales/en|pl.json
+    types/           all TypeScript types and interfaces, including component props (components.ts)
+    utils/           pure helpers: Pokemon filtering/sorting, pagination, dates, focus trap, redirects, strings
 ```
+
+Rules of thumb:
+
+- **Pages** are route-level views only; they compose components. Forms such as `SignInForm` are components.
+- **Components** never declare `interface`/`type` themselves: props and other shapes live in `common/types`.
+  Reusable logic goes to `common/utils` and fixed values to `common/constants` or `common/references`.
+- **Services** are the only place that talks to the network or Firebase.
+- **Composables** are Vue's name for reusable functions that hold reactive state and lifecycle logic
+  (`useAuth()`, `useSavedPokemon()`). They are the Vue 3 equivalent of React hooks: components call them
+  instead of copying the same `ref`/`watch` code.
+- Imports use the single `@/` alias (`@/common/utils/pokemon`, `@/components/Modal/Modal.vue`).
 
 ## Design notes
 
@@ -119,13 +136,13 @@ src/
   (`pokeball-red`, plus `-dark`, `-deep` and `-light` variants), white, a dark "band" grey and a button grey.
   The plain red is for decoration only. White text uses `pokeball-red-dark` (contrast about 5.6:1), and
   `pokeball-red-light` is the red accent on dark backgrounds. The ball emblem is an inline SVG in
-  `shared/Pokeball/Pokeball.vue`. The default `mono` variant uses `currentColor`, so each call site sets its
+  `components/Pokeball/Pokeball.vue`. The default `mono` variant uses `currentColor`, so each call site sets its
   colour; the `color` variant draws the classic two-colour ball (red top, white bottom, dark band and button ring)
   from the palette.
-- **Section title.** Every section heading uses `shared/SectionTitle`, which renders just the `h2` (optionally
+- **Section title.** Every section heading uses `components/SectionTitle`, which renders just the `h2` (optionally
   centred). Each section has exactly one `h2`; cards and sub-items use `h3`. The old CSS-drawn `.ball-dot` was
   removed because it rendered lopsided at small sizes.
-- **Divider.** `shared/Pokeball/PokeballDivider.vue` is a zero-height marker placed exactly on the border between
+- **Divider.** `components/PokeballDivider/PokeballDivider.vue` is a zero-height marker placed exactly on the border between
   two sections (under the hero and at the top of the footer). A thin red line and the ball are centred on that
   border and the marker has `z-10`. The earlier version was clipped because the ball was taller than its
   container and the following `relative` `main` painted over it. A zero-height marker needs no extra spacing, and
@@ -189,7 +206,7 @@ Browser Firebase configuration values are public, not credentials: access contro
 If loading or updating fails, check connectivity, Firestore availability and the deployed rules.
 
 To exercise the rules locally without a live Firebase project, install the Firebase CLI and a Java runtime
-supported by your CLI version, then run `firebase emulators:exec --project demo-pokepedia --only auth,firestore "npx vitest run src/firebase/firestore.rules.test.ts"`.
+supported by your CLI version, then run `firebase emulators:exec --project demo-pokepedia --only auth,firestore "npx vitest run src/services/firebase/firestore.rules.test.ts"`.
 The emulator test checks owner access, cross-user and signed-out denial, invalid documents and unrelated paths.
 It is skipped in ordinary unit runs when the emulator host environment variables are absent.
 
@@ -213,11 +230,20 @@ The form calls `emailjs.send(serviceId, templateId, params, publicKey)`. Create 
 ## Deployment and CI
 
 The site is deployed on Vercel (`vercel.json` rewrites all paths to `index.html` for the SPA router).
-GitHub Actions run on push and pull request to `master` and `develop` (Node 20, `npm ci`, no secrets needed):
+GitHub Actions run on push and pull request to `master` on Ubuntu, macOS and Windows (Node 20, `npm ci`, no secrets needed):
 
-- `build_check.yml` – `npm run build` on Ubuntu, macOS and Windows
+- `build_check.yml` – `npm run build`
 - `unit_tests.yml` – `npm run check-tests-coverage`
 - `quality_check.yml` – `npm run check-format`, `npm run check-lint`, `npm run check-types`
+
+## Git hooks and commit messages
+
+Husky installs the hooks on `npm ci` / `npm install` (`prepare` script):
+
+- `pre-commit` runs `npm run check-format`, `npm run check-lint`, `npm run check-types` and `npm run check-test`.
+- `commit-msg` runs commitlint with `@commitlint/config-conventional` (`commitlint.config.js`). Allowed types:
+  `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`; the header may be
+  up to 200 characters, for example `feat: add type filter to the Pokedex`.
 
 ## Known limitations and roadmap
 
@@ -232,7 +258,7 @@ GitHub Actions run on push and pull request to `master` and `develop` (Node 20, 
   and point to the contact form. Real texts are needed before a public launch.
 - PokeAPI descriptions and other API-provided data remain in English. `Trans.routeMiddleware` (locale in the URL)
   is unused.
-- `shared/Toast/Toast.vue` is unused and has a fixed id, so it cannot be shown twice.
+- `components/Toast/Toast.vue` is unused and has a fixed id, so it cannot be shown twice.
 
 **Authentication**
 
@@ -245,7 +271,6 @@ GitHub Actions run on push and pull request to `master` and `develop` (Node 20, 
 
 - No end-to-end tests: Playwright is not scaffolded. Accessibility and responsive checks were done by hand with
   headless Chrome, not automated. Coverage has no thresholds.
-- Husky hooks in `.husky/` print status messages but do not run checks. Commit linting is not configured.
 - `build` and `check-build` are duplicates, and `build` does not type-check.
 - ESLint `vue/multi-word-component-names` is disabled project-wide (`Home`, `Navbar`, `Image`, …).
 

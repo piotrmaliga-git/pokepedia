@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
-import Footer from '@components/Footer/Footer.vue';
-import { PRIVACY_NOTICE, TERMS_NOTICE } from '@/content/legal';
+import Footer from './Footer.vue';
+import { PRIVACY_NOTICE, TERMS_NOTICE } from '@/common/constants/legal';
 
 describe('Footer component tests', () => {
   const mountFooter = () =>

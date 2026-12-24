@@ -7,18 +7,18 @@ const mocks = vi.hoisted(() => ({
   subscribe: vi.fn(),
   write: vi.fn(),
 }));
-vi.mock('@/services/savedPokemon', () => ({
+vi.mock('@/services/savedPokemon/savedPokemon', () => ({
   subscribeSavedPokemon: mocks.subscribe,
   setPokemonSaved: mocks.write,
 }));
 
 const user = ref<{ uid: string } | null>(null);
 const ready = ref(true);
-vi.mock('@/composables/useAuth', () => ({
+vi.mock('@/composables/useAuth/useAuth', () => ({
   useAuth: () => ({ user, isReady: ready }),
 }));
 
-vi.mock('@/services/pokeapi', () => ({
+vi.mock('@/services/pokeapi/pokeapi', () => ({
   fetchPokemonIndex: () => Promise.resolve([{ id: 1, name: 'Bulbasaur', slug: 'bulbasaur' }]),
   fetchPokemonTypeMap: () => Promise.resolve(new Map()),
   fetchPokemonDetails: vi.fn(),

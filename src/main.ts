@@ -1,14 +1,14 @@
 import { createApp } from 'vue';
 
 import App from './App.vue';
-import router from './router';
+import router from '@/router';
 
-import i18n from './i18n';
-import Tr from './i18n/translation';
+import i18n from '@/common/translations/i18n';
+import Tr from '@/common/translations/translation';
 
-import '@/firebase';
+import '@/services/firebase/firebase';
 
-import '@assets/styles/main.css';
+import '@/styles/main.css';
 
 import '@fontsource/rubik';
 import '@fontsource/rubik/700.css';

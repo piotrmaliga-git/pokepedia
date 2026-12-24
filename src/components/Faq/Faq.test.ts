@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 
-import Faq from '@components/Faq/Faq.vue';
+import Faq from './Faq.vue';
 
 describe('Faq', () => {
   it('toggles answers with aria-expanded', async () => {
