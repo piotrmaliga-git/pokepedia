@@ -27,6 +27,29 @@
     "verified": "Verified",
     "unverified": "Not verified"
   },
+  "mfa": {
+    "title": "SMS two-step verification",
+    "checking": "Checking account status…",
+    "enabled": "Phone factor enrolled",
+    "disabled": "No phone factor enrolled",
+    "refresh": "Refresh account status",
+    "resendVerification": "Resend verification email",
+    "verificationSent": "Verification email sent. Verify your email and refresh.",
+    "enroll": "Set up SMS verification",
+    "phone": "Phone number in international E.164 format (for example +15551234567)",
+    "disclosure": "Your phone number is shared with Google/Firebase for abuse prevention. SMS charges may apply. Losing access to your phone can prevent sign-in; no recovery flow is provided.",
+    "consent": "I agree to this SMS being sent.",
+    "send": "Send SMS code",
+    "code": "SMS verification code",
+    "confirm": "Verify code",
+    "cancel": "Cancel",
+    "sent": "SMS sent. Enter the code.",
+    "enrolled": "Phone factor enrolled.",
+    "choose": "Choose a phone",
+    "unsupported": "No supported phone factor is available. Cancel and restart sign-in.",
+    "captchaLabel": "reCAPTCHA verification",
+    "cancelled": "SMS verification cancelled."
+  },
   "language": {
     "label": "Language",
     "current": "Language: {language}",
@@ -499,6 +522,15 @@
     "weakPassword": "The password is too weak. Use at least 6 characters.",
     "tooManyRequests": "Too many attempts. Please try again later.",
     "differentCredential": "An account already exists with the same email but a different sign-in method",
-    "network": "Network error. Check your connection and try again."
+    "network": "Network error. Check your connection and try again.",
+    "recentLogin": "Sign out and sign in again before trying to enroll.",
+    "invalidCode": "The code is invalid. Check it and try again.",
+    "expiredCode": "The code or session expired. Cancel and start again.",
+    "captcha": "reCAPTCHA failed. Cancel and try again.",
+    "invalidPhone": "Enter a phone number in E.164 format, starting with +.",
+    "emailUnverified": "Verify your email and refresh the account status before enrolling.",
+    "consentRequired": "Consent is required before each SMS.",
+    "unsupportedFactor": "Choose an available phone factor.",
+    "mfaContextChanged": "Your sign-in context changed. Start again."
   }
 }

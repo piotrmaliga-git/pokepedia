@@ -106,13 +106,8 @@
         <dt class="text-sm text-gray-600 dark:text-gray-300">{{ $t('account.email') }}</dt>
         <dd class="font-semibold">{{ user.email }}</dd>
       </div>
-      <div>
-        <dt class="text-sm text-gray-600 dark:text-gray-300">{{ $t('account.verification') }}</dt>
-        <dd class="font-semibold">
-          {{ $t(user.emailVerified ? 'account.verified' : 'account.unverified') }}
-        </dd>
-      </div>
     </dl>
+    <AccountMfa :user="user" />
   </SidePanel>
 </template>
 
@@ -123,6 +118,7 @@ import NavbarLinks from '@/components/NavbarLinks/NavbarLinks.vue';
 import Image from '@/components/Image/Image.vue';
 import SidePanel from '@/components/SidePanel/SidePanel.vue';
 import Notification from '@/components/Notification/Notification.vue';
+import AccountMfa from '@/components/AccountMfa/AccountMfa.vue';
 
 import logoImage from '@/assets/images/logo/Pokepedia.png';
 

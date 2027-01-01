@@ -25,6 +25,11 @@ vi.mock('@/services/auth/auth', () => ({
   getAuthErrorKey: () => 'authErrors.network',
 }));
 
+vi.mock('@/services/auth/mfa', () => ({
+  getMfaStatus: vi.fn().mockResolvedValue({ emailVerified: true, phoneEnrolled: false }),
+  isMfaExpired: () => false,
+}));
+
 vi.mock('vue-router', async () => {
   const { reactive } = await import('vue');
   const route = reactive({ fullPath: '/' });
@@ -142,6 +147,7 @@ describe('Navbar', () => {
     expect(wrapper.get('[data-test="signout"]').classes()).not.toContain('hidden');
 
     await avatar.trigger('click');
+    await flushPromises();
     const panel = document.getElementById('account-panel');
     expect(panel?.textContent).toContain('Ash Ketchum');
     expect(panel?.textContent).toContain('ash@pallet.town');

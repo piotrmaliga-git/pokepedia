@@ -54,4 +54,22 @@ describe('SidePanel', () => {
     await wrapper.get('[data-test="panel-backdrop"]').trigger('click');
     expect(wrapper.emitted('close')).toHaveLength(1);
   });
+
+  it('does not trap or close while focus is in an external reCAPTCHA challenge', () => {
+    const wrapper = mount(SidePanel, {
+      props: { id: 'test-panel', title: 'Account' },
+      attachTo: document.body,
+    });
+    const frame = document.createElement('iframe');
+    Object.defineProperty(frame, 'src', {
+      value: 'https://www.google.com/recaptcha/api2/bframe',
+    });
+    const activeElement = vi.spyOn(document, 'activeElement', 'get').mockReturnValue(frame);
+    const tab = new KeyboardEvent('keydown', { key: 'Tab', cancelable: true });
+    document.dispatchEvent(tab);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(tab.defaultPrevented).toBe(false);
+    expect(wrapper.emitted('close')).toBeUndefined();
+    activeElement.mockRestore();
+  });
 });

@@ -32,6 +32,21 @@ const ERROR_KEYS: Record<string, string> = {
   'auth/too-many-requests': 'tooManyRequests',
   'auth/account-exists-with-different-credential': 'differentCredential',
   'auth/network-request-failed': 'network',
+  'auth/requires-recent-login': 'recentLogin',
+  'auth/invalid-verification-code': 'invalidCode',
+  'auth/code-expired': 'expiredCode',
+  'auth/session-expired': 'expiredCode',
+  'auth/invalid-multi-factor-session': 'expiredCode',
+  'auth/captcha-check-failed': 'captcha',
+  'auth/invalid-app-credential': 'captcha',
+  'auth/quota-exceeded': 'tooManyRequests',
+  'auth/missing-verification-code': 'invalidCode',
+  'app/mfa-invalid-phone': 'invalidPhone',
+  'app/mfa-email-unverified': 'emailUnverified',
+  'app/mfa-consent-required': 'consentRequired',
+  'app/mfa-unsupported-factor': 'unsupportedFactor',
+  'app/mfa-code-required': 'invalidCode',
+  'app/mfa-context-changed': 'mfaContextChanged',
 };
 
 export const mapAuthErrorKey = (code?: string | null): string =>
