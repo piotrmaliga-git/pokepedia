@@ -7,3 +7,7 @@ export interface SignUpResult {
 }
 
 export type SignUpSuccessKind = '' | 'complete' | 'partial';
+
+export interface AccountMfaProps {
+  user: User;
+}

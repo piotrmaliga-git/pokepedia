@@ -19,7 +19,7 @@ Spelling note: the site writes "Pokemon" without an accent and uses "Pokédex" a
 - **Games & Apps** overview (main-series games, mobile apps, spin-offs) with selectable YouTube trailers, and a **Trading Card Game** primer with featured Base Set cards loaded from TCGdex. Card names and images are in English; browsing the cards needs an internet connection.
 - **News**: original static articles in English and Polish, with featured cards and a grid; select a card to read it in a dialog.
 - **Contact form** that sends an e-mail through Web3Forms.
-- **Accounts** (optional): sign in, sign up (with verification e-mail), forgot password. Signed-in users see an avatar and sign-out control; the avatar opens their account details. Not needed to use the site.
+- **Accounts** (optional): sign in, sign up (with verification e-mail), forgot password and opt-in SMS two-factor authentication. Signed-in users see an avatar and sign-out control; the avatar opens their account details. Not needed to use the site.
 - **My Pokédex**: a floating Pokédex button on the main page opens a right-side panel for viewing and removing saved Pokemon. Signed-out users see a sign-in prompt. The matching back-to-top button appears after scrolling more than 500 px.
 - **Dark mode** (class strategy, remembered by the browser).
 - **English and Polish UI**: every static text, label, message and document title is translated with vue-i18n
@@ -196,6 +196,32 @@ If Google or Facebook sign-in was previously enabled, removing the buttons does 
 Firebase. Before disabling them, plan how existing social-only users will regain access to their accounts and
 saved Pokemon; creating a separate account does not automatically transfer their collection.
 
+### SMS multi-factor authentication
+
+The app offers optional SMS MFA enrollment in the account panel and a phone challenge during sign-in. The
+following operator checklist is not confirmation that any project is configured or that integration has been
+verified:
+
+- Review Firebase Authentication with Identity Platform requirements and enable the appropriate multi-factor
+  and SMS settings in the intended Firebase project. Confirm that the account's email is verified and that
+  the SMS region policy permits the relevant destination.
+- Check authorized domains and reCAPTCHA requirements for each deployment, and review billing and possible
+  SMS charges. Review Google's processing of phone numbers for abuse prevention and the project's privacy
+  notices and applicable consent requirements.
+- The interface explains that phone numbers are shared with Google/Firebase for abuse prevention,
+  that SMS charges may apply, and that losing phone access can prevent sign-in. It requires affirmative
+  consent before **each** SMS send, including resends. This interface is not a persistent consent audit record.
+- No factor removal, replacement or account recovery flow is provided by this change. Plan for loss of a phone
+  before enrolling. Removing challenge support during rollback does not remove enrolled factors and may prevent
+  enrolled users from signing in through the app; coordinate account access before rollback.
+
+Once the prerequisites are independently configured, an authorized operator
+should use suitable test accounts and phone numbers to check enrollment after email verification and enrolled-user
+sign-in, including consent on every send, invalid and expired codes, and lost-phone messaging. Check keyboard and
+screen-reader access to reCAPTCHA and its challenge in a real browser, including within the account panel.
+Do not record phone numbers or verification codes in test evidence. Automated mocks do not verify real Firebase,
+SMS delivery or reCAPTCHA accessibility.
+
 Signed-in users can save or remove Pokemon from cards in the Pokedex and manage their collection in
 the main page's right-side Pokédex panel. The application subscribes to
 `users/{uid}/savedPokemon/{pokemonId}` and stores an empty document per saved species. The rules restrict reads
@@ -265,7 +291,7 @@ Husky installs the hooks on `npm ci` / `npm install` (`prepare` script):
 
 **Authentication**
 
-- Verified e-mail is not enforced, and there is no profile page, change-password flow or protected page yet.
+- Verified e-mail is required for SMS MFA enrollment but not ordinary sign-in; there is no profile page, change-password flow or protected page yet.
 - Firebase App Check is not configured, and the provider setup above is manual.
 - Open question: should partial sign-up success also redirect home automatically?
 - Sign-up still asks users to tick "I accept the Terms and Conditions" even though no terms exist yet.

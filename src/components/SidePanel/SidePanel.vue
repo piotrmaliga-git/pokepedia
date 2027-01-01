@@ -52,6 +52,13 @@ let previousFocus: HTMLElement | null = null;
 let previousOverflow = '';
 
 const onKeydown = (event: KeyboardEvent) => {
+  const active = document.activeElement;
+  // The reCAPTCHA challenge is rendered by Google outside the dialog. Do not
+  // pull focus out of its iframe while it is being operated.
+  const inRecaptcha =
+    active instanceof HTMLIFrameElement &&
+    /^https:\/\/(?:www\.google\.com|www\.recaptcha\.net)\/recaptcha\//.test(active.src);
+  if (inRecaptcha) return;
   if (event.key === 'Escape') {
     event.preventDefault();
     emit('close');

@@ -27,6 +27,29 @@
     "verified": "Zweryfikowany",
     "unverified": "Niezweryfikowany"
   },
+  "mfa": {
+    "title": "Weryfikacja dwuetapowa SMS",
+    "checking": "Sprawdzanie stanu konta…",
+    "enabled": "Numer telefonu jest zarejestrowany",
+    "disabled": "Brak zarejestrowanego numeru telefonu",
+    "refresh": "Odśwież stan konta",
+    "resendVerification": "Wyślij ponownie e-mail weryfikacyjny",
+    "verificationSent": "Wysłano e-mail weryfikacyjny. Zweryfikuj adres i odśwież stan.",
+    "enroll": "Skonfiguruj weryfikację SMS",
+    "phone": "Numer telefonu w formacie E.164 (na przykład +48123456789)",
+    "disclosure": "Numer telefonu jest przekazywany Google/Firebase w celu zapobiegania nadużyciom. Mogą obowiązywać opłaty za SMS. Utrata dostępu do telefonu może uniemożliwić logowanie; nie oferujemy odzyskiwania dostępu.",
+    "consent": "Wyrażam zgodę na wysłanie tego SMS-a.",
+    "send": "Wyślij kod SMS",
+    "code": "Kod weryfikacyjny SMS",
+    "confirm": "Zweryfikuj kod",
+    "cancel": "Anuluj",
+    "sent": "Wysłano SMS. Wpisz kod.",
+    "enrolled": "Numer telefonu został zarejestrowany.",
+    "choose": "Wybierz telefon",
+    "unsupported": "Brak obsługiwanego numeru telefonu. Anuluj i rozpocznij logowanie ponownie.",
+    "captchaLabel": "Weryfikacja reCAPTCHA",
+    "cancelled": "Anulowano weryfikację SMS."
+  },
   "language": {
     "label": "Język",
     "current": "Język: {language}",
@@ -499,6 +522,15 @@
     "weakPassword": "Hasło jest zbyt słabe. Użyj co najmniej 6 znaków.",
     "tooManyRequests": "Zbyt wiele prób. Spróbuj ponownie później.",
     "differentCredential": "Konto z tym adresem e-mail już istnieje, ale używa innej metody logowania",
-    "network": "Błąd sieci. Sprawdź połączenie i spróbuj ponownie."
+    "network": "Błąd sieci. Sprawdź połączenie i spróbuj ponownie.",
+    "recentLogin": "Wyloguj się i zaloguj ponownie przed rejestracją numeru.",
+    "invalidCode": "Kod jest nieprawidłowy. Sprawdź go i spróbuj ponownie.",
+    "expiredCode": "Kod lub sesja wygasły. Anuluj i rozpocznij ponownie.",
+    "captcha": "Weryfikacja reCAPTCHA nie powiodła się. Anuluj i spróbuj ponownie.",
+    "invalidPhone": "Wpisz numer telefonu w formacie E.164, zaczynający się od +.",
+    "emailUnverified": "Zweryfikuj adres e-mail i odśwież stan konta przed rejestracją.",
+    "consentRequired": "Przed każdym SMS-em wymagana jest zgoda.",
+    "unsupportedFactor": "Wybierz dostępny numer telefonu.",
+    "mfaContextChanged": "Kontekst logowania uległ zmianie. Rozpocznij ponownie."
   }
 }
