@@ -7,10 +7,12 @@ import { defineConfig, type PluginOption } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { visualizer } from 'rollup-plugin-visualizer';
 import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite';
+import { createFirebaseEnvPlugin } from './vite.firebase-env';
 
 export default defineConfig(({ mode }) => ({
   envPrefix: ['VITE_', 'WEB3FORMS_ACCESS_KEY'],
   plugins: [
+    createFirebaseEnvPlugin(),
     vue(),
     mode !== 'test' && (visualizer() as PluginOption),
     VueI18nPlugin({

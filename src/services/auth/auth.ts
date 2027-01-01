@@ -17,7 +17,7 @@ import i18n from '@/common/translations/i18n';
 import type { SignUpResult } from '@/common/types/auth';
 
 export const NOT_CONFIGURED_MESSAGE =
-  'Authentication is not configured. Set the VITE_FIREBASE_* environment variables (see .env.example).';
+  'Authentication is not configured. Set FIREBASE_API_KEY, FIREBASE_AUTH_DOMAIN, FIREBASE_PROJECT_ID, FIREBASE_STORAGE_BUCKET, FIREBASE_MESSAGING_SENDER_ID, and FIREBASE_APP_ID (see .env.example).';
 
 const ERROR_KEYS: Record<string, string> = {
   'app/firebase-not-configured': 'notConfigured',
