@@ -512,7 +512,7 @@
   },
   "authErrors": {
     "generic": "Coś poszło nie tak. Spróbuj ponownie.",
-    "notConfigured": "Uwierzytelnianie nie jest skonfigurowane. Ustaw zmienne środowiskowe VITE_FIREBASE_* (zobacz .env.example).",
+    "notConfigured": "Uwierzytelnianie nie jest skonfigurowane. Ustaw FIREBASE_API_KEY, FIREBASE_AUTH_DOMAIN, FIREBASE_PROJECT_ID, FIREBASE_STORAGE_BUCKET, FIREBASE_MESSAGING_SENDER_ID i FIREBASE_APP_ID (zobacz .env.example).",
     "noUser": "Aby to zrobić, musisz być zalogowany. Zaloguj się i spróbuj ponownie.",
     "invalidEmail": "Adres e-mail jest nieprawidłowy",
     "userDisabled": "To konto zostało wyłączone",

@@ -4,16 +4,10 @@ const mocks = vi.hoisted(() => ({
   initializeApp: vi.fn(() => ({ name: 'app-mock' })),
   getAuth: vi.fn(() => ({ name: 'auth-mock' })),
   getFirestore: vi.fn(() => ({ name: 'firestore-mock' })),
-  getAnalytics: vi.fn(),
-  isSupported: vi.fn(() => Promise.resolve(true)),
   onAuthStateChanged: vi.fn(),
 }));
 
 vi.mock('firebase/app', () => ({ initializeApp: mocks.initializeApp }));
-vi.mock('firebase/analytics', () => ({
-  getAnalytics: mocks.getAnalytics,
-  isSupported: mocks.isSupported,
-}));
 vi.mock('firebase/auth', () => ({
   getAuth: mocks.getAuth,
   onAuthStateChanged: mocks.onAuthStateChanged,
@@ -29,18 +23,39 @@ vi.mock('firebase/auth', () => ({
 }));
 vi.mock('firebase/firestore', () => ({ getFirestore: mocks.getFirestore }));
 
-const KEYS = [
+const FIREBASE_KEYS = [
+  'FIREBASE_API_KEY',
+  'FIREBASE_AUTH_DOMAIN',
+  'FIREBASE_PROJECT_ID',
+  'FIREBASE_STORAGE_BUCKET',
+  'FIREBASE_MESSAGING_SENDER_ID',
+  'FIREBASE_APP_ID',
+] as const;
+
+const REQUIRED_FIREBASE_KEYS = [
+  'FIREBASE_API_KEY',
+  'FIREBASE_AUTH_DOMAIN',
+  'FIREBASE_PROJECT_ID',
+  'FIREBASE_APP_ID',
+] as const;
+
+const LEGACY_FIREBASE_KEYS = [
   'VITE_FIREBASE_API_KEY',
   'VITE_FIREBASE_AUTH_DOMAIN',
   'VITE_FIREBASE_PROJECT_ID',
+  'VITE_FIREBASE_STORAGE_BUCKET',
+  'VITE_FIREBASE_MESSAGING_SENDER_ID',
   'VITE_FIREBASE_APP_ID',
-  'VITE_FIREBASE_MEASUREMENT_ID',
-];
+] as const;
 
-const stubEnv = (value: string) => KEYS.forEach(key => vi.stubEnv(key, value));
+const stubEnv = (value: string, overrides: Record<string, string> = {}) => {
+  [...FIREBASE_KEYS, ...LEGACY_FIREBASE_KEYS].forEach(key =>
+    vi.stubEnv(key, overrides[key] ?? value)
+  );
+};
 
 const NOT_CONFIGURED =
-  'Authentication is not configured. Set the VITE_FIREBASE_* environment variables (see .env.example).';
+  'Authentication is not configured. Set FIREBASE_API_KEY, FIREBASE_AUTH_DOMAIN, FIREBASE_PROJECT_ID, FIREBASE_STORAGE_BUCKET, FIREBASE_MESSAGING_SENDER_ID, and FIREBASE_APP_ID (see .env.example).';
 
 describe('firebase module without configuration', () => {
   beforeEach(() => {
@@ -59,7 +74,6 @@ describe('firebase module without configuration', () => {
     expect(mod.isFirebaseConfigured).toBe(false);
     expect(mocks.initializeApp).not.toHaveBeenCalled();
     expect(mocks.getAuth).not.toHaveBeenCalled();
-    expect(mocks.isSupported).not.toHaveBeenCalled();
   });
 
   it('getFirebaseAuth throws FirebaseNotConfiguredError without initializing', async () => {
@@ -71,6 +85,45 @@ describe('firebase module without configuration', () => {
     expect(() => getFirebaseFirestore()).toThrow(FirebaseNotConfiguredError);
     expect(mocks.initializeApp).not.toHaveBeenCalled();
     expect(mocks.getAuth).not.toHaveBeenCalled();
+  });
+
+  it.each(REQUIRED_FIREBASE_KEYS)(
+    'does not initialize when required variable %s is missing',
+    async missingKey => {
+      vi.resetModules();
+      vi.clearAllMocks();
+      stubEnv('configured', { [missingKey]: '' });
+
+      const {
+        getFirebaseAuth,
+        getFirebaseFirestore,
+        FirebaseNotConfiguredError,
+        isFirebaseConfigured,
+      } = await import('./firebase');
+      const auth = await import('@/services/auth/auth');
+
+      expect(isFirebaseConfigured).toBe(false);
+      expect(() => getFirebaseAuth()).toThrow(FirebaseNotConfiguredError);
+      expect(() => getFirebaseFirestore()).toThrow(FirebaseNotConfiguredError);
+      const error = await auth.signIn('a@b.com', 'secret1', true).then(
+        () => null,
+        (e: unknown) => e
+      );
+      expect(auth.getErrorMessage(error)).toBe(NOT_CONFIGURED);
+      expect(mocks.initializeApp).not.toHaveBeenCalled();
+      expect(mocks.getAuth).not.toHaveBeenCalled();
+      expect(mocks.getFirestore).not.toHaveBeenCalled();
+    }
+  );
+
+  it('does not accept the former VITE_FIREBASE names', async () => {
+    stubEnv('', Object.fromEntries(LEGACY_FIREBASE_KEYS.map(key => [key, 'legacy-value'])));
+
+    const { getFirebaseAuth, isFirebaseConfigured } = await import('./firebase');
+
+    expect(isFirebaseConfigured).toBe(false);
+    expect(() => getFirebaseAuth()).toThrow();
+    expect(mocks.initializeApp).not.toHaveBeenCalled();
   });
 
   it('useAuth is ready and unauthenticated without a listener', async () => {
@@ -118,7 +171,7 @@ describe('firebase module with configuration', () => {
     vi.unstubAllEnvs();
   });
 
-  it('initializes lazily and only once, and starts analytics', async () => {
+  it('initializes lazily and only once', async () => {
     const { getFirebaseAuth, getFirebaseFirestore, isFirebaseConfigured } = await import(
       './firebase'
     );
@@ -134,8 +187,15 @@ describe('firebase module with configuration', () => {
 
     expect(first).toBe(second);
     expect(mocks.initializeApp).toHaveBeenCalledTimes(1);
+    expect(mocks.initializeApp).toHaveBeenCalledWith({
+      apiKey: 'value',
+      authDomain: 'value',
+      projectId: 'value',
+      storageBucket: 'value',
+      messagingSenderId: 'value',
+      appId: 'value',
+    });
     expect(mocks.getAuth).toHaveBeenCalledTimes(1);
     expect(mocks.getFirestore).toHaveBeenCalledTimes(1);
-    expect(mocks.isSupported).toHaveBeenCalledTimes(1);
   });
 });

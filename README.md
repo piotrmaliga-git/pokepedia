@@ -46,27 +46,27 @@ values:
   configured" notice and cannot submit. Firebase is never initialised.
 - Without the Web3Forms access key, the contact form shows a "not configured" error on submit.
 
-`.env.local` is gitignored. All `VITE_*` variables and variables starting with `WEB3FORMS_ACCESS_KEY` end up
-in the client bundle, so use public values only.
+`.env.local` is gitignored. All `VITE_*` variables, the six listed `FIREBASE_*`
+variables, and variables starting with `WEB3FORMS_ACCESS_KEY` end up in the
+client bundle, so use public values only.
 
 ### Environment variables
 
-| Variable                            | Needed for | Description                                                       |
-| ----------------------------------- | ---------- | ----------------------------------------------------------------- |
-| `VITE_BASE_URL`                     | app        | Router base path (`/`). Committed in `.env`.                      |
-| `VITE_DEFAULT_LOCALE`               | app        | Default locale (`en`). Committed in `.env`.                       |
-| `VITE_FALLBACK_LOCALE`              | app        | Fallback locale (`pl`). Committed in `.env`.                      |
-| `VITE_SUPPORTED_LOCALES`            | app        | Comma-separated supported locales (`en,pl`). Committed in `.env`. |
-| `VITE_FIREBASE_API_KEY`             | sign-in    | Firebase web API key                                              |
-| `VITE_FIREBASE_AUTH_DOMAIN`         | sign-in    | e.g. `your-project.firebaseapp.com`                               |
-| `VITE_FIREBASE_PROJECT_ID`          | sign-in    | Firebase project id                                               |
-| `VITE_FIREBASE_STORAGE_BUCKET`      | sign-in    | Storage bucket                                                    |
-| `VITE_FIREBASE_MESSAGING_SENDER_ID` | sign-in    | Messaging sender id                                               |
-| `VITE_FIREBASE_APP_ID`              | sign-in    | Firebase app id                                                   |
-| `VITE_FIREBASE_MEASUREMENT_ID`      | optional   | Enables Google Analytics only when set (and supported)            |
-| `WEB3FORMS_ACCESS_KEY`              | contact    | Public Web3Forms form access key                                  |
+| Variable                       | Needed for | Description                                                       |
+| ------------------------------ | ---------- | ----------------------------------------------------------------- |
+| `VITE_BASE_URL`                | app        | Router base path (`/`). Committed in `.env`.                      |
+| `VITE_DEFAULT_LOCALE`          | app        | Default locale (`en`). Committed in `.env`.                       |
+| `VITE_FALLBACK_LOCALE`         | app        | Fallback locale (`pl`). Committed in `.env`.                      |
+| `VITE_SUPPORTED_LOCALES`       | app        | Comma-separated supported locales (`en,pl`). Committed in `.env`. |
+| `FIREBASE_API_KEY`             | sign-in    | Firebase web API key                                              |
+| `FIREBASE_AUTH_DOMAIN`         | sign-in    | e.g. `your-project.firebaseapp.com`                               |
+| `FIREBASE_PROJECT_ID`          | sign-in    | Firebase project id                                               |
+| `FIREBASE_STORAGE_BUCKET`      | sign-in    | Storage bucket                                                    |
+| `FIREBASE_MESSAGING_SENDER_ID` | sign-in    | Messaging sender id                                               |
+| `FIREBASE_APP_ID`              | sign-in    | Firebase app id                                                   |
+| `WEB3FORMS_ACCESS_KEY`         | contact    | Public Web3Forms form access key                                  |
 
-On Vercel, define the same variables under Project Settings > Environment Variables.
+On Vercel, define the same six unprefixed Firebase names under Project Settings > Environment Variables.
 
 ## Scripts
 
@@ -179,11 +179,11 @@ Rules of thumb:
 ## Tech stack
 
 Vue 3.5, Vue Router 4.6, vue-i18n 11, Vite 7, TypeScript 5.9, Tailwind CSS 3.4 + Flowbite 1.8, Vuelidate 2,
-Firebase 13 (Auth, Firestore, Analytics), Web3Forms, VueUse, Vitest 5 + Vue Test Utils + happy-dom.
+Firebase 13 (Auth, Firestore), Web3Forms, VueUse, Vitest 5 + Vue Test Utils + happy-dom.
 
 ## Firebase console setup (manual)
 
-1. Create a Firebase project, register a web app and copy its config (Project settings > Your apps) into `.env.local`.
+1. Create a Firebase project, register a web app and copy its config (Project settings > Your apps) into `.env.local`, using the six `FIREBASE_*` names from the environment-variable table above.
 2. Authentication > Sign-in method: enable **Email/Password**.
 3. Authentication > Settings > Authorized domains: make sure `localhost` and the production domain are listed.
 4. Authentication > Templates: review the **Email address verification** and **Password reset** templates.
