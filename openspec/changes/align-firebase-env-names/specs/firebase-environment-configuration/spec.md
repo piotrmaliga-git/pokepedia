@@ -79,20 +79,15 @@ Firebase MUST remain uninitialized when a value required by the existing check i
 - **THEN** Firebase initializes lazily and only once when accessed
 - **AND** the existing authentication and Firestore access behavior remains intact
 
-### Requirement: Preserve optional Analytics compatibility
+### Requirement: Initialize only required Firebase services
 
-`VITE_FIREBASE_MEASUREMENT_ID` MUST remain optional, outside the six-name rename, and unchanged for backwards compatibility. Analytics MUST continue to start only when this measurement ID is set and Analytics is supported.
+The Firebase client MUST initialize Auth and Firestore without an Analytics-only environment setting or Analytics startup.
 
-#### Scenario: Measurement ID is absent
+#### Scenario: Firebase Auth and Firestore are initialized
 
-- **WHEN** the six Firebase settings are configured but `VITE_FIREBASE_MEASUREMENT_ID` is absent
+- **WHEN** the six Firebase settings are configured
 - **THEN** Firebase authentication and Firestore remain usable
-- **AND** Analytics is not started
-
-#### Scenario: Measurement ID is set and Analytics is supported
-
-- **WHEN** the six Firebase settings and `VITE_FIREBASE_MEASUREMENT_ID` are set and Analytics is supported
-- **THEN** the existing Analytics startup behavior is retained
+- **AND** no additional Analytics configuration is required
 
 ### Requirement: Verify the rename and exposure boundaries
 

@@ -8,14 +8,14 @@ The documented Firebase settings and the Firebase service currently use `VITE_FI
 
 - Replace the six Firebase configuration names with the agreed unprefixed names in the setup documentation, example placeholders, `ImportMetaEnv` typings, Firebase service, and related service and translated configuration errors.
 - Keep Vite exposure limited to those six names in addition to the existing `VITE_` and `WEB3FORMS_ACCESS_KEY` behavior.
-- Preserve the optional `VITE_FIREBASE_MEASUREMENT_ID` setting and existing Analytics behavior.
+- Remove the Analytics-only environment setting and startup code; retain Firebase Auth and Firestore behavior.
 - Add focused Firebase regression coverage and real Vite integration coverage using isolated fixture environment files and process variables. Tests and project checks must run in an isolated copy or equivalent safe environment directory that cannot read actual repository `.env*` files. `.env.example` may be read as a placeholder example. Never print secret values.
 
 ## Capabilities
 
 ### Modified
 
-- `firebase-environment-configuration`: document, type, consume, and narrowly expose the six agreed Firebase settings, while retaining missing-configuration handling and optional Analytics compatibility.
+- `firebase-environment-configuration`: document, type, consume, and narrowly expose the six agreed Firebase settings while retaining missing-configuration handling and Firebase Auth and Firestore behavior.
 
 ## Impact
 
@@ -29,7 +29,7 @@ The documented Firebase settings and the Firebase service currently use `VITE_FI
 
 - `README.md` — Quick start and environment variables; Firebase console setup; scripts and testing.
 - `vite.config.ts` — current `envPrefix` behavior and Vitest configuration.
-- `src/services/firebase/firebase.ts` — current Firebase config, configured check, missing-config error, and optional Analytics startup.
+- `src/services/firebase/firebase.ts` — Firebase config, configured check, missing-config error, and lazy Auth and Firestore initialization.
 - `env.d.ts` — current `ImportMetaEnv` definitions.
 - `.env.example` — placeholder values only.
 - `src/services/firebase/firebase.test.ts` — current missing-config and configured-service regression coverage.
