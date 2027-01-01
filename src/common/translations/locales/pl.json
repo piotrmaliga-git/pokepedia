@@ -240,7 +240,8 @@
       "messagePlaceholder": "Zostaw komentarz...",
       "submit": "Wyślij wiadomość",
       "success": "Dziękujemy! Twoja wiadomość została wysłana.",
-      "error": "Nie udało się wysłać wiadomości. Spróbuj ponownie później.",
+      "error": "Nie udało się wysłać wiadomości. Spróbuj ponownie.",
+      "invalidFields": "Podaj prawidłowy adres e-mail oraz uzupełnij temat i wiadomość.",
       "notConfigured": "Formularz kontaktowy nie jest skonfigurowany. Spróbuj ponownie później lub skontaktuj się w inny sposób."
     }
   },

@@ -5,7 +5,7 @@
     <div
       :role="kind === 'error' ? 'alert' : 'status'"
       :data-test="testId"
-      class="pointer-events-auto flex w-full items-start gap-3 rounded-xl border p-4 text-sm shadow-lg"
+      class="pointer-events-auto flex w-full items-center gap-3 rounded-xl border p-4 text-sm shadow-lg"
       :class="styles[kind]">
       <div class="min-w-0 flex-1"><slot /></div>
       <button
