@@ -7,6 +7,7 @@
       v-if="errorMessage"
       test-id="form-error"
       dismissible
+      :auto-dismiss-ms="5000"
       @dismiss="errorKey = ''">
       {{ errorMessage }}
     </Notification>
@@ -22,12 +23,13 @@
       <label
         for="email"
         class="mb-2 block text-sm font-medium text-gray-900 dark:text-gray-300"
-        >{{ t('contact.form.emailLabel') }}</label
+        >{{ t('contact.form.emailLabel') }} <span aria-hidden="true">*</span></label
       >
       <input
         v-model="contactForm.email"
         type="email"
         id="email"
+        required
         autocomplete="email"
         class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 shadow-sm placeholder:text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-300"
         :placeholder="t('contact.form.emailPlaceholder')" />
@@ -43,12 +45,13 @@
       <label
         for="subject"
         class="mb-2 block text-sm font-medium text-gray-900 dark:text-gray-300"
-        >{{ t('contact.form.subjectLabel') }}</label
+        >{{ t('contact.form.subjectLabel') }} <span aria-hidden="true">*</span></label
       >
       <input
         v-model="contactForm.subject"
         type="text"
         id="subject"
+        required
         class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 shadow-sm placeholder:text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-300"
         :placeholder="t('contact.form.subjectPlaceholder')" />
       <p
@@ -63,12 +66,13 @@
       <label
         for="message"
         class="mb-2 block text-sm font-medium text-gray-900 dark:text-gray-300"
-        >{{ t('contact.form.messageLabel') }}</label
+        >{{ t('contact.form.messageLabel') }} <span aria-hidden="true">*</span></label
       >
       <textarea
         v-model="contactForm.message"
         id="message"
         rows="6"
+        required
         class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 shadow-sm placeholder:text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-300"
         :placeholder="t('contact.form.messagePlaceholder')"></textarea>
       <p
@@ -94,7 +98,7 @@ import { computed, reactive, ref } from 'vue';
 import useVuelidate from '@vuelidate/core';
 import { useI18n } from 'vue-i18n';
 
-import { email, minLength, required } from '@/common/translations/validators';
+import { email, required } from '@/common/translations/validators';
 import { sendContactMessage } from '@/services/contact/contact';
 import Notification from '@/components/Notification/Notification.vue';
 
@@ -109,7 +113,7 @@ const contactForm = reactive({
 const rules = {
   email: { required, email },
   subject: { required },
-  message: { required, minLength: minLength(10) },
+  message: { required },
 };
 
 const v$ = useVuelidate(rules, contactForm);

@@ -29,8 +29,8 @@ deployment and live verification are still needed.
       and in. With two test accounts, verify that neither account can read or
       change the other's saved Pokemon and that signed-out access is denied.
       Copilot can help with authorized testing.
-- [ ] Configure the contact form's EmailJS template to send messages to
-      `piotr.maliga.work@gmail.com`, and verify delivery.
+- [ ] Create a Web3Forms access key for `piotr.maliga.work@gmail.com`, set
+      `WEB3FORMS_ACCESS_KEY` locally and on Vercel, redeploy, and verify delivery.
 - [ ] Provide and publish the privacy policy and terms.
-- [ ] Review Firebase and EmailJS requirements, TCGdex usage terms, and service usage
+- [ ] Review Firebase and Web3Forms requirements, TCGdex usage terms, and service usage
       limits and costs.

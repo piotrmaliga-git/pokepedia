@@ -1,5 +1,3 @@
-import emailjs from '@emailjs/browser';
-
 import type { ContactMessage } from '@/common/types/contact';
 
 export const NOT_CONFIGURED_MESSAGE =
@@ -17,13 +15,22 @@ export const sendContactMessage = async ({
   subject,
   message,
 }: ContactMessage): Promise<void> => {
-  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+  const response = await fetch('/api/contact', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ email, subject, message }),
+  });
 
-  if (!serviceId || !templateId || !publicKey) {
+  if (response.status === 503) {
     throw new ContactNotConfiguredError();
   }
 
-  await emailjs.send(serviceId, templateId, { from_email: email, subject, message }, publicKey);
+  if (!response.ok) {
+    throw new Error(`Contact form request failed (${response.status}).`);
+  }
+
+  const result: unknown = await response.json();
+  if (!result || typeof result !== 'object' || !('success' in result) || result.success !== true) {
+    throw new Error('Contact form submission was not accepted.');
+  }
 };
