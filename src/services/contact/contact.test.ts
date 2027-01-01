@@ -1,55 +1,54 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-
-const mocks = vi.hoisted(() => ({ send: vi.fn() }));
-
-vi.mock('@emailjs/browser', () => ({ default: { send: mocks.send } }));
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ContactNotConfiguredError, sendContactMessage } from './contact';
 
 const message = { email: 'ash@pallet.town', subject: 'Hello', message: 'A long enough message' };
 
 describe('contact service', () => {
+  const fetchMock = vi.fn();
+
   beforeEach(() => {
-    vi.clearAllMocks();
-    vi.unstubAllEnvs();
+    vi.stubGlobal('fetch', fetchMock);
+    fetchMock.mockReset();
   });
 
-  const configure = () => {
-    vi.stubEnv('VITE_EMAILJS_SERVICE_ID', 'service_x');
-    vi.stubEnv('VITE_EMAILJS_TEMPLATE_ID', 'template_x');
-    vi.stubEnv('VITE_EMAILJS_PUBLIC_KEY', 'public_x');
-  };
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
 
-  it('sends via EmailJS with the configured ids, params and public key', async () => {
-    configure();
-    mocks.send.mockResolvedValue({ status: 200, text: 'OK' });
+  it('sends the contact fields to the server endpoint', async () => {
+    fetchMock.mockResolvedValue({ ok: true, json: async () => ({ success: true }) });
 
     await sendContactMessage(message);
 
-    expect(mocks.send).toHaveBeenCalledWith(
-      'service_x',
-      'template_x',
-      { from_email: 'ash@pallet.town', subject: 'Hello', message: 'A long enough message' },
-      'public_x'
+    expect(fetchMock).toHaveBeenCalledWith('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(message),
+    });
+  });
+
+  it('reports an unconfigured endpoint', async () => {
+    fetchMock.mockResolvedValue({ ok: false, status: 503 });
+    await expect(sendContactMessage(message)).rejects.toBeInstanceOf(ContactNotConfiguredError);
+  });
+
+  it('reports an HTTP failure', async () => {
+    fetchMock.mockResolvedValue({ ok: false, status: 429 });
+    await expect(sendContactMessage(message)).rejects.toThrow('Contact form request failed (429).');
+  });
+
+  it.each([{ success: false }, {}, null])('rejects an unconfirmed submission', async result => {
+    fetchMock.mockResolvedValue({ ok: true, json: async () => result });
+    await expect(sendContactMessage(message)).rejects.toThrow(
+      'Contact form submission was not accepted.'
     );
   });
 
-  it.each(['VITE_EMAILJS_SERVICE_ID', 'VITE_EMAILJS_TEMPLATE_ID', 'VITE_EMAILJS_PUBLIC_KEY'])(
-    'throws a not-configured error without calling EmailJS when %s is missing',
-    async name => {
-      configure();
-      vi.stubEnv(name, '');
-
-      await expect(sendContactMessage(message)).rejects.toBeInstanceOf(ContactNotConfiguredError);
-      expect(mocks.send).not.toHaveBeenCalled();
-    }
-  );
-
-  it('reports EmailJS failures to the caller', async () => {
-    configure();
-    const failure = { status: 400, text: 'Bad request' };
-    mocks.send.mockRejectedValue(failure);
-
+  it('reports a network failure', async () => {
+    const failure = new Error('Network error');
+    fetchMock.mockRejectedValue(failure);
     await expect(sendContactMessage(message)).rejects.toBe(failure);
   });
 });

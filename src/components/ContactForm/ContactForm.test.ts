@@ -9,6 +9,7 @@ vi.mock('@/services/contact/contact', () => ({
 
 import i18n from '@/common/translations/i18n';
 import Tr from '@/common/translations/translation';
+import Notification from '@/components/Notification/Notification.vue';
 import ContactForm from './ContactForm.vue';
 
 const fillValid = async (wrapper: ReturnType<typeof mount>) => {
@@ -23,6 +24,15 @@ describe('ContactForm', () => {
     mocks.sendContactMessage.mockResolvedValue(undefined);
   });
 
+  it('marks each contact field as required', () => {
+    const wrapper = mount(ContactForm);
+
+    for (const id of ['email', 'subject', 'message']) {
+      expect(wrapper.get(`#${id}`).attributes('required')).toBeDefined();
+      expect(wrapper.get(`label[for="${id}"]`).text()).toContain('*');
+    }
+  });
+
   it('shows validation errors and does not send for an empty form', async () => {
     const wrapper = mount(ContactForm);
 
@@ -35,7 +45,7 @@ describe('ContactForm', () => {
     expect(mocks.sendContactMessage).not.toHaveBeenCalled();
   });
 
-  it('rejects an invalid email and a message shorter than 10 characters', async () => {
+  it('rejects an invalid email while accepting a short message', async () => {
     const wrapper = mount(ContactForm);
     await wrapper.find('#email').setValue('invalid');
     await wrapper.find('#subject').setValue('Hello');
@@ -46,8 +56,21 @@ describe('ContactForm', () => {
 
     expect(wrapper.find('[data-test="email-error"]').exists()).toBe(true);
     expect(wrapper.find('[data-test="subject-error"]').exists()).toBe(false);
-    expect(wrapper.find('[data-test="message-error"]').exists()).toBe(true);
+    expect(wrapper.find('[data-test="message-error"]').exists()).toBe(false);
     expect(mocks.sendContactMessage).not.toHaveBeenCalled();
+  });
+
+  it('sends a short nonempty message', async () => {
+    const wrapper = mount(ContactForm);
+    await fillValid(wrapper);
+    await wrapper.find('#message').setValue('Hi');
+    await wrapper.find('form').trigger('submit');
+    await flushPromises();
+
+    expect(mocks.sendContactMessage).toHaveBeenCalledWith(
+      expect.objectContaining({ message: 'Hi' })
+    );
+    expect(wrapper.find('[data-test="form-success"]').exists()).toBe(true);
   });
 
   it('sends valid data, shows success and resets the form', async () => {
@@ -78,6 +101,7 @@ describe('ContactForm', () => {
     await flushPromises();
 
     expect(wrapper.find('[data-test="form-error"]').exists()).toBe(true);
+    expect(wrapper.getComponent(Notification).props('autoDismissMs')).toBe(5000);
     expect(wrapper.find('[data-test="form-success"]').exists()).toBe(false);
     expect((wrapper.find('#email').element as HTMLInputElement).value).toBe('ash@pallet.town');
     expect((wrapper.find('#message').element as HTMLTextAreaElement).value).toBe(

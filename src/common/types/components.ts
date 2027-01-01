@@ -36,6 +36,7 @@ export interface NotificationProps {
   testId?: string;
   dismissible?: boolean;
   inline?: boolean;
+  autoDismissMs?: number;
 }
 
 export type PokeballVariant = 'color' | 'mono';

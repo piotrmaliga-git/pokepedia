@@ -18,7 +18,7 @@ Spelling note: the site writes "Pokemon" without an accent and uses "Pokédex" a
   internet connection.
 - **Games & Apps** overview (main-series games, mobile apps, spin-offs) with selectable YouTube trailers, and a **Trading Card Game** primer with featured Base Set cards loaded from TCGdex. Card names and images are in English; browsing the cards needs an internet connection.
 - **News**: original static articles in English and Polish, with featured cards and a grid; select a card to read it in a dialog.
-- **Contact form** that sends an e-mail through EmailJS.
+- **Contact form** that sends an e-mail through Web3Forms.
 - **Accounts** (optional): sign in, sign up (with verification e-mail), forgot password. Signed-in users see an avatar and sign-out control; the avatar opens their account details. Not needed to use the site.
 - **My Pokédex**: a floating Pokédex button on the main page opens a right-side panel for viewing and removing saved Pokemon. Signed-out users see a sign-in prompt. The matching back-to-top button appears after scrolling more than 500 px.
 - **Dark mode** (class strategy, remembered by the browser).
@@ -39,12 +39,12 @@ npm run dev
 
 On Windows PowerShell, use `Copy-Item .env.example .env.local` instead of `cp`.
 
-Fill in `.env.local` only for the features you want to try. The app starts without any Firebase or EmailJS
+Fill in `.env.local` only for the features you want to try. The app starts without any Firebase or Web3Forms
 values:
 
 - Without the Firebase variables, the sign-in, sign-up and forgot-password pages show an "Authentication is not
   configured" notice and cannot submit. Firebase is never initialised.
-- Without the EmailJS variables, the contact form shows a "not configured" error on submit.
+- Without the Web3Forms access key, the contact form shows a "not configured" error on submit.
 
 `.env.local` is gitignored. All `VITE_*` variables end up in the client bundle, so use public values only.
 
@@ -63,9 +63,7 @@ values:
 | `VITE_FIREBASE_MESSAGING_SENDER_ID` | sign-in    | Messaging sender id                                               |
 | `VITE_FIREBASE_APP_ID`              | sign-in    | Firebase app id                                                   |
 | `VITE_FIREBASE_MEASUREMENT_ID`      | optional   | Enables Google Analytics only when set (and supported)            |
-| `VITE_EMAILJS_SERVICE_ID`           | contact    | EmailJS service id                                                |
-| `VITE_EMAILJS_TEMPLATE_ID`          | contact    | EmailJS template id                                               |
-| `VITE_EMAILJS_PUBLIC_KEY`           | contact    | EmailJS public key                                                |
+| `WEB3FORMS_ACCESS_KEY`              | contact    | Web3Forms access key, read by the server function only             |
 
 On Vercel, define the same variables under Project Settings > Environment Variables.
 
@@ -88,7 +86,7 @@ On Vercel, define the same variables under Project Settings > Environment Variab
 
 Unit tests are colocated: each `*.test.ts` sits next to the component or module it tests (for example
 `src/components/Faq/Faq.test.ts` beside `Faq.vue`). They run with Vitest and happy-dom, and the shared setup
-lives in `vitest.setup.ts` at the repository root (it registers the i18n plugin for every mounted component and resets the locale before each test). `src/App.test.ts` tests the root `App.vue` shell, so it sits next to it. Tests are type-checked by `vue-tsc` and excluded from coverage. Firebase and EmailJS are mocked, so the
+lives in `vitest.setup.ts` at the repository root (it registers the i18n plugin for every mounted component and resets the locale before each test). `src/App.test.ts` tests the root `App.vue` shell, so it sits next to it. Tests are type-checked by `vue-tsc` and excluded from coverage. Firebase and contact submissions are mocked, so the
 tests need no network and no environment variables. They cover the auth and contact services, the forms, the
 route guard, i18n (including `<html lang>`), the Pokedex filtering and details, the scroll-reveal directive, the
 FAQ accordion, section titles, footer social links, the skip link, and checks that the page sections contain
@@ -180,7 +178,7 @@ Rules of thumb:
 ## Tech stack
 
 Vue 3.5, Vue Router 4.6, vue-i18n 11, Vite 7, TypeScript 5.9, Tailwind CSS 3.4 + Flowbite 1.8, Vuelidate 2,
-Firebase 13 (Auth, Firestore, Analytics), EmailJS (`@emailjs/browser`), VueUse, Vitest 5 + Vue Test Utils + happy-dom.
+Firebase 13 (Auth, Firestore, Analytics), Web3Forms, VueUse, Vitest 5 + Vue Test Utils + happy-dom.
 
 ## Firebase console setup (manual)
 
@@ -219,13 +217,17 @@ verification e-mail fails, the account still exists: the form is replaced by an 
 `/signup` and `/forgotpassword`. Public pages render without waiting for Firebase; only guest-only and protected routes wait
 for the initial auth state.
 
-## Contact form (EmailJS)
+## Contact form (Web3Forms)
 
-The form calls `emailjs.send(serviceId, templateId, params, publicKey)`. Create an EmailJS template that uses:
+1. Create a form and access key at [Web3Forms](https://web3forms.com/) using the destination email address.
+2. Set `WEB3FORMS_ACCESS_KEY` in `.env.local` and in the Vercel environment, then redeploy.
+3. Submit the contact form and verify that the message arrives at the configured address.
 
-- `{{from_email}}` – sender address
-- `{{subject}}` – subject
-- `{{message}}` – message body
+The browser sends the visitor's email, subject and message to `/api/contact`, a Vercel Function that reads the
+access key on the server and forwards the submission to Web3Forms. The visitor's email is used as the reply-to
+address. To run the function locally, use the [Vercel CLI](https://vercel.com/docs/cli/dev) with `vercel dev`;
+`npm run dev` alone serves only the frontend. The endpoint remains publicly accessible, so review spam
+protections, data retention and privacy requirements before launch.
 
 ## Deployment and CI
 

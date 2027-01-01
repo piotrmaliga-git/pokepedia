@@ -29,21 +29,26 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 import type { NotificationProps } from '@/common/types/components';
 
-withDefaults(defineProps<NotificationProps>(), {
+const props = withDefaults(defineProps<NotificationProps>(), {
   kind: 'error',
   testId: undefined,
   dismissible: false,
   inline: false,
 });
-defineEmits<{ dismiss: [] }>();
+const emit = defineEmits<{ dismiss: [] }>();
 
 const target = ref<HTMLElement | null>(null);
+let dismissTimer: ReturnType<typeof setTimeout> | undefined;
 onMounted(() => {
   target.value = document.getElementById('notification-stack');
+  if (props.autoDismissMs !== undefined) {
+    dismissTimer = setTimeout(() => emit('dismiss'), props.autoDismissMs);
+  }
 });
+onBeforeUnmount(() => clearTimeout(dismissTimer));
 
 const styles = {
   error:
