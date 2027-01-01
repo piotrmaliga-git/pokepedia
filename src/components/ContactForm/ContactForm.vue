@@ -5,6 +5,7 @@
     @submit.prevent="submit">
     <Notification
       v-if="errorMessage"
+      :key="errorVersion"
       test-id="form-error"
       dismissible
       :auto-dismiss-ms="5000"
@@ -16,6 +17,7 @@
       kind="success"
       test-id="form-success"
       dismissible
+      :auto-dismiss-ms="5000"
       @dismiss="successKey = ''">
       {{ successMessage }}
     </Notification>
@@ -30,6 +32,7 @@
         type="email"
         id="email"
         required
+        maxlength="320"
         autocomplete="email"
         class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 shadow-sm placeholder:text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-300"
         :placeholder="t('contact.form.emailPlaceholder')" />
@@ -52,6 +55,7 @@
         type="text"
         id="subject"
         required
+        maxlength="1000"
         class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 shadow-sm placeholder:text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-300"
         :placeholder="t('contact.form.subjectPlaceholder')" />
       <p
@@ -73,6 +77,7 @@
         id="message"
         rows="6"
         required
+        maxlength="10000"
         class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 shadow-sm placeholder:text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-300"
         :placeholder="t('contact.form.messagePlaceholder')"></textarea>
       <p
@@ -120,18 +125,25 @@ const v$ = useVuelidate(rules, contactForm);
 
 const loading = ref(false);
 const errorKey = ref('');
+const errorVersion = ref(0);
 const successKey = ref('');
 const errorMessage = computed(() => (errorKey.value ? t(errorKey.value) : ''));
 const successMessage = computed(() => (successKey.value ? t(successKey.value) : ''));
 
 const submit = async (): Promise<void> => {
-  if (loading.value || !(await v$.value.$validate())) {
+  if (loading.value) {
+    return;
+  }
+
+  errorKey.value = '';
+  successKey.value = '';
+  if (!(await v$.value.$validate())) {
+    errorKey.value = 'contact.form.invalidFields';
+    errorVersion.value++;
     return;
   }
 
   loading.value = true;
-  errorKey.value = '';
-  successKey.value = '';
 
   try {
     await sendContactMessage({ ...contactForm });
@@ -145,6 +157,7 @@ const submit = async (): Promise<void> => {
       error instanceof Error && error.name === 'ContactNotConfiguredError'
         ? 'contact.form.notConfigured'
         : 'contact.form.error';
+    errorVersion.value++;
   } finally {
     loading.value = false;
   }

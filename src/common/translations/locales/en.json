@@ -240,7 +240,8 @@
       "messagePlaceholder": "Leave a comment...",
       "submit": "Send message",
       "success": "Thank you! Your message has been sent.",
-      "error": "We could not send your message. Please try again later.",
+      "error": "Your message could not be sent. Please try again.",
+      "invalidFields": "Please enter a valid email address and fill in the subject and message.",
       "notConfigured": "Contact form is not configured. Please try again later or reach out another way."
     }
   },

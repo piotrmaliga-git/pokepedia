@@ -42,7 +42,26 @@ describe('ContactForm', () => {
     expect(wrapper.find('[data-test="email-error"]').exists()).toBe(true);
     expect(wrapper.find('[data-test="subject-error"]').exists()).toBe(true);
     expect(wrapper.find('[data-test="message-error"]').exists()).toBe(true);
+    expect(wrapper.get('[data-test="form-error"]').text()).toBe(
+      'Please enter a valid email address and fill in the subject and message.'
+    );
+    expect(wrapper.getComponent(Notification).props('autoDismissMs')).toBe(5000);
     expect(mocks.sendContactMessage).not.toHaveBeenCalled();
+  });
+
+  it('clears a previous success when the next submission is invalid', async () => {
+    const wrapper = mount(ContactForm);
+    await fillValid(wrapper);
+    await wrapper.find('form').trigger('submit');
+    await flushPromises();
+    expect(wrapper.find('[data-test="form-success"]').exists()).toBe(true);
+    expect(wrapper.getComponent(Notification).props('autoDismissMs')).toBe(5000);
+
+    await wrapper.find('form').trigger('submit');
+    await flushPromises();
+    expect(wrapper.find('[data-test="form-success"]').exists()).toBe(false);
+    expect(wrapper.find('[data-test="form-error"]').exists()).toBe(true);
+    expect(mocks.sendContactMessage).toHaveBeenCalledTimes(1);
   });
 
   it('rejects an invalid email while accepting a short message', async () => {
@@ -174,14 +193,14 @@ describe('ContactForm after a language change', () => {
     await wrapper.find('form').trigger('submit');
     await flushPromises();
     expect(wrapper.find('[data-test="form-error"]').text()).toBe(
-      'We could not send your message. Please try again later.'
+      'Your message could not be sent. Please try again.'
     );
 
     await Tr.switchLanguage('pl');
     await flushPromises();
 
     expect(wrapper.find('[data-test="form-error"]').text()).toBe(
-      'Nie udało się wysłać wiadomości. Spróbuj ponownie później.'
+      'Nie udało się wysłać wiadomości. Spróbuj ponownie.'
     );
   });
 
@@ -195,5 +214,8 @@ describe('ContactForm after a language change', () => {
     await flushPromises();
 
     expect(wrapper.find('[data-test="subject-error"]').text()).toBe('To pole jest wymagane');
+    expect(wrapper.find('[data-test="form-error"]').text()).toBe(
+      'Podaj prawidłowy adres e-mail oraz uzupełnij temat i wiadomość.'
+    );
   });
 });

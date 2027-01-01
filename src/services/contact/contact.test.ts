@@ -8,6 +8,7 @@ describe('contact service', () => {
   const fetchMock = vi.fn();
 
   beforeEach(() => {
+    vi.stubEnv('WEB3FORMS_ACCESS_KEY', '  public-key  ');
     vi.stubGlobal('fetch', fetchMock);
     fetchMock.mockReset();
   });
@@ -17,21 +18,22 @@ describe('contact service', () => {
     vi.unstubAllGlobals();
   });
 
-  it('sends the contact fields to the server endpoint', async () => {
+  it('sends the contact fields and public key directly to Web3Forms', async () => {
     fetchMock.mockResolvedValue({ ok: true, json: async () => ({ success: true }) });
 
     await sendContactMessage(message);
 
-    expect(fetchMock).toHaveBeenCalledWith('/api/contact', {
+    expect(fetchMock).toHaveBeenCalledWith('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(message),
+      body: JSON.stringify({ access_key: 'public-key', ...message }),
     });
   });
 
-  it('reports an unconfigured endpoint', async () => {
-    fetchMock.mockResolvedValue({ ok: false, status: 503 });
+  it('reports a missing or blank access key without submitting', async () => {
+    vi.stubEnv('WEB3FORMS_ACCESS_KEY', '  ');
     await expect(sendContactMessage(message)).rejects.toBeInstanceOf(ContactNotConfiguredError);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('reports an HTTP failure', async () => {

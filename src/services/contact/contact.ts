@@ -15,15 +15,16 @@ export const sendContactMessage = async ({
   subject,
   message,
 }: ContactMessage): Promise<void> => {
-  const response = await fetch('/api/contact', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ email, subject, message }),
-  });
-
-  if (response.status === 503) {
+  const accessKey = import.meta.env.WEB3FORMS_ACCESS_KEY?.trim();
+  if (!accessKey) {
     throw new ContactNotConfiguredError();
   }
+
+  const response = await fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ access_key: accessKey, email, subject, message }),
+  });
 
   if (!response.ok) {
     throw new Error(`Contact form request failed (${response.status}).`);

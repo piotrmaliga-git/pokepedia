@@ -46,7 +46,8 @@ values:
   configured" notice and cannot submit. Firebase is never initialised.
 - Without the Web3Forms access key, the contact form shows a "not configured" error on submit.
 
-`.env.local` is gitignored. All `VITE_*` variables end up in the client bundle, so use public values only.
+`.env.local` is gitignored. All `VITE_*` variables and variables starting with `WEB3FORMS_ACCESS_KEY` end up
+in the client bundle, so use public values only.
 
 ### Environment variables
 
@@ -63,7 +64,7 @@ values:
 | `VITE_FIREBASE_MESSAGING_SENDER_ID` | sign-in    | Messaging sender id                                               |
 | `VITE_FIREBASE_APP_ID`              | sign-in    | Firebase app id                                                   |
 | `VITE_FIREBASE_MEASUREMENT_ID`      | optional   | Enables Google Analytics only when set (and supported)            |
-| `WEB3FORMS_ACCESS_KEY`              | contact    | Web3Forms access key, read by the server function only             |
+| `WEB3FORMS_ACCESS_KEY`              | contact    | Public Web3Forms form access key                                  |
 
 On Vercel, define the same variables under Project Settings > Environment Variables.
 
@@ -223,11 +224,10 @@ for the initial auth state.
 2. Set `WEB3FORMS_ACCESS_KEY` in `.env.local` and in the Vercel environment, then redeploy.
 3. Submit the contact form and verify that the message arrives at the configured address.
 
-The browser sends the visitor's email, subject and message to `/api/contact`, a Vercel Function that reads the
-access key on the server and forwards the submission to Web3Forms. The visitor's email is used as the reply-to
-address. To run the function locally, use the [Vercel CLI](https://vercel.com/docs/cli/dev) with `vercel dev`;
-`npm run dev` alone serves only the frontend. The endpoint remains publicly accessible, so review spam
-protections, data retention and privacy requirements before launch.
+The browser sends the visitor's email, subject and message directly to Web3Forms. The visitor's email is used
+as the reply-to address. Web3Forms treats the access key as public; it is included in the client bundle.
+`npm run dev` supports the contact form locally. Review spam protections, data retention and privacy
+requirements before launch.
 
 ## Deployment and CI
 

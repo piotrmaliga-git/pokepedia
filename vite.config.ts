@@ -9,6 +9,7 @@ import { visualizer } from 'rollup-plugin-visualizer';
 import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite';
 
 export default defineConfig(({ mode }) => ({
+  envPrefix: ['VITE_', 'WEB3FORMS_ACCESS_KEY'],
   plugins: [
     vue(),
     mode !== 'test' && (visualizer() as PluginOption),

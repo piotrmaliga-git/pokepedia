@@ -5,6 +5,7 @@ interface ImportMetaEnv {
   readonly VITE_DEFAULT_LOCALE: string;
   readonly VITE_FALLBACK_LOCALE: string;
   readonly VITE_SUPPORTED_LOCALES: string;
+  readonly WEB3FORMS_ACCESS_KEY?: string;
 
   readonly VITE_FIREBASE_API_KEY: string;
   readonly VITE_FIREBASE_AUTH_DOMAIN: string;
